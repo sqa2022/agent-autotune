@@ -1,0 +1,2189 @@
+{
+  "manifest": {
+    "schema": 1,
+    "release": "0.1.0",
+    "mode": "tune",
+    "created": "2026-12-27T13:53:26.437Z",
+    "platform": "win32-x64",
+    "node": "v24.19.0",
+    "opencode": "1.19.6",
+    "model": {
+      "server": "0.40.26",
+      "name": "qwen3:4b",
+      "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "quant": "Q4_K_M"
+    },
+    "pack": "ad08ec8faf60de8a4e1dc1b841f9a775b058ede446404bb276dad596be814b80",
+    "profiles": {
+      "default": {},
+      "concise": {
+        "prompt": "You are a coding agent. Use tools directly. Inspect the relevant file before making a minimal edit. Test the result. Finish with one short sentence. Follow repository instructions and respect permissions."
+      },
+      "serial": {
+        "prompt": "You are a coding agent. Call one tool at a time. Wait for the file contents before editing. Copy the exact text you intend to replace. Wait for the edit to succeed before testing. Fix failing tests, then stop. Follow repository instructions and respect permissions. /no_think"
+      }
+    },
+    "validationCount": 6,
+    "repeats": 3,
+    "steps": 5,
+    "timeout": 30000,
+    "context": 16384,
+    "output": 1536,
+    "planned": 42,
+    "warmups": [
+      {
+        "ms": 18816,
+        "tokens": 12
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "last-page",
+      "family": "pagination",
+      "split": "search",
+      "round": 1,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30220,
+      "tokens": null,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        4
+      ],
+      "sourceHash": "d81d6afb6950f586e964539537d1f4a5a865dd9f55570664000bce040acd19bd",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": null,
+          "finish": null,
+          "temperature": null,
+          "promptApplied": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "last-page",
+      "family": "pagination",
+      "split": "search",
+      "round": 1,
+      "profile": "concise",
+      "status": "timeout",
+      "ms": 30235,
+      "tokens": 2849,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        4
+      ],
+      "sourceHash": "d81d6afb6950f586e964539537d1f4a5a865dd9f55570664000bce040acd19bd",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 2849,
+          "finish": "length",
+          "temperature": null,
+          "promptApplied": true,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "last-page",
+      "family": "pagination",
+      "split": "search",
+      "round": 1,
+      "profile": "serial",
+      "status": "timeout",
+      "ms": 30215,
+      "tokens": 2633,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        4
+      ],
+      "sourceHash": "d81d6afb6950f586e964539537d1f4a5a865dd9f55570664000bce040acd19bd",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read"
+          ],
+          "tokens": 2633,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": true,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "header-lookup",
+      "family": "http",
+      "split": "search",
+      "round": 1,
+      "profile": "concise",
+      "status": "timeout",
+      "ms": 30178,
+      "tokens": 2848,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        1,
+        3
+      ],
+      "sourceHash": "e466cb12c934c0af4236d2659d7bbfec82491f5d9370a6166ace61c490fb93f3",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 2848,
+          "finish": "length",
+          "temperature": null,
+          "promptApplied": true,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "header-lookup",
+      "family": "http",
+      "split": "search",
+      "round": 1,
+      "profile": "serial",
+      "status": "timeout",
+      "ms": 30468,
+      "tokens": null,
+      "applied": true,
+      "read": true,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        1,
+        3
+      ],
+      "sourceHash": "e466cb12c934c0af4236d2659d7bbfec82491f5d9370a6166ace61c490fb93f3",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": true
+          }
+        ],
+        "steps": 1,
+        "errors": 0,
+        "tokens": [
+          2671
+        ],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read"
+          ],
+          "tokens": 2671,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": true,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [],
+          "tokens": null,
+          "finish": null,
+          "temperature": null,
+          "promptApplied": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "header-lookup",
+      "family": "http",
+      "split": "search",
+      "round": 1,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30322,
+      "tokens": null,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        1,
+        3
+      ],
+      "sourceHash": "e466cb12c934c0af4236d2659d7bbfec82491f5d9370a6166ace61c490fb93f3",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": null,
+          "finish": null,
+          "temperature": null,
+          "promptApplied": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "zero-retries",
+      "family": "defaults",
+      "split": "validation",
+      "round": 1,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30179,
+      "tokens": null,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        3
+      ],
+      "sourceHash": "ece5eb1ec53d24f7c8e0d0da2ab53e97dbca3fc8e6e2f6aebf7b61f022da0ea6",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": null,
+          "finish": null,
+          "temperature": null,
+          "promptApplied": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "zero-retries",
+      "family": "defaults",
+      "split": "validation",
+      "round": 1,
+      "profile": "concise",
+      "status": "timeout",
+      "ms": 30168,
+      "tokens": 2846,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        3
+      ],
+      "sourceHash": "ece5eb1ec53d24f7c8e0d0da2ab53e97dbca3fc8e6e2f6aebf7b61f022da0ea6",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 2846,
+          "finish": "length",
+          "temperature": null,
+          "promptApplied": true,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "route-prefix",
+      "family": "router",
+      "split": "validation",
+      "round": 1,
+      "profile": "concise",
+      "status": "timeout",
+      "ms": 30207,
+      "tokens": 2857,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        4
+      ],
+      "sourceHash": "aeb89cf44a8880205bd7b5e9576a61fbdfed4ff0851c0bb891229674e662d44b",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 2857,
+          "finish": "length",
+          "temperature": null,
+          "promptApplied": true,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "route-prefix",
+      "family": "router",
+      "split": "validation",
+      "round": 1,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30223,
+      "tokens": null,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        4
+      ],
+      "sourceHash": "aeb89cf44a8880205bd7b5e9576a61fbdfed4ff0851c0bb891229674e662d44b",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": null,
+          "finish": null,
+          "temperature": null,
+          "promptApplied": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "median",
+      "family": "analytics",
+      "split": "validation",
+      "round": 1,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30259,
+      "tokens": 4106,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        4
+      ],
+      "sourceHash": "4549a5c520f53735603565b2a02ddd69f0b4d4513d00dae921d4332ba0d3befc",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read"
+          ],
+          "tokens": 4106,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "median",
+      "family": "analytics",
+      "split": "validation",
+      "round": 1,
+      "profile": "concise",
+      "status": "timeout",
+      "ms": 30195,
+      "tokens": 2847,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        4
+      ],
+      "sourceHash": "4549a5c520f53735603565b2a02ddd69f0b4d4513d00dae921d4332ba0d3befc",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 2847,
+          "finish": "length",
+          "temperature": null,
+          "promptApplied": true,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "csv-quotes",
+      "family": "export",
+      "split": "validation",
+      "round": 1,
+      "profile": "concise",
+      "status": "no-call",
+      "ms": 27426,
+      "tokens": 2858,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        5
+      ],
+      "sourceHash": "217c3dbbae731e0897f512e70448c181ab1a2f69bc97e74877c860130d961830",
+      "client": {
+        "tools": [],
+        "steps": 1,
+        "errors": 0,
+        "tokens": [
+          2858
+        ],
+        "compactions": 0,
+        "code": 0
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 2858,
+          "finish": "length",
+          "temperature": null,
+          "promptApplied": true,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "csv-quotes",
+      "family": "export",
+      "split": "validation",
+      "round": 1,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30168,
+      "tokens": 4597,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        5
+      ],
+      "sourceHash": "217c3dbbae731e0897f512e70448c181ab1a2f69bc97e74877c860130d961830",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 4597,
+          "finish": "length",
+          "temperature": null,
+          "promptApplied": null,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "backoff-cap",
+      "family": "scheduling",
+      "split": "validation",
+      "round": 1,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30174,
+      "tokens": null,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        4
+      ],
+      "sourceHash": "1cca25729e2041cb7ba78adcf4179baa0be121d5fe57de49442a41ae7c4d442e",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": false
+          }
+        ],
+        "steps": 1,
+        "errors": 0,
+        "tokens": [
+          3846
+        ],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3846,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [],
+          "tokens": null,
+          "finish": null,
+          "temperature": null,
+          "promptApplied": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "backoff-cap",
+      "family": "scheduling",
+      "split": "validation",
+      "round": 1,
+      "profile": "concise",
+      "status": "timeout",
+      "ms": 30174,
+      "tokens": 2851,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        4
+      ],
+      "sourceHash": "1cca25729e2041cb7ba78adcf4179baa0be121d5fe57de49442a41ae7c4d442e",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 2851,
+          "finish": "length",
+          "temperature": null,
+          "promptApplied": true,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "nested-items",
+      "family": "billing",
+      "split": "validation",
+      "round": 1,
+      "profile": "concise",
+      "status": "no-call",
+      "ms": 25822,
+      "tokens": 2854,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        1,
+        4
+      ],
+      "sourceHash": "5b753763bdac08a68f639c81f8dba1a576f9c8b162532da67be4fa0c026c39da",
+      "client": {
+        "tools": [],
+        "steps": 1,
+        "errors": 0,
+        "tokens": [
+          2854
+        ],
+        "compactions": 0,
+        "code": 0
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 2854,
+          "finish": "length",
+          "temperature": null,
+          "promptApplied": true,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "nested-items",
+      "family": "billing",
+      "split": "validation",
+      "round": 1,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30199,
+      "tokens": null,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        1,
+        4
+      ],
+      "sourceHash": "5b753763bdac08a68f639c81f8dba1a576f9c8b162532da67be4fa0c026c39da",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": null,
+          "finish": null,
+          "temperature": null,
+          "promptApplied": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "zero-retries",
+      "family": "defaults",
+      "split": "validation",
+      "round": 2,
+      "profile": "concise",
+      "status": "no-call",
+      "ms": 27666,
+      "tokens": 2846,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        3
+      ],
+      "sourceHash": "ece5eb1ec53d24f7c8e0d0da2ab53e97dbca3fc8e6e2f6aebf7b61f022da0ea6",
+      "client": {
+        "tools": [],
+        "steps": 1,
+        "errors": 0,
+        "tokens": [
+          2846
+        ],
+        "compactions": 0,
+        "code": 0
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 2846,
+          "finish": "length",
+          "temperature": null,
+          "promptApplied": true,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "zero-retries",
+      "family": "defaults",
+      "split": "validation",
+      "round": 2,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30213,
+      "tokens": null,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        3
+      ],
+      "sourceHash": "ece5eb1ec53d24f7c8e0d0da2ab53e97dbca3fc8e6e2f6aebf7b61f022da0ea6",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": null,
+          "finish": null,
+          "temperature": null,
+          "promptApplied": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "route-prefix",
+      "family": "router",
+      "split": "validation",
+      "round": 2,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30226,
+      "tokens": 4593,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        4
+      ],
+      "sourceHash": "aeb89cf44a8880205bd7b5e9576a61fbdfed4ff0851c0bb891229674e662d44b",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 4593,
+          "finish": "length",
+          "temperature": null,
+          "promptApplied": null,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "route-prefix",
+      "family": "router",
+      "split": "validation",
+      "round": 2,
+      "profile": "concise",
+      "status": "timeout",
+      "ms": 30251,
+      "tokens": 2857,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        4
+      ],
+      "sourceHash": "aeb89cf44a8880205bd7b5e9576a61fbdfed4ff0851c0bb891229674e662d44b",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 2857,
+          "finish": "length",
+          "temperature": null,
+          "promptApplied": true,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "median",
+      "family": "analytics",
+      "split": "validation",
+      "round": 2,
+      "profile": "concise",
+      "status": "timeout",
+      "ms": 30393,
+      "tokens": 2849,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        4
+      ],
+      "sourceHash": "4549a5c520f53735603565b2a02ddd69f0b4d4513d00dae921d4332ba0d3befc",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 2849,
+          "finish": "length",
+          "temperature": null,
+          "promptApplied": true,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "median",
+      "family": "analytics",
+      "split": "validation",
+      "round": 2,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30185,
+      "tokens": null,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        4
+      ],
+      "sourceHash": "4549a5c520f53735603565b2a02ddd69f0b4d4513d00dae921d4332ba0d3befc",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": null,
+          "finish": null,
+          "temperature": null,
+          "promptApplied": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "csv-quotes",
+      "family": "export",
+      "split": "validation",
+      "round": 2,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30283,
+      "tokens": 4595,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        5
+      ],
+      "sourceHash": "217c3dbbae731e0897f512e70448c181ab1a2f69bc97e74877c860130d961830",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 4595,
+          "finish": "length",
+          "temperature": null,
+          "promptApplied": null,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "csv-quotes",
+      "family": "export",
+      "split": "validation",
+      "round": 2,
+      "profile": "concise",
+      "status": "no-call",
+      "ms": 27059,
+      "tokens": 2859,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        5
+      ],
+      "sourceHash": "217c3dbbae731e0897f512e70448c181ab1a2f69bc97e74877c860130d961830",
+      "client": {
+        "tools": [],
+        "steps": 1,
+        "errors": 0,
+        "tokens": [
+          2859
+        ],
+        "compactions": 0,
+        "code": 0
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 2859,
+          "finish": "length",
+          "temperature": null,
+          "promptApplied": true,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "backoff-cap",
+      "family": "scheduling",
+      "split": "validation",
+      "round": 2,
+      "profile": "concise",
+      "status": "timeout",
+      "ms": 30249,
+      "tokens": 2849,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        4
+      ],
+      "sourceHash": "1cca25729e2041cb7ba78adcf4179baa0be121d5fe57de49442a41ae7c4d442e",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 2849,
+          "finish": "length",
+          "temperature": null,
+          "promptApplied": true,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "backoff-cap",
+      "family": "scheduling",
+      "split": "validation",
+      "round": 2,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30111,
+      "tokens": null,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        4
+      ],
+      "sourceHash": "1cca25729e2041cb7ba78adcf4179baa0be121d5fe57de49442a41ae7c4d442e",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": null,
+          "finish": null,
+          "temperature": null,
+          "promptApplied": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "nested-items",
+      "family": "billing",
+      "split": "validation",
+      "round": 2,
+      "profile": "default",
+      "status": "no-call",
+      "ms": 28496,
+      "tokens": 4589,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        1,
+        4
+      ],
+      "sourceHash": "5b753763bdac08a68f639c81f8dba1a576f9c8b162532da67be4fa0c026c39da",
+      "client": {
+        "tools": [],
+        "steps": 1,
+        "errors": 0,
+        "tokens": [
+          4589
+        ],
+        "compactions": 0,
+        "code": 0
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 4589,
+          "finish": "length",
+          "temperature": null,
+          "promptApplied": null,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "nested-items",
+      "family": "billing",
+      "split": "validation",
+      "round": 2,
+      "profile": "concise",
+      "status": "timeout",
+      "ms": 30313,
+      "tokens": 2853,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        1,
+        4
+      ],
+      "sourceHash": "5b753763bdac08a68f639c81f8dba1a576f9c8b162532da67be4fa0c026c39da",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 2853,
+          "finish": "length",
+          "temperature": null,
+          "promptApplied": true,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "zero-retries",
+      "family": "defaults",
+      "split": "validation",
+      "round": 3,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30283,
+      "tokens": null,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        3
+      ],
+      "sourceHash": "ece5eb1ec53d24f7c8e0d0da2ab53e97dbca3fc8e6e2f6aebf7b61f022da0ea6",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": null,
+          "finish": null,
+          "temperature": null,
+          "promptApplied": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "zero-retries",
+      "family": "defaults",
+      "split": "validation",
+      "round": 3,
+      "profile": "concise",
+      "status": "timeout",
+      "ms": 30469,
+      "tokens": null,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        3
+      ],
+      "sourceHash": "ece5eb1ec53d24f7c8e0d0da2ab53e97dbca3fc8e6e2f6aebf7b61f022da0ea6",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": null,
+          "finish": null,
+          "temperature": null,
+          "promptApplied": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "route-prefix",
+      "family": "router",
+      "split": "validation",
+      "round": 3,
+      "profile": "concise",
+      "status": "timeout",
+      "ms": 30207,
+      "tokens": 2856,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        4
+      ],
+      "sourceHash": "aeb89cf44a8880205bd7b5e9576a61fbdfed4ff0851c0bb891229674e662d44b",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 2856,
+          "finish": "length",
+          "temperature": null,
+          "promptApplied": true,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "route-prefix",
+      "family": "router",
+      "split": "validation",
+      "round": 3,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30265,
+      "tokens": null,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        4
+      ],
+      "sourceHash": "aeb89cf44a8880205bd7b5e9576a61fbdfed4ff0851c0bb891229674e662d44b",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": null,
+          "finish": null,
+          "temperature": null,
+          "promptApplied": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "median",
+      "family": "analytics",
+      "split": "validation",
+      "round": 3,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30073,
+      "tokens": null,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        4
+      ],
+      "sourceHash": "4549a5c520f53735603565b2a02ddd69f0b4d4513d00dae921d4332ba0d3befc",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": null,
+          "finish": null,
+          "temperature": null,
+          "promptApplied": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "median",
+      "family": "analytics",
+      "split": "validation",
+      "round": 3,
+      "profile": "concise",
+      "status": "timeout",
+      "ms": 30151,
+      "tokens": 2848,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        4
+      ],
+      "sourceHash": "4549a5c520f53735603565b2a02ddd69f0b4d4513d00dae921d4332ba0d3befc",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 2848,
+          "finish": "length",
+          "temperature": null,
+          "promptApplied": true,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "csv-quotes",
+      "family": "export",
+      "split": "validation",
+      "round": 3,
+      "profile": "concise",
+      "status": "timeout",
+      "ms": 30155,
+      "tokens": 2859,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        5
+      ],
+      "sourceHash": "217c3dbbae731e0897f512e70448c181ab1a2f69bc97e74877c860130d961830",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 2859,
+          "finish": "length",
+          "temperature": null,
+          "promptApplied": true,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "csv-quotes",
+      "family": "export",
+      "split": "validation",
+      "round": 3,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30262,
+      "tokens": null,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        5
+      ],
+      "sourceHash": "217c3dbbae731e0897f512e70448c181ab1a2f69bc97e74877c860130d961830",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": null,
+          "finish": null,
+          "temperature": null,
+          "promptApplied": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "backoff-cap",
+      "family": "scheduling",
+      "split": "validation",
+      "round": 3,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30276,
+      "tokens": null,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        4
+      ],
+      "sourceHash": "1cca25729e2041cb7ba78adcf4179baa0be121d5fe57de49442a41ae7c4d442e",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": null,
+          "finish": null,
+          "temperature": null,
+          "promptApplied": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "backoff-cap",
+      "family": "scheduling",
+      "split": "validation",
+      "round": 3,
+      "profile": "concise",
+      "status": "timeout",
+      "ms": 30133,
+      "tokens": null,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        4
+      ],
+      "sourceHash": "1cca25729e2041cb7ba78adcf4179baa0be121d5fe57de49442a41ae7c4d442e",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": null,
+          "finish": null,
+          "temperature": null,
+          "promptApplied": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "nested-items",
+      "family": "billing",
+      "split": "validation",
+      "round": 3,
+      "profile": "concise",
+      "status": "timeout",
+      "ms": 30133,
+      "tokens": null,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        1,
+        4
+      ],
+      "sourceHash": "5b753763bdac08a68f639c81f8dba1a576f9c8b162532da67be4fa0c026c39da",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": null,
+          "finish": null,
+          "temperature": null,
+          "promptApplied": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "nested-items",
+      "family": "billing",
+      "split": "validation",
+      "round": 3,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30109,
+      "tokens": null,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        1,
+        4
+      ],
+      "sourceHash": "5b753763bdac08a68f639c81f8dba1a576f9c8b162532da67be4fa0c026c39da",
+      "client": {
+        "tools": [],
+        "steps": 0,
+        "errors": 0,
+        "tokens": [],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": null,
+          "finish": null,
+          "temperature": null,
+          "promptApplied": null
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "summary": {
+    "candidate": "concise",
+    "recommend": false,
+    "reason": "No repeatable advantage under the selection rule.",
+    "baseline": {
+      "n": 18,
+      "ok": 0,
+      "ms": 541984,
+      "tokens": null,
+      "msPerPass": null,
+      "tokensPerPass": null,
+      "timeouts": 17,
+      "missing": 0
+    },
+    "trial": {
+      "n": 18,
+      "ok": 0,
+      "ms": 531171,
+      "tokens": null,
+      "msPerPass": null,
+      "tokensPerPass": null,
+      "timeouts": 14,
+      "missing": 0
+    },
+    "search": {
+      "n": 6,
+      "ok": 0,
+      "ms": 181638,
+      "tokens": null,
+      "msPerPass": null,
+      "tokensPerPass": null,
+      "timeouts": 6,
+      "missing": 0
+    },
+    "saving": null,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 0,
+    "expected": 18,
+    "complete": true
+  },
+  "recording": true
+}

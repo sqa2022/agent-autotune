@@ -1,0 +1,338 @@
+import { parseArgs } from 'node:util'
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { inventory, localHost } from './wire.js'
+import { resolveBinary, version } from './opencode.js'
+import { direct } from './probe.js'
+import { canary } from './canary.js'
+import { analyzeLog, formatCache } from './cache.js'
+import { experiment, release } from './experiment.js'
+import { loadPack } from './pack.js'
+import { profile } from './profiles.js'
+import { readRecord } from './records.js'
+import { apply, undo } from './apply.js'
+import { html, emit, terminal, seconds } from './report.js'
+
+const help = `Agent Autotune ${release}
+
+Usage
+  agent-autotune demo [--model qwen3:4b]          Replay a recorded run offline
+  agent-autotune canary                          Test the real client without a model
+  agent-autotune doctor                          Check OpenCode and list local models
+  agent-autotune check --model NAME              Verify a fresh file edit
+  agent-autotune check --model NAME --task ID    Reproduce one task
+  agent-autotune probe --model NAME              Test streamed tool calls directly
+  agent-autotune tune --model NAME --budget 20m  Search, then validate on fresh tasks
+  agent-autotune validate --pack FILE            Check a custom task pack
+  agent-autotune cache LOG                       Summarize Ollama prompt-cache timings
+  agent-autotune report RUN                      Rebuild an offline HTML report
+  agent-autotune apply RUN [--write]             Preview or add a local-tuned agent
+  agent-autotune undo [--write]                  Preview or remove an unchanged agent
+
+Options
+  --host URL           Ollama on loopback (default $OLLAMA_HOST or 127.0.0.1:11434)
+  --opencode PATH      OpenCode 1.x executable (default $OPENCODE_BIN or PATH)
+  --out DIR            Run directory (default .agent-autotune/<timestamp>)
+  --timeout 60s        Deadline per trial or direct probe
+  --steps 5            Maximum model steps per coding task (2–12)
+  --repeats 2          Validation rounds per task (1–10)
+  --profiles LIST      Select among concise,serial,direct (default concise,serial)
+  --pack FILE          Use a JSON pack instead of the built-in maintenance tasks
+  --profile NAME       Check one profile (default, concise, serial or direct)
+  --resume             Continue an interrupted tune with the original --out
+  --full               Validate even if every search trial timed out
+  --project DIR        Project for apply and undo (default current directory)
+  --json               Print machine-readable output
+  --help, --version
+
+RUN is a run directory or its report.json. No settings change during a trial.`
+
+const switches = ['json', 'write', 'resume', 'full', 'help', 'version']
+const options = Object.fromEntries(
+  [
+    'host',
+    'opencode',
+    'model',
+    'out',
+    'timeout',
+    'budget',
+    'steps',
+    'repeats',
+    'profiles',
+    'pack',
+    'project',
+    'task',
+    'profile',
+    ...switches,
+  ].map((k) => [k, { type: switches.includes(k) ? 'boolean' : 'string' }]),
+)
+options.help.short = 'h'
+options.version.short = 'v'
+const valid = {
+  doctor: 'host opencode',
+  probe: 'model host timeout',
+  demo: 'out model',
+  canary: 'opencode timeout',
+  check: 'model host opencode out timeout steps task pack profile',
+  tune: 'model host opencode out timeout steps profiles repeats budget pack resume full',
+  apply: 'project write host opencode',
+  undo: 'project write',
+  report: 'out',
+  validate: 'pack',
+  cache: '',
+}
+
+export function duration(value) {
+  const match = /^([1-9]\d*)(s|m|h)$/.exec(value)
+  if (!match) throw Error('Use a duration like 45s, 20m or 1h.')
+  const ms = Number(match[1]) * { s: 1000, m: 60000, h: 3600000 }[match[2]]
+  if (ms > 86400000) throw Error('Duration exceeds 24 hours.')
+  return ms
+}
+
+function integer(value, min, max, name) {
+  if (!/^\d+$/.test(value) || +value < min || +value > max)
+    throw Error(`--${name} must be ${min}–${max}`)
+  return Number(value)
+}
+
+export function parse(args) {
+  const {
+    values: v,
+    positionals: [cmd, input, ...rest],
+  } = parseArgs({ args, options, allowPositionals: true })
+  if (!cmd || v.help || v.version || cmd === 'help') return { cmd: 'help', v }
+  if (!Object.hasOwn(valid, cmd)) throw Error(`Unknown command "${cmd}". Run agent-autotune --help.`)
+  for (const k of Object.keys(v)) {
+    if (k !== 'json' && !valid[cmd].split(' ').includes(k))
+      throw Error(`--${k} does not apply to ${cmd}`)
+  }
+  if (rest.length || ['report', 'apply', 'cache'].includes(cmd) !== Boolean(input))
+    throw Error(`Check the arguments for ${cmd}. See --help.`)
+  if (['probe', 'tune', 'check'].includes(cmd) && !v.model)
+    throw Error('Choose an installed model with --model. Run doctor to list models.')
+  if (cmd === 'tune' && !v.budget) throw Error('Set a time limit, for example --budget 20m.')
+  if (v.resume && !v.out) throw Error('Use --out with --resume.')
+  const candidates = cmd === 'tune' ? (v.profiles ?? 'concise,serial').split(',') : []
+  if (candidates.includes('default') || new Set(candidates).size !== candidates.length)
+    throw Error('Choose distinct candidates. The default is always included.')
+  for (const name of candidates) profile(name)
+  if (cmd === 'check' && v.pack && !v.task) throw Error('Choose one task from the pack with --task.')
+  if (v.profile != null) profile(v.profile)
+  const timeout = duration(v.timeout ?? '60s')
+  return {
+    cmd,
+    input,
+    v,
+    settings: {
+      mode: cmd,
+      binary: resolveBinary(v.opencode),
+      model: v.model,
+      resume: v.resume,
+      pack: v.pack,
+      full: v.full,
+      budget: v.budget ? duration(v.budget) : Math.min(86400000, timeout + 120000),
+      steps: integer(v.steps ?? '5', 2, 12, 'steps'),
+      repeats: integer(v.repeats ?? '2', 1, 10, 'repeats'),
+      candidates,
+      timeout,
+      task: v.task,
+      checkProfile: v.profile,
+      dir: v.out ?? join('.agent-autotune', new Date().toISOString().replace(/[:.]/g, '-')),
+    },
+  }
+}
+
+export async function main(args) {
+  const { cmd, v, input, settings: cfg } = parse(args)
+  const print = (data, human) => console.log(v.json ? JSON.stringify(data) : human)
+  const info = (line) => {
+    if (!v.json) console.error(line)
+  }
+  if (cmd === 'help') {
+    console.log(v.version ? release : help)
+    return 0
+  }
+  if (cmd === 'cache') {
+    const counters = await analyzeLog(input)
+    print(counters, formatCache(counters))
+    return 0
+  }
+  if (cmd === 'validate') {
+    const { tasks, hash } = await loadPack(v.pack)
+    print({ tasks: tasks.length, hash }, `${tasks.length} tasks · ${hash}`)
+    return 0
+  }
+  if (cmd === 'report' || cmd === 'demo') {
+    const demo = cmd === 'demo'
+    if (demo && v.model && !['qwen3:1.7b', 'qwen3:4b'].includes(v.model))
+      throw Error('Recordings available for qwen3:1.7b and qwen3:4b.')
+    const path = demo
+      ? new URL(
+          `../recordings/${v.model === 'qwen3:4b' ? 'qwen3-4b' : 'qwen3-1.7b'}.json`,
+          import.meta.url,
+        )
+      : input.endsWith('.json')
+        ? input
+        : join(input, 'report.json')
+    const data = readRecord(path)
+    if (demo) data.recording = true
+    mkdirSync(cfg.dir, { recursive: true })
+    const out = join(cfg.dir, 'report.html')
+    writeFileSync(out, html(data), { flag: 'wx' })
+    print({ ...data, html: resolve(out) }, terminal(data) + '\n\nReport   ' + resolve(out))
+    return 0
+  }
+  if (cmd === 'apply' || cmd === 'undo') {
+    const project = v.project ?? '.'
+    const record =
+      cmd === 'apply' ? readRecord(input.endsWith('.json') ? input : join(input, 'report.json')) : null
+    if (record && v.write) {
+      apply(record, project, false)
+      const m = record.manifest
+      const current = await inventory(
+        localHost(v.host || process.env.OLLAMA_HOST || undefined),
+        m.model.name,
+      )
+      if (
+        current.digest !== m.model.digest ||
+        current.server !== m.model.server ||
+        version(cfg.binary) !== m.opencode
+      ) {
+        throw Error('Model or client version changed. Run a new comparison before writing.')
+      }
+    }
+    const result = record ? apply(record, project, v.write) : undo(project, v.write)
+    print(
+      result,
+      [result.action + '  ' + result.file, result.content, !v.write ? 'Add --write to confirm.' : '']
+        .filter(Boolean)
+        .join('\n'),
+    )
+    return 0
+  }
+  const host = cmd === 'canary' ? null : localHost(v.host || process.env.OLLAMA_HOST || undefined)
+  if (cmd === 'doctor') {
+    const details = { host, node: process.version, issues: [] }
+    try {
+      details.opencode = version(cfg.binary)
+    } catch (err) {
+      details.issues.push(err.message)
+    }
+    try {
+      Object.assign(details, await inventory(host))
+      if (!details.models.length)
+        details.issues.push('No local models found. Pull a tool-capable model in Ollama.')
+    } catch (err) {
+      details.issues.push(err.message)
+    }
+    print(
+      details,
+      [
+        `Node      ${details.node}`,
+        `OpenCode  ${details.opencode ?? 'unavailable'}`,
+        `Ollama    ${details.server ?? 'unavailable'}   ${host}`,
+        ...(details.models ?? []).map((m) => `  ${m.name}   ${m.quant}   ${m.digest.slice(0, 12)}`),
+        ...details.issues,
+        ...(!details.issues.length
+          ? [`\nNext   agent-autotune check --model ${details.models[0].name}`]
+          : []),
+      ].join('\n'),
+    )
+    return details.issues.length ? 1 : 0
+  }
+  const controller = new AbortController()
+  const interrupt = () => controller.abort()
+  process.once('SIGINT', interrupt)
+  process.once('SIGTERM', interrupt)
+  try {
+    if (cmd === 'canary') {
+      const opencode = version(cfg.binary)
+      const checks = []
+      info(`OpenCode ${opencode} · scripted loopback provider · no model`)
+      for (const kind of ['edit', 'parallel', 'compaction']) {
+        if (controller.signal.aborted) return 130
+        const result = await canary({
+          binary: cfg.binary,
+          kind,
+          timeout: cfg.timeout,
+          signal: controller.signal,
+        })
+        checks.push(result)
+        info(
+          `${kind.padEnd(14)}${result.status.padEnd(16)}${seconds(result.ms)}   ${result.tools.map((t) => t.tool + (t.ok ? '' : '!')).join(' → ')}`,
+        )
+      }
+      if (v.json) print({ opencode, scripted: true, checks })
+      return checks.every((c) => c.status === 'pass') ? 0 : 2
+    }
+    if (cmd === 'probe') {
+      const model = await inventory(host, cfg.model)
+      const probes = []
+      for (const count of [1, 2]) {
+        probes.push(
+          await direct({
+            host,
+            model: model.name,
+            count,
+            timeout: cfg.timeout,
+            signal: controller.signal,
+          }),
+        )
+      }
+      print(
+        { model, probes },
+        probes
+          .map(
+            (p) =>
+              `${p.requested} lookup(s)   ${p.status}   Result consumed: ${p.consumed ? 'yes' : 'no'}`,
+          )
+          .join('\n'),
+      )
+      return probes.every((p) => p.consumed) ? 0 : 2
+    }
+    if (!v.resume && existsSync(join(cfg.dir, 'report.html')))
+      throw Error('A report already exists here. Choose another --out.')
+    info(`Run   ${cfg.dir}`)
+    const data = await experiment({
+      ...cfg,
+      host,
+      signal: controller.signal,
+      progress(event) {
+        if (event.warmup) info(`Warming up ${event.warmup}`)
+        if (event.candidate) info(`\nValidation   default vs ${event.candidate}`)
+        if (event.job)
+          info(
+            `[${event.index}/${event.total}] ${event.job.task.id} · ${event.job.name} · round ${event.job.round}`,
+          )
+        if (event.row) info(`  ${event.row.status}   ${seconds(event.row.ms)}`)
+      },
+    })
+    emit(data, cfg.dir)
+    const out = resolve(cfg.dir, 'report.html')
+    print({ ...data, html: out }, '\n' + terminal(data) + '\n\nReport   ' + out)
+    if (controller.signal.aborted) return 130
+    if (data.stopReason === 'search-timeouts') {
+      info(
+        'Every search trial timed out. Start a new run with a longer --timeout, or use --resume --full.',
+      )
+      return 3
+    }
+    if (!data.summary.complete) {
+      info(
+        cmd === 'tune'
+          ? 'Budget reached. Resume with --resume and the same --out.'
+          : 'Check budget reached.',
+      )
+      return 3
+    }
+    if (cmd === 'check' && data.rows[0].status !== 'pass') {
+      info(`Compare the direct endpoint with agent-autotune probe --model ${v.model}`)
+      return 2
+    }
+    return 0
+  } finally {
+    process.removeListener('SIGINT', interrupt)
+    process.removeListener('SIGTERM', interrupt)
+  }
+}

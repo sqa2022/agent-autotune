@@ -1,0 +1,419 @@
+[
+  {
+    "id": "last-page",
+    "family": "pagination",
+    "split": "search",
+    "fn": "pageCount",
+    "issue": "A partial page must count as a full page. Empty lists should have zero pages. The page size is a positive integer.",
+    "source": "function pageCount(items, size) {\n  return Math.floor(items / size);\n}\n",
+    "visible": [
+      [
+        [
+          21,
+          10
+        ],
+        3
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          20,
+          10
+        ],
+        2
+      ],
+      [
+        [
+          0,
+          3
+        ],
+        0
+      ],
+      [
+        [
+          1,
+          50
+        ],
+        1
+      ],
+      [
+        [
+          25,
+          4
+        ],
+        7
+      ]
+    ]
+  },
+  {
+    "id": "header-lookup",
+    "family": "http",
+    "split": "search",
+    "fn": "header",
+    "issue": "Request header names are case insensitive. Return the matching value, or an empty string if there is no match.",
+    "source": "function header(headers, name) {\n  return headers[name] || \"\";\n}\n",
+    "visible": [
+      [
+        [
+          {
+            "X-Request-Id": "abc"
+          },
+          "x-request-id"
+        ],
+        "abc"
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          {
+            "accept": "a"
+          },
+          "ACCEPT"
+        ],
+        "a"
+      ],
+      [
+        [
+          {},
+          "cookie"
+        ],
+        ""
+      ],
+      [
+        [
+          {
+            "foo": "x",
+            "BAR": "y"
+          },
+          "bar"
+        ],
+        "y"
+      ]
+    ]
+  },
+  {
+    "id": "zero-retries",
+    "family": "defaults",
+    "split": "validation",
+    "fn": "retryLimit",
+    "issue": "Zero is a valid retry count. Only null and missing retry counts should fall back to 3.",
+    "source": "function retryLimit(options) {\n  return options.retries || 3;\n}\n",
+    "visible": [
+      [
+        [
+          {
+            "retries": 0
+          }
+        ],
+        0
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          {
+            "retries": 5
+          }
+        ],
+        5
+      ],
+      [
+        [
+          {}
+        ],
+        3
+      ],
+      [
+        [
+          {
+            "retries": null
+          }
+        ],
+        3
+      ]
+    ]
+  },
+  {
+    "id": "route-prefix",
+    "family": "router",
+    "split": "validation",
+    "fn": "matches",
+    "issue": "Match an exact route or a child separated by a slash. A route like /users-old must not match /users. Prefixes never end in a slash.",
+    "source": "function matches(path, prefix) {\n  return path.startsWith(prefix);\n}\n",
+    "visible": [
+      [
+        [
+          "/users-old",
+          "/users"
+        ],
+        false
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          "/users",
+          "/users"
+        ],
+        true
+      ],
+      [
+        [
+          "/post/7",
+          "/post"
+        ],
+        true
+      ],
+      [
+        [
+          "/app2",
+          "/app"
+        ],
+        false
+      ],
+      [
+        [
+          "/v1/a",
+          "/v2"
+        ],
+        false
+      ]
+    ]
+  },
+  {
+    "id": "median",
+    "family": "analytics",
+    "split": "validation",
+    "fn": "median",
+    "issue": "Compute the numeric median of a nonempty array of numbers. For an even length, average the middle two values.",
+    "source": "function median(values) {\n  return values.sort()[Math.floor(values.length / 2)];\n}\n",
+    "visible": [
+      [
+        [
+          [
+            2,
+            10,
+            3
+          ]
+        ],
+        3
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          [
+            7,
+            1,
+            12,
+            3
+          ]
+        ],
+        5
+      ],
+      [
+        [
+          [
+            -8,
+            3,
+            2,
+            -3
+          ]
+        ],
+        -0.5
+      ],
+      [
+        [
+          [
+            9
+          ]
+        ],
+        9
+      ],
+      [
+        [
+          [
+            2,
+            2,
+            6
+          ]
+        ],
+        2
+      ]
+    ]
+  },
+  {
+    "id": "csv-quotes",
+    "family": "export",
+    "split": "validation",
+    "fn": "escapeCell",
+    "issue": "Produce a single CSV cell. Enclose it in double quotes only if it contains a comma, CR, LF or a double quote. Double each internal quote.",
+    "source": "function escapeCell(text) {\n  return text.includes(\",\") ? '\"' + text + '\"' : text;\n}\n",
+    "visible": [
+      [
+        [
+          "a\"b"
+        ],
+        "\"a\"\"b\""
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          "x,y"
+        ],
+        "\"x,y\""
+      ],
+      [
+        [
+          "x\ny"
+        ],
+        "\"x\ny\""
+      ],
+      [
+        [
+          "a\rb"
+        ],
+        "\"a\rb\""
+      ],
+      [
+        [
+          "two \"a\" and \"b\""
+        ],
+        "\"two \"\"a\"\" and \"\"b\"\"\""
+      ],
+      [
+        [
+          "plain"
+        ],
+        "plain"
+      ]
+    ]
+  },
+  {
+    "id": "backoff-cap",
+    "family": "scheduling",
+    "split": "validation",
+    "fn": "delay",
+    "issue": "Retry delays double on every attempt starting at attempt 0. Clamp the result to cap, even on the first attempt.",
+    "source": "function delay(attempt, base, cap) {\n  return base * (2 ** attempt);\n}\n",
+    "visible": [
+      [
+        [
+          4,
+          100,
+          900
+        ],
+        900
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          0,
+          20,
+          50
+        ],
+        20
+      ],
+      [
+        [
+          0,
+          100,
+          5
+        ],
+        5
+      ],
+      [
+        [
+          2,
+          5,
+          30
+        ],
+        20
+      ],
+      [
+        [
+          1,
+          5,
+          0
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": "nested-items",
+    "family": "billing",
+    "split": "validation",
+    "fn": "total",
+    "issue": "Calculate the total in cents by summing unit price times quantity for each active line. Ignore cancelled lines. Return zero for an empty cart.",
+    "source": "function total(lines) {\n  return lines.reduce((sum, line) => sum + line.price, 0);\n}\n",
+    "visible": [
+      [
+        [
+          [
+            {
+              "price": 200,
+              "quantity": 3
+            }
+          ]
+        ],
+        600
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          []
+        ],
+        0
+      ],
+      [
+        [
+          [
+            {
+              "price": 50,
+              "quantity": 3,
+              "cancelled": true
+            },
+            {
+              "price": 15,
+              "quantity": 4
+            }
+          ]
+        ],
+        60
+      ],
+      [
+        [
+          [
+            {
+              "price": 15,
+              "quantity": 0
+            }
+          ]
+        ],
+        0
+      ],
+      [
+        [
+          [
+            {
+              "price": 5,
+              "quantity": 2
+            },
+            {
+              "price": 1,
+              "quantity": 2,
+              "cancelled": false
+            }
+          ]
+        ],
+        12
+      ]
+    ]
+  }
+]

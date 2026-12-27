@@ -1,0 +1,82 @@
+{
+  "opencode": "1.19.6",
+  "scripted": true,
+  "checks": [
+    {
+      "kind": "edit",
+      "status": "pass",
+      "ms": 4912,
+      "evidence": {
+        "read": true
+      },
+      "tools": [
+        {
+          "tool": "read",
+          "ok": true
+        },
+        {
+          "tool": "edit",
+          "ok": true
+        },
+        {
+          "tool": "checks_run",
+          "ok": true
+        }
+      ],
+      "verified": true
+    },
+    {
+      "kind": "parallel",
+      "status": "pass",
+      "ms": 6041,
+      "evidence": {
+        "read": true,
+        "bothIds": true
+      },
+      "tools": [
+        {
+          "tool": "read",
+          "ok": true
+        },
+        {
+          "tool": "read",
+          "ok": true
+        },
+        {
+          "tool": "edit",
+          "ok": true
+        },
+        {
+          "tool": "checks_run",
+          "ok": true
+        }
+      ],
+      "verified": true
+    },
+    {
+      "kind": "compaction",
+      "status": "pass",
+      "ms": 5030,
+      "evidence": {
+        "read": true,
+        "summary": true,
+        "resumed": true
+      },
+      "tools": [
+        {
+          "tool": "read",
+          "ok": true
+        },
+        {
+          "tool": "edit",
+          "ok": true
+        },
+        {
+          "tool": "checks_run",
+          "ok": true
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

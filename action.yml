@@ -1,0 +1,30 @@
+name: Agent Autotune
+description: Exercise OpenCode edits, parallel tool calls and context compaction without a model.
+inputs:
+  opencode-bin:
+    description: Path to an installed OpenCode 1.x binary. Leave blank to use the pinned Linux x64 package.
+    required: false
+    default: ''
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: 24
+    - name: Verify client behavior
+      shell: bash
+      env:
+        OPENCODE_BIN: ${{ inputs.opencode-bin }}
+      run: |
+        set -euo pipefail
+        npm ci --prefix "$GITHUB_ACTION_PATH" --ignore-scripts --no-audit --no-fund
+        if [[ -z "$OPENCODE_BIN" ]]; then
+          if [[ "$RUNNER_OS/$RUNNER_ARCH" != "Linux/X64" ]]; then
+            echo "Supply opencode-bin for this runner." >&2
+            exit 1
+          fi
+          client="$(mktemp -d "$RUNNER_TEMP/opencode.XXXXXXXX")"
+          npm install --prefix "$client" --ignore-scripts --no-audit --no-fund opencode-linux-x64@1.19.6
+          export OPENCODE_BIN="$client/node_modules/opencode-linux-x64/bin/opencode"
+        fi
+        node "$GITHUB_ACTION_PATH/bin/agent-autotune.js" canary

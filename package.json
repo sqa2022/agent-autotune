@@ -1,0 +1,50 @@
+{
+  "name": "agent-autotune",
+  "version": "0.1.0",
+  "description": "Test OpenCode on your local Ollama model. Compare settings on fresh coding tasks and keep a reversible patch.",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "sqa2022",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sqa2022/agent-autotune.git"
+  },
+  "bugs": "https://github.com/sqa2022/agent-autotune/issues",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "bin": {
+    "agent-autotune": "bin/agent-autotune.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "examples",
+    "recordings",
+    "docs",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/agent-autotune.js",
+    "check": "node scripts/check.js",
+    "smoke": "node scripts/smoke.js"
+  },
+  "keywords": [
+    "opencode",
+    "ollama",
+    "agent-evaluation",
+    "benchmark",
+    "llm",
+    "tool-calling"
+  ],
+  "dependencies": {
+    "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
+    "quickjs-emscripten-core": "0.32.0"
+  },
+  "bundleDependencies": [
+    "quickjs-emscripten-core",
+    "@jitl/quickjs-wasmfile-release-sync"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "last-page": "function pageCount(items, size) {\n  return Math.ceil(items / size);\n}\n",
+  "header-lookup": "function header(headers, name) {\n  return Object.entries(headers).find(([k]) => k.toLowerCase() === name.toLowerCase())?.[1] ?? \"\";\n}\n",
+  "zero-retries": "function retryLimit(options) {\n  return options.retries ?? 3;\n}\n",
+  "route-prefix": "function matches(path, prefix) {\n  return path === prefix || path.startsWith(prefix + \"/\");\n}\n",
+  "median": "function median(values) {\n  return ((v,n)=>(v[(n-1)>>1]+v[n>>1])/2)(values.sort((a,b)=>a-b),values.length);\n}\n",
+  "csv-quotes": "function escapeCell(text) {\n  return /[,\"\\r\\n]/.test(text) ? '\"' + text.replace(/\"/g, '\"\"') + '\"' : text;\n}\n",
+  "backoff-cap": "function delay(attempt, base, cap) {\n  return Math.min(base * 2 ** attempt, cap);\n}\n",
+  "nested-items": "function total(lines) {\n  return lines.reduce((n,x)=> x.cancelled ? n : n + x.quantity*x.price, 0);\n}\n"
+}
