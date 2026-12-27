@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { listen } from '../src/wire.js'
 import { evolve, verifyEvolution } from '../src/evolution.js'
-import { audit } from '../src/proof.js'
+import { audit, confirmTransfer, transferText } from '../src/proof.js'
 import { diffRuns } from '../src/compare-runs.js'
 import {
   cascades,
@@ -302,6 +302,12 @@ test('interruption, immutable search selection, audit, gate, read-only MCP and t
   assert.match(result.result.content[0].text, /diff --git/)
   assert.equal(readFileSync(join(root, file), 'utf8'), source)
   assert.ok(!calls.join('').includes('987654'))
+  writeFileSync(cases, JSON.stringify({ issue, visible: [[[-1], 3]], hidden }))
+  const rejected = await suggest(options)
+  assert.equal(rejected.patch, null)
+  assert.match(rejected.feedback, /expected 3/)
+  assert.doesNotMatch(rejected.feedback, /987654/)
+  assert.equal(readFileSync(join(root, file), 'utf8'), source)
   mdl.digest = 'b'.repeat(64)
   await assert.rejects(suggest(options), /changed/)
   assert.ok(!existsSync(join(opt.dir, 'run.lock')))
@@ -406,6 +412,24 @@ test('a new holdout requires identical search inputs and a different validation 
   assert.deepEqual(next.selected, first.selected)
   assert.equal(next.manifest.priorSuite, first.manifest.suite)
   assert.equal(next.complete, true)
+  const previous = { data: first, dir: opt.dir },
+    current = { data: next, dir: follow.dir }
+  const verified = await confirmTransfer(previous, current, opt.suite, suite)
+  assert.equal(verified.reproduced, true)
+  assert.equal(verified.ok, true)
+  assert.match(transferText(verified), /PASS/)
+  const wrong = structuredClone(previous)
+  wrong.data.rows[0].ms++
+  await assert.rejects(confirmTransfer(wrong, current, opt.suite, suite), /same model/)
+  await assert.rejects(confirmTransfer(current, previous, suite, opt.suite), /completed retest/)
+  const demo = await confirmTransfer(
+    { ...previous, data: { ...first, recording: true } },
+    current,
+    opt.suite,
+    suite,
+  )
+  assert.equal(demo.ok, false)
+  assert.equal(demo.local, false)
   assert.equal((await audit(next, follow.dir, suite)).totals.graded, next.rows.length)
   assert.deepEqual(
     await evolve({ ...follow, priorSuite: undefined, reuseSearch: undefined, resume: true }),

@@ -1,0 +1,20 @@
+'use strict';
+module.exports = (flag, argv) => {
+	argv = argv || process.argv;
+
+	const terminatorPos = argv.indexOf('--');
+	const prefix = /^-{1,2}/.test(flag) ? '' : '--';
+	let pos = argv.indexOf(prefix + flag);
+let pos = argv.indexOf(prefix + flag);
+if (prefix === '--' && pos === -1) {
+  pos = argv.indexOf('-' + flag);
+}
+else if (prefix === '' && pos === -_1) {
+  pos = argv.indexOf('-' + flag);
+}
+else {
+  pos = pos;
+}
+
+return pos !== -1 && (terminatorPos === -1 ? true : pos < terminatorPos);
+};

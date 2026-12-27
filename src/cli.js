@@ -17,7 +17,7 @@ import { commits, captureAll, verifySuite, readJson, builtinSuite, loadSuite } f
 import { grade, gradeText, readAnswers, selectJobs, writeJobs, compareGrades } from './exchange.js'
 import { stress, stressText } from './stress.js'
 import { diffRuns, diffText } from './compare-runs.js'
-import { readEvolution, audit, recordings } from './proof.js'
+import { readEvolution, audit, recordings, confirmTransfer, transferText } from './proof.js'
 import { printRun, savePage } from './compare-report.js'
 import { suggest, savePatch } from './repair.js'
 import { serveMCP } from './mcp.js'
@@ -59,7 +59,7 @@ Options
   --agent NAME         opencode (default), ollama or auto to search both
   --suite FILE         history (default), runner, fresh or a captured JSON suite
   --split NAME         Export or grade validation (default) or search
-  --against FILE       Regrade earlier JSONL answers and flag lost passes
+  --against PATH       Earlier JSONL for grade or the original run for a retest gate
   --task ID            Select one task for check, export or grade
   --generations N      Search rounds after the baseline (1–8, default 2)
   --width N            Proposals per search round (1–4, default 2)
@@ -68,6 +68,7 @@ Options
   --prior-suite FILE   Use that search unchanged on new validation families
   --text               Try plain code on failed structured edits (--agent auto)
   --keep-edits         Save generated source for local regrading and report diffs
+  --all                Include all eight historical comparisons in one demo
   --recording NAME     Offline demo (fresh4, credit4, text4, runner4, direct4, direct7, history4, history7 or instruct)
   --from NAME          First arm for compare (baseline, manual or learned)
   --to NAME            Second arm for compare (both default to learned)
@@ -104,6 +105,7 @@ const switches = [
   'partial-credit',
   'verify',
   'fail-on-loss',
+  'all',
 ]
 const options = Object.fromEntries(
   [
@@ -148,13 +150,13 @@ const valid = {
   grade: 'suite split task project against',
   audit: 'suite out',
   stress: 'suite project',
-  gate: 'suite verify',
+  gate: 'suite verify against prior-suite',
   compare: 'suite from to verify fail-on-loss',
   fix: 'project file cases host opencode out',
   mcp: 'project file cases host opencode',
   doctor: 'host opencode',
   probe: 'model host timeout',
-  demo: 'out model profile recording',
+  demo: 'out model profile recording all',
   canary: 'opencode timeout',
   check: 'model host opencode out timeout steps task pack profile no-thinking',
   tune: 'model host opencode out timeout steps profiles repeats budget pack resume full no-thinking',
@@ -208,6 +210,8 @@ export function parse(args) {
         ].includes(cmd) !== Boolean(input)
   )
     throw Error(`Check the arguments for ${cmd}. See --help.`)
+  if (v.all && (v.model || v.profile || v.recording))
+    throw Error('Use --all without a model, profile or recording')
   if (v.recipe !== undefined) {
     if (!recordings.has(v.recipe)) throw Error('Choose a built-in historical recording for --recipe')
     const { manifest: m } = readEvolution(v.recipe).data
@@ -245,6 +249,10 @@ export function parse(args) {
     throw Error(
       'Use --recording fresh4, credit4, text4, runner4, direct4, direct7, history4, history7 or instruct on its own',
     )
+  if (cmd === 'gate' && v.against !== undefined) {
+    if (!v.against) throw Error('Supply the original run with --against')
+    v.verify = true
+  }
   if ((cmd === 'compare' || cmd === 'gate') && v.suite && !v.verify && !v['fail-on-loss'])
     throw Error('Use --verify to regrade a custom suite')
   if (cmd === 'capture' && !v.out) throw Error('Choose a suite file with --out')
@@ -254,8 +262,11 @@ export function parse(args) {
     (cmd === 'mcp' && Boolean(v.file) !== Boolean(v.cases))
   )
     throw Error('Supply both --file and --cases')
-  if (v['prior-suite'] !== undefined && (!v['prior-suite'] || !v['reuse-search']))
-    throw Error('Supply --prior-suite together with --reuse-search')
+  if (
+    v['prior-suite'] !== undefined &&
+    (!v['prior-suite'] || !(cmd === 'gate' ? v.against : v['reuse-search']))
+  )
+    throw Error('Supply --prior-suite with --reuse-search for evolve or --against for gate')
   if (v.resume && v['reuse-search']) throw Error('Resume without --reuse-search')
   if (v.resume && !v.out) throw Error('Use --out with --resume.')
   const candidates = cmd === 'tune' ? (v.profiles ?? 'concise,serial').split(',') : []
@@ -339,7 +350,11 @@ export async function main(args) {
       const file = resolve(v.out)
       print(
         { suite: jobs.suite, split: jobs.split, tasks: jobs.tasks.length, file },
-        jobs.tasks.length + ' ' + jobs.split + ' tasks · ' + file,
+        jobs.tasks.length +
+          ' ' +
+          jobs.split +
+          (jobs.tasks.length === 1 ? ' task · ' : ' tasks · ') +
+          file,
       )
       return 0
     }
@@ -372,7 +387,13 @@ export async function main(args) {
         ? v.out
           ? 'Patch saved to ' + resolve(v.out)
           : result.patch
-        : 'No verified patch · ' + result.row.status,
+        : 'No patch written · ' +
+            result.row.status +
+            ' · public ' +
+            result.row.visible.join('/') +
+            ' · hidden ' +
+            result.row.hidden.join('/') +
+            (result.feedback ? '\n' + result.feedback : ''),
     )
     return result.patch ? 0 : 2
   }
@@ -397,6 +418,16 @@ export async function main(args) {
   if (cmd === 'gate' || cmd === 'audit') {
     const { data, dir } = readEvolution(input)
     if (cmd === 'gate') {
+      if (v.against) {
+        const result = await confirmTransfer(
+          readEvolution(v.against),
+          { data, dir },
+          v['prior-suite'],
+          v.suite,
+        )
+        print(result, transferText(result))
+        return result.ok ? 0 : 2
+      }
       if (v.verify) await audit(data, dir, v.suite)
       const ok = data.summary.qualified && !data.recording && data.manifest.release === release
       print(
@@ -456,7 +487,23 @@ export async function main(args) {
           : input,
       )
       const proof = demo || cfg.keepEdits ? await audit(data, dir, v.suite) : null
-      const out = savePage(data, cfg.dir, proof, true)
+      const others = v.all ? [] : undefined
+      if (others) {
+        for (const id of recordings) {
+          if (id === 'credit4') continue
+          const saved = readEvolution(id)
+          others.push({ id, data: saved.data, proof: await audit(saved.data, saved.dir) })
+        }
+      }
+      const out = savePage(data, cfg.dir, proof, true, others)
+      if (others) {
+        const included = ['credit4', ...others.map((r) => r.id)]
+        print(
+          { recordings: included, html: out },
+          included.length + ' comparisons regraded. Open the report and pick a recording.\n' + out,
+        )
+        return 0
+      }
       print({ ...data, html: out }, printRun(data) + '\n\nReport   ' + out)
       return 0
     }

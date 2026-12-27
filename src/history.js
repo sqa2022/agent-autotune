@@ -11,12 +11,12 @@ const builtIn = new Map(
     new URL('../examples/' + id + '.json', import.meta.url),
   ]),
 )
-export const builtinSuite = (hash) =>
-  hash === '207cb0be173bb028f7117f278af54661efe04935abd64907e81c1c9823f13710'
-    ? 'fresh'
-    : hash === 'b912133e03626c7cb25ffa6b0cf40fb13d2ed3d942f7dee0c34f388ece084d14'
-      ? 'runner'
-      : 'history'
+const suiteNames = new Map([
+  ['a02a5897f39652c1b6af177038db8dd6dae48cda3a5dbccbbc5f273c506c4869', 'history'],
+  ['b912133e03626c7cb25ffa6b0cf40fb13d2ed3d942f7dee0c34f388ece084d14', 'runner'],
+  ['207cb0be173bb028f7117f278af54661efe04935abd64907e81c1c9823f13710', 'fresh'],
+])
+export const builtinSuite = (hash) => suiteNames.get(hash)
 const slug = /^[a-z0-9][a-z0-9-]{0,54}$/
 export const readJson = (path) => JSON.parse(readFileSync(path, 'utf8').replace(/^\uFEFF/, ''))
 export function fileName(path) {

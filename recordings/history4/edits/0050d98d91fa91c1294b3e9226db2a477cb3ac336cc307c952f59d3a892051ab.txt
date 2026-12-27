@@ -1,0 +1,62 @@
+'use strict';
+
+module.exports = (string, needle, replacement, options = {}) => {
+	if (typeof string !== 'string') {
+		throw new TypeError(`Expected input to be a string, got ${typeof string}`);
+	}
+
+	if (!(typeof needle === 'string' && needle.length > 0) ||
+		!(typeof replacement === 'string' || typeof replacement === 'function')) {
+		return string;
+	}
+
+	let result = '';
+	let matchCount = 0;
+	let prevIndex = options.fromIndex > 0 ? options.fromIndex : 0;
+  if (options.caseInsensitive === true) {
+    const lowerString = string.toLowerCase();
+    const lowerNeedle = needle.toLowerCase();
+    const lowerResult = '';
+    let lowerPrevIndex = 0;
+    let lowerMatchCount = 0;
+    while (true) {
+      const lowerIndex = lowerString.indexOf(lowerNeedle, lowerPrevIndex);
+      if (lowerIndex === -1) break;
+      lowerMatchCount++;
+      const lowerReplaceStr = typeof replacement === 'string' ? replacement : replacement(needle, lowerMatchCount, string, index);
+      const lowerBeginSlice = lowerMatchCount === 1 ? 0 : lowerPrevIndex;
+      lowerResult += lowerString.slice(lowerBeginSlice, lowerIndex) + lowerReplaceStr;
+      lowerPrevIndex = lowerIndex + lowerNeedle.length;
+    }
+    return lowerResult + string.slice(prevIndex);
+  }
+
+	if (prevIndex > string.length) {
+		return string;
+	}
+
+	while (true) { // eslint-disable-line no-constant-condition
+		const index = string.indexOf(needle, prevIndex);
+
+		if (index === -1) {
+			break;
+		}
+
+		matchCount++;
+
+		const replaceStr = typeof replacement === 'string' ? replacement : replacement(needle, matchCount, string, index);
+
+		// Get the initial part of the string on the first iteration
+		const beginSlice = matchCount === 1 ? 0 : prevIndex;
+
+		result += string.slice(beginSlice, index) + replaceStr;
+
+		prevIndex = index + needle.length;
+	}
+
+	if (matchCount === 0) {
+		return string;
+	}
+
+	return result + string.slice(prevIndex);
+};

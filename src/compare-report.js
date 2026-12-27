@@ -1,7 +1,8 @@
+import { builtinSuite } from './history.js'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, cost } from './policy.js'
-import { failures, failureStage } from './comparison.js'
+import { failures, failureStage, pairs } from './comparison.js'
 import { verifyEvolution } from './evolution.js'
 import { unified } from './repair.js'
 import { save } from './experiment.js'
@@ -43,6 +44,20 @@ const lead = (d) => {
   return x.wins + ' gained, ' + x.losses + ' lost against the default in ' + x.paired + ' pairs.'
 }
 const armLabels = (d) => ['Default', 'Manual', retest(d) ? 'Retest' : 'Learned']
+function editorName(policy) {
+  const names = {
+    code: 'a full file in a JavaScript code block',
+    block: 'a literal search and replace block',
+    exact: 'an exact text replacement',
+    file: 'the full file as a JSON string',
+    range: 'a line range',
+    concise: 'shorter instructions',
+  }
+  if (policy.mode === 'cascade') return policy.actions.map(editorName).join(' → ')
+  if (policy.mode === 'route') return describe(policy)
+  const name = names[policy.mode] ?? describe({ mode: policy.mode })
+  return name + (policy.hints?.length ? ' (' + policy.hints.join(', ') + ')' : '')
+}
 const method = (d) => {
   const desc =
     d.manifest.agent === 'ollama'
@@ -56,7 +71,7 @@ const method = (d) => {
     (retest(d)
       ? 'Retest repeats the default.'
       : d.selected
-        ? 'Search selected ' + describe(d.selected) + '.'
+        ? 'Search chose ' + editorName(d.selected) + '.'
         : 'Selection pending.')
   )
 }
@@ -156,7 +171,7 @@ function extraTests(proof) {
   const regressions = [
     ...new Map(x.trials.filter((t) => t.failed).map((t) => [t.id + '/' + t.sourceHash, t])).values(),
   ]
-  return `<section><h2>Extra regression checks</h2>
+  return `<section id="regressions"><h2>Extra regression checks</h2>
  <p>${x.flagged} of ${x.trials.length} passing attempts failed on new inputs where the old and fixed revisions agree. The original scores above are unchanged.</p>
  <p>${x.checks} checks on ${x.uniqueEdits} distinct validation edits. Each repeated edit was checked once.</p>
  ${regressions
@@ -267,7 +282,15 @@ function learner(d, proof) {
  <details class="step"><summary>Selected policy</summary><pre>${esc(JSON.stringify(d.selected ?? {}, null, 2))}</pre></details>
  </section>`
 }
-export function page(data, proof) {
+const asset = (name) => readFileSync(new URL('./' + name, import.meta.url), 'utf8')
+function retestLink(other, id) {
+  if (!other) return ''
+  const x = other.summary.experiment
+  const label = id === 'fresh4' ? 'New repositories' : 'Initial comparison'
+  const result = score(x.baseline) + ' → ' + score(x.challenger)
+  return `<p class="follow"><b>Same editor · ${label}</b> <button data-other="${id}">${result} ↗</button></p>`
+}
+function content(data, proof, other, id) {
   const d = verifyEvolution(data)
   const { manifest: m, summary: s } = d
   const labels = armLabels(d)
@@ -276,14 +299,18 @@ export function page(data, proof) {
     d.rows.filter((r) => r.split === 'validation'),
     (r) => r.id,
   )
-  const asset = (name) => readFileSync(new URL('./' + name, import.meta.url), 'utf8')
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
- <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
- <title>${esc(m.model.name)} · Agent Autotune</title><style>${asset('compare.css')}</style></head>
- <body><main>
- <header><b><svg width="32" height="30" viewBox="0 0 32 30" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M0 6H32M0 15H32M0 24H32M8 1V11M24 10V20M13 19V29"/></svg> Agent Autotune</b><span>${d.recording ? 'Recorded comparison' : 'Local comparison'} · v${esc(m.release)}</span></header>
- <div class="hero"><div><p>${esc(m.model.name)} · ${esc(m.model.quant)} · ${esc(client(m))}</p><h1>${outcome(d)}</h1>
+  return ` <div class="hero"><div><p>${esc(m.model.name)} · ${esc(m.model.quant)} · ${esc(client(m))}</p><h1>${outcome(d)}</h1>
  <p>${esc(lead(d))}</p></div><aside><h2>${title(d)}</h2><p>${esc(reason(d))}</p></aside></div>
+ ${proof?.extra?.flagged ? `<p class="warning"><b>${proof.extra.flagged} of ${proof.extra.trials.length} passing attempts failed extra checks.</b> <a href="#regressions">Inspect the failing inputs</a></p>` : ''}
+ ${retestLink(other, id)}
+ ${
+   !retest(d) && x.losses
+     ? `<p class="warning"><b>Lost passes</b> ${pairs(d.rows)
+         .filter((p) => p.outcome === 'lost')
+         .map((p) => esc(p.id) + ' (round ' + p.round + ')')
+         .join(', ')}</p>`
+     : ''
+ }
  ${runCost(d)}
  <section id="validation"><div class="bar"><h2>Validation</h2><div role="group" aria-label="Filter tasks">${['All', 'Gained', 'Lost', 'Missed'].map((label, i) => `<button type="button" aria-pressed="${!i}" data-filter="${label.toLowerCase()}">${label}</button>`).join('')}</div></div>
  <p>Open a task to compare attempts. Net is the change from Default to ${labels[2]}.</p>
@@ -306,19 +333,56 @@ export function page(data, proof) {
    'Model digest': m.model.digest,
    Suite: m.suite,
    ...(m.reusedSearch && { 'Reused search': m.reusedSearch }),
+   ...(m.priorSuite && { 'Prior suite': m.priorSuite }),
    'Offline grading': proof
      ? proof.totals.checks + ' cases rechecked across ' + proof.totals.graded + ' trials'
      : 'Recorded counts only',
  })
    .map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`)
    .join('')}</dl></section>
- ${proof && ['a02a5897f39652c1b6af177038db8dd6dae48cda3a5dbccbbc5f273c506c4869', 'b912133e03626c7cb25ffa6b0cf40fb13d2ed3d942f7dee0c34f388ece084d14'].includes(m.suite) ? `<details class="credits"><summary>Source licenses</summary><pre>${esc(asset('../examples/NOTICES.md'))}</pre></details>` : ''}
- <footer>Agent Autotune · ${d.rows.length} trials</footer></main><script>${asset('compare-filter.js')}</script></body></html>`
+ <footer>Agent Autotune · ${d.rows.length} trials</footer>`
 }
-export function savePage(d, dir, proof, exclusive = false) {
+const recordingNames = {
+  credit4: '4B · Partial credit',
+  fresh4: '4B · New repositories',
+  direct4: '4B · Structured edits',
+  direct7: '7B · Structured edits',
+  history4: '4B · OpenCode',
+  history7: '7B · OpenCode',
+  runner4: '4B · Runner selection',
+  text4: '4B · Text formats',
+}
+
+export function page(data, proof, others) {
+  const d = verifyEvolution(data),
+    m = d.manifest
+  const picker = others
+    ? `<label class="picker">Recording<select id="recording">${Object.entries(recordingNames)
+        .map(([id, label]) => `<option value="${id}">${esc(label)} (${id})</option>`)
+        .join('')}</select></label>`
+    : ''
+  const follow = others?.find((r) => r.id === 'fresh4')?.data
+  const templates = others
+    ? others
+        .map(
+          ({ id, data, proof }) =>
+            `<template id="run-${esc(id)}">${content(data, proof, id === 'fresh4' ? d : null, 'credit4')}</template>`,
+        )
+        .join('')
+    : ''
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+ <title>${others ? 'Recorded runs' : esc(m.model.name)} · Agent Autotune</title><style>${asset('compare.css')}</style></head>
+ <body><main>
+ <header><b><svg width="32" height="30" viewBox="0 0 32 30" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M0 6H32M0 15H32M0 24H32M8 1V11M24 10V20M13 19V29"/></svg> Agent Autotune</b>${picker || `<span>${d.recording ? 'Recorded comparison' : 'Local comparison'} · v${esc(m.release)}</span>`}</header>
+<div id="current">${content(data, proof, follow, 'fresh4')}</div>
+ ${proof && builtinSuite(m.suite) ? `<details class="credits"><summary>Source licenses</summary><pre>${esc(asset('../examples/NOTICES.md'))}</pre></details>` : ''}
+ </main>${templates}<script>${asset('compare-filter.js')}</script></body></html>`
+}
+export function savePage(d, dir, proof, exclusive = false, others) {
   mkdirSync(dir, { recursive: true })
   const dest = resolve(join(dir, 'report.html'))
-  const result = page(d, proof)
+  const result = page(d, proof, others)
   if (exclusive) writeFileSync(dest, result, { flag: 'wx' })
   else save(dest, result)
   return dest

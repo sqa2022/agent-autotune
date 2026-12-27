@@ -1,0 +1,31 @@
+'use strict';
+module.exports = function (str) {
+	if (typeof str !== 'string') {
+		throw new TypeError('Expected a string');
+	}
+
+  7 | 'use strict';
+  8 | module.exports = function (str, preserveNewlines) {
+  9 |   if (typeof str !== 'string') {
+ 10 |     throw new TypeError('Expected a string');
+ 11 |   }
+ 12 |
+ 13 |   const lines = str.split(/\r?\n/);
+ 14 |
+ 15 |   if (preserveNewlines === true) {
+ 16 |     const result = [];
+ 17 |     let prevLine = '';
+ 18 |
+ 19 |     for (const line of lines) {
+ 20 |       if (line === '') {
+ 21 |         result.push('');
+ 22 |       } else {
+ 23 |         result.push(prevLine + line);
+ 24 |       }
+ 25 |       prevLine = line;
+ 26 |     }
+ 27 |     return result;
+ 28 |   }
+ 29 |
+ 30 |   return lines;
+ 31 | };

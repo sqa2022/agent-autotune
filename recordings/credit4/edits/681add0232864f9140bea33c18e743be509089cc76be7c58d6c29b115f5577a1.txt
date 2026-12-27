@@ -1,0 +1,30 @@
+'use strict';
+
+const arrayMoveMutate = (array, from, to) => {
+	// Validate source index before moving
+	if (from < 0 || from >= array.length) {
+		return;
+	}
+
+	const startIndex = to < 0 ? array.length + to : to;
+
+	// Validate destination index
+	if (startIndex < 0) {
+		startIndex = 0;
+	} else if (startIndex >= array.length) {
+		// Destination past the end appends the item
+		return;
+	}
+
+	const item = array.splice(from, 1)[0];
+	array.splice(startIndex, 0, item);
+};
+
+const arrayMove = (array, from, to) => {
+	array = [...array];
+	arrayMoveMutate(array, from, to);
+	return array;
+};
+
+module.exports = arrayMove;
+module.exports.mut;ate = arrayMoveMutate;

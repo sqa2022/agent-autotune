@@ -50,6 +50,37 @@ header b {
   font-size: 23px;
   letter-spacing: -0.04em;
 }
+.picker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+.picker select {
+  font: inherit;
+  font-weight: 400;
+  border: 1px solid var(--muted);
+  background: white;
+  color: inherit;
+  border-radius: 4px;
+  padding: 7px 24px 7px 10px;
+  max-width: 100%;
+}
+@media (max-width: 800px) {
+  header:has(.picker) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .picker {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  .picker select {
+    min-width: 0;
+    padding-right: 4px;
+  }
+}
 .hero {
   padding: 34px 0 32px;
   display: grid;
@@ -89,6 +120,34 @@ aside {
 aside h2 {
   font-size: 24px;
   margin-bottom: 8px;
+}
+.follow {
+  display: flex;
+  gap: 6px 18px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid var(--thin);
+}
+.follow button {
+  color: inherit;
+  background: none;
+  font: inherit;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  padding: 2px;
+}
+.warning {
+  margin: 0 0 24px;
+  border-left: 4px solid currentColor;
+  padding: 10px 16px;
+  background: #f5f5f2;
+}
+.warning a {
+  color: inherit;
+  text-underline-offset: 3px;
 }
 .scores {
   padding: 19px 21px;
@@ -152,7 +211,7 @@ dt,
 footer {
   color: var(--muted);
 }
-main > section {
+#current > section {
   border-top: 1.5px solid;
   margin-top: 35px;
   padding-top: 25px;

@@ -1,0 +1,3762 @@
+{
+  "manifest": {
+    "schema": "agent-autotune/evolution-1",
+    "release": "0.2.0",
+    "agent": "opencode",
+    "client": "1.19.6",
+    "model": {
+      "server": "0.40.26",
+      "name": "qwen2.5-coder:7b",
+      "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+      "quant": "Q4_K_M"
+    },
+    "platform": "win32-x64",
+    "node": "v24.19.0",
+    "suite": "a02a5897f39652c1b6af177038db8dd6dae48cda3a5dbccbbc5f273c506c4869",
+    "search": [
+      {
+        "id": "has-flag",
+        "family": "has-flag",
+        "bytes": 363,
+        "source": "eb92de803bac151aa5a53f7c4c841ba7451b0b22fe5e5b126c6d0e75e2841bf6",
+        "visible": 1,
+        "hidden": 7
+      },
+      {
+        "id": "array-move",
+        "family": "array-move",
+        "bytes": 439,
+        "source": "b06ab42142c2e0535b0f4fb8a48f6bdc0457deaf00d6782075218785438a66a5",
+        "visible": 1,
+        "hidden": 7
+      },
+      {
+        "id": "balanced-match",
+        "family": "balanced-match",
+        "bytes": 1174,
+        "source": "5c3415fe87961cffc503e9a1d74fe2cd4c0c2ec57b7ea4fef0a4b663f53e52b4",
+        "visible": 1,
+        "hidden": 6
+      },
+      {
+        "id": "split-lines",
+        "family": "split-lines",
+        "bytes": 159,
+        "source": "73dec3edfb31f35c8bc393eb843365f550745457f8191332808e3a81c3c6a0de",
+        "visible": 1,
+        "hidden": 7
+      }
+    ],
+    "validation": [
+      {
+        "id": "ms",
+        "family": "ms",
+        "bytes": 3034,
+        "source": "7c9083207b648e648c4d076e7bd7d85af73daae58738199eb8c20a465dfdcd19",
+        "visible": 1,
+        "hidden": 8
+      },
+      {
+        "id": "escape-string-regexp",
+        "family": "escape-string-regexp",
+        "bytes": 463,
+        "source": "44f81777dbee24c245fc220d9e019e031da31a5722743a74272f218b7ffed563",
+        "visible": 1,
+        "hidden": 7
+      },
+      {
+        "id": "slash",
+        "family": "slash",
+        "bytes": 285,
+        "source": "a3b3a473a961354a65c5237f6c8c245813a87bd82836cb3709a3894bfcdd1b81",
+        "visible": 1,
+        "hidden": 7
+      },
+      {
+        "id": "normalize-path",
+        "family": "normalize-path",
+        "bytes": 463,
+        "source": "b4b947b82507fc764c904e67ab01625a479615328b6f52d8045608a8ee81d08a",
+        "visible": 1,
+        "hidden": 7
+      },
+      {
+        "id": "decamelize",
+        "family": "decamelize",
+        "bytes": 2081,
+        "source": "9438d7f26487966dd3bcff2552bba1c12f1a09edcd0e660168adcd8875e22538",
+        "visible": 1,
+        "hidden": 7
+      },
+      {
+        "id": "replace-string",
+        "family": "replace-string",
+        "bytes": 1109,
+        "source": "99b45c59a85990493cde678581d63f6463be5678b6f6847c42ba7fcdd601fa60",
+        "visible": 1,
+        "hidden": 7
+      },
+      {
+        "id": "indent-string",
+        "family": "indent-string",
+        "bytes": 1064,
+        "source": "a484c7011bb626ba6d9de5ae43e2fd381f2e526b5125628ffa510fbc6c6e7ac9",
+        "visible": 1,
+        "hidden": 7
+      },
+      {
+        "id": "detect-indent",
+        "family": "detect-indent",
+        "bytes": 4769,
+        "source": "aaa15e648eee300056dfeb1d1870925b891c8811a232bf5dd75be68bec6adabb",
+        "visible": 1,
+        "hidden": 6
+      },
+      {
+        "id": "pretty-bytes",
+        "family": "pretty-bytes",
+        "bytes": 4269,
+        "source": "b8fb16ded411603db3a7f68f2dc290366f93de722ac80f41c804aad5ee67edd7",
+        "visible": 1,
+        "hidden": 8
+      },
+      {
+        "id": "camelcase",
+        "family": "camelcase",
+        "bytes": 3456,
+        "source": "61bfa58716d9461dc7eb50f3a4793793590976af6591c524f25ca7c2de1dcdb9",
+        "visible": 1,
+        "hidden": 7
+      }
+    ],
+    "generations": 2,
+    "width": 2,
+    "steps": 6,
+    "repeats": 2,
+    "timeout": 60000
+  },
+  "rows": [
+    {
+      "id": "has-flag",
+      "family": "has-flag",
+      "bytes": 363,
+      "split": "search",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "eb92de803bac151aa5a53f7c4c841ba7451b0b22fe5e5b126c6d0e75e2841bf6",
+      "status": "no-call",
+      "edited": false,
+      "ms": 5162,
+      "tokens": 3092,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        6,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 3092,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 1328,
+          "requestMs": 1729,
+          "text": true
+        }
+      ],
+      "arm": "search",
+      "generation": 0
+    },
+    {
+      "id": "array-move",
+      "family": "array-move",
+      "bytes": 439,
+      "split": "search",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "b06ab42142c2e0535b0f4fb8a48f6bdc0457deaf00d6782075218785438a66a5",
+      "status": "no-call",
+      "edited": false,
+      "ms": 4025,
+      "tokens": 3096,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        6,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 3096,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 547,
+          "requestMs": 1009,
+          "text": true
+        }
+      ],
+      "arm": "search",
+      "generation": 0
+    },
+    {
+      "id": "balanced-match",
+      "family": "balanced-match",
+      "bytes": 1174,
+      "split": "search",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "5c3415fe87961cffc503e9a1d74fe2cd4c0c2ec57b7ea4fef0a4b663f53e52b4",
+      "status": "no-call",
+      "edited": false,
+      "ms": 4509,
+      "tokens": 3112,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        6
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 3112,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 551,
+          "requestMs": 932,
+          "text": true
+        }
+      ],
+      "arm": "search",
+      "generation": 0
+    },
+    {
+      "id": "split-lines",
+      "family": "split-lines",
+      "bytes": 159,
+      "split": "search",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "73dec3edfb31f35c8bc393eb843365f550745457f8191332808e3a81c3c6a0de",
+      "status": "no-call",
+      "edited": false,
+      "ms": 3604,
+      "tokens": 3097,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 3097,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 649,
+          "requestMs": 980,
+          "text": true
+        }
+      ],
+      "arm": "search",
+      "generation": 0
+    },
+    {
+      "id": "has-flag",
+      "family": "has-flag",
+      "bytes": 363,
+      "split": "search",
+      "round": 1,
+      "policy": "b46ddaaa0ce4",
+      "strategy": "range",
+      "sourceHash": "eb92de803bac151aa5a53f7c4c841ba7451b0b22fe5e5b126c6d0e75e2841bf6",
+      "status": "no-call",
+      "edited": false,
+      "ms": 6245,
+      "tokens": 1221,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        6,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1221,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 534,
+          "requestMs": 3653,
+          "text": true
+        }
+      ],
+      "arm": "search",
+      "generation": 1
+    },
+    {
+      "id": "has-flag",
+      "family": "has-flag",
+      "bytes": 363,
+      "split": "search",
+      "round": 1,
+      "policy": "33e29ca1b759",
+      "strategy": "file",
+      "sourceHash": "eb92de803bac151aa5a53f7c4c841ba7451b0b22fe5e5b126c6d0e75e2841bf6",
+      "status": "no-call",
+      "edited": false,
+      "ms": 6139,
+      "tokens": 1092,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        6,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1092,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 413,
+          "requestMs": 3230,
+          "text": true
+        }
+      ],
+      "arm": "search",
+      "generation": 1
+    },
+    {
+      "id": "array-move",
+      "family": "array-move",
+      "bytes": 439,
+      "split": "search",
+      "round": 1,
+      "policy": "33e29ca1b759",
+      "strategy": "file",
+      "sourceHash": "b06ab42142c2e0535b0f4fb8a48f6bdc0457deaf00d6782075218785438a66a5",
+      "status": "no-call",
+      "edited": false,
+      "ms": 3978,
+      "tokens": 988,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        6,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 988,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 535,
+          "requestMs": 893,
+          "text": true
+        }
+      ],
+      "arm": "search",
+      "generation": 1
+    },
+    {
+      "id": "array-move",
+      "family": "array-move",
+      "bytes": 439,
+      "split": "search",
+      "round": 1,
+      "policy": "b46ddaaa0ce4",
+      "strategy": "range",
+      "sourceHash": "b06ab42142c2e0535b0f4fb8a48f6bdc0457deaf00d6782075218785438a66a5",
+      "status": "no-call",
+      "edited": false,
+      "ms": 6302,
+      "tokens": 1293,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        6,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1293,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 612,
+          "requestMs": 3897,
+          "text": true
+        }
+      ],
+      "arm": "search",
+      "generation": 1
+    },
+    {
+      "id": "balanced-match",
+      "family": "balanced-match",
+      "bytes": 1174,
+      "split": "search",
+      "round": 1,
+      "policy": "b46ddaaa0ce4",
+      "strategy": "range",
+      "sourceHash": "5c3415fe87961cffc503e9a1d74fe2cd4c0c2ec57b7ea4fef0a4b663f53e52b4",
+      "status": "no-call",
+      "edited": false,
+      "ms": 5962,
+      "tokens": 1706,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        6
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1706,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 628,
+          "requestMs": 3693,
+          "text": true
+        }
+      ],
+      "arm": "search",
+      "generation": 1
+    },
+    {
+      "id": "balanced-match",
+      "family": "balanced-match",
+      "bytes": 1174,
+      "split": "search",
+      "round": 1,
+      "policy": "33e29ca1b759",
+      "strategy": "file",
+      "sourceHash": "5c3415fe87961cffc503e9a1d74fe2cd4c0c2ec57b7ea4fef0a4b663f53e52b4",
+      "status": "no-call",
+      "edited": false,
+      "ms": 59151,
+      "tokens": 1695,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        6
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1695,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 552,
+          "requestMs": 9559,
+          "text": true
+        }
+      ],
+      "arm": "search",
+      "generation": 1
+    },
+    {
+      "id": "split-lines",
+      "family": "split-lines",
+      "bytes": 159,
+      "split": "search",
+      "round": 1,
+      "policy": "33e29ca1b759",
+      "strategy": "file",
+      "sourceHash": "73dec3edfb31f35c8bc393eb843365f550745457f8191332808e3a81c3c6a0de",
+      "status": "no-call",
+      "edited": false,
+      "ms": 3284,
+      "tokens": 922,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 922,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 530,
+          "requestMs": 984,
+          "text": true
+        }
+      ],
+      "arm": "search",
+      "generation": 1
+    },
+    {
+      "id": "split-lines",
+      "family": "split-lines",
+      "bytes": 159,
+      "split": "search",
+      "round": 1,
+      "policy": "b46ddaaa0ce4",
+      "strategy": "range",
+      "sourceHash": "73dec3edfb31f35c8bc393eb843365f550745457f8191332808e3a81c3c6a0de",
+      "status": "no-call",
+      "edited": false,
+      "ms": 3017,
+      "tokens": 1022,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1022,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 400,
+          "requestMs": 934,
+          "text": true
+        }
+      ],
+      "arm": "search",
+      "generation": 1
+    },
+    {
+      "id": "has-flag",
+      "family": "has-flag",
+      "bytes": 363,
+      "split": "search",
+      "round": 1,
+      "policy": "3d15333a29e6",
+      "strategy": "exact",
+      "sourceHash": "eb92de803bac151aa5a53f7c4c841ba7451b0b22fe5e5b126c6d0e75e2841bf6",
+      "status": "no-call",
+      "edited": false,
+      "ms": 3215,
+      "tokens": 1009,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        6,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1009,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 399,
+          "requestMs": 1235,
+          "text": true
+        }
+      ],
+      "arm": "search",
+      "generation": 2
+    },
+    {
+      "id": "array-move",
+      "family": "array-move",
+      "bytes": 439,
+      "split": "search",
+      "round": 1,
+      "policy": "3d15333a29e6",
+      "strategy": "exact",
+      "sourceHash": "b06ab42142c2e0535b0f4fb8a48f6bdc0457deaf00d6782075218785438a66a5",
+      "status": "no-call",
+      "edited": false,
+      "ms": 3092,
+      "tokens": 1029,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        6,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1029,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 353,
+          "requestMs": 1114,
+          "text": true
+        }
+      ],
+      "arm": "search",
+      "generation": 2
+    },
+    {
+      "id": "balanced-match",
+      "family": "balanced-match",
+      "bytes": 1174,
+      "split": "search",
+      "round": 1,
+      "policy": "3d15333a29e6",
+      "strategy": "exact",
+      "sourceHash": "5c3415fe87961cffc503e9a1d74fe2cd4c0c2ec57b7ea4fef0a4b663f53e52b4",
+      "status": "no-call",
+      "edited": false,
+      "ms": 3276,
+      "tokens": 1301,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        6
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1301,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 448,
+          "requestMs": 1255,
+          "text": true
+        }
+      ],
+      "arm": "search",
+      "generation": 2
+    },
+    {
+      "id": "split-lines",
+      "family": "split-lines",
+      "bytes": 159,
+      "split": "search",
+      "round": 1,
+      "policy": "3d15333a29e6",
+      "strategy": "exact",
+      "sourceHash": "73dec3edfb31f35c8bc393eb843365f550745457f8191332808e3a81c3c6a0de",
+      "status": "no-call",
+      "edited": false,
+      "ms": 6996,
+      "tokens": 1151,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1151,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 338,
+          "requestMs": 4665,
+          "text": true
+        }
+      ],
+      "arm": "search",
+      "generation": 2
+    },
+    {
+      "id": "ms",
+      "family": "ms",
+      "bytes": 3034,
+      "split": "validation",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "7c9083207b648e648c4d076e7bd7d85af73daae58738199eb8c20a465dfdcd19",
+      "status": "no-call",
+      "edited": false,
+      "ms": 3935,
+      "tokens": 3095,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        5,
+        8
+      ],
+      "failure": "unsupported-return",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 3095,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 1323,
+          "requestMs": 1749,
+          "text": true
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "ms",
+      "family": "ms",
+      "bytes": 3034,
+      "split": "validation",
+      "round": 1,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "7c9083207b648e648c4d076e7bd7d85af73daae58738199eb8c20a465dfdcd19",
+      "status": "no-call",
+      "edited": false,
+      "ms": 3030,
+      "tokens": 1351,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        5,
+        8
+      ],
+      "failure": "unsupported-return",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1351,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 571,
+          "requestMs": 857,
+          "text": true
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "ms",
+      "family": "ms",
+      "bytes": 3034,
+      "split": "validation",
+      "round": 1,
+      "policy": "3d15333a29e6",
+      "strategy": "exact",
+      "sourceHash": "7c9083207b648e648c4d076e7bd7d85af73daae58738199eb8c20a465dfdcd19",
+      "status": "no-call",
+      "edited": false,
+      "ms": 3692,
+      "tokens": 1897,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        5,
+        8
+      ],
+      "failure": "unsupported-return",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1897,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 791,
+          "requestMs": 1495,
+          "text": true
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "escape-string-regexp",
+      "family": "escape-string-regexp",
+      "bytes": 463,
+      "split": "validation",
+      "round": 1,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "44f81777dbee24c245fc220d9e019e031da31a5722743a74272f218b7ffed563",
+      "status": "no-call",
+      "edited": false,
+      "ms": 3228,
+      "tokens": 1351,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1351,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 584,
+          "requestMs": 1049,
+          "text": true
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "escape-string-regexp",
+      "family": "escape-string-regexp",
+      "bytes": 463,
+      "split": "validation",
+      "round": 1,
+      "policy": "3d15333a29e6",
+      "strategy": "exact",
+      "sourceHash": "44f81777dbee24c245fc220d9e019e031da31a5722743a74272f218b7ffed563",
+      "status": "no-call",
+      "edited": false,
+      "ms": 3161,
+      "tokens": 1013,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1013,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 434,
+          "requestMs": 1106,
+          "text": true
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "escape-string-regexp",
+      "family": "escape-string-regexp",
+      "bytes": 463,
+      "split": "validation",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "44f81777dbee24c245fc220d9e019e031da31a5722743a74272f218b7ffed563",
+      "status": "no-call",
+      "edited": false,
+      "ms": 4040,
+      "tokens": 3082,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 3082,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 1400,
+          "requestMs": 1721,
+          "text": true
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "slash",
+      "family": "slash",
+      "bytes": 285,
+      "split": "validation",
+      "round": 1,
+      "policy": "3d15333a29e6",
+      "strategy": "exact",
+      "sourceHash": "a3b3a473a961354a65c5237f6c8c245813a87bd82836cb3709a3894bfcdd1b81",
+      "status": "no-call",
+      "edited": false,
+      "ms": 3621,
+      "tokens": 963,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 963,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 500,
+          "requestMs": 1028,
+          "text": true
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "slash",
+      "family": "slash",
+      "bytes": 285,
+      "split": "validation",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "a3b3a473a961354a65c5237f6c8c245813a87bd82836cb3709a3894bfcdd1b81",
+      "status": "no-call",
+      "edited": false,
+      "ms": 4333,
+      "tokens": 3076,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 3076,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 1376,
+          "requestMs": 1696,
+          "text": true
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "slash",
+      "family": "slash",
+      "bytes": 285,
+      "split": "validation",
+      "round": 1,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "a3b3a473a961354a65c5237f6c8c245813a87bd82836cb3709a3894bfcdd1b81",
+      "status": "no-call",
+      "edited": false,
+      "ms": 4047,
+      "tokens": 1360,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1360,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 590,
+          "requestMs": 1303,
+          "text": true
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "normalize-path",
+      "family": "normalize-path",
+      "bytes": 463,
+      "split": "validation",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "b4b947b82507fc764c904e67ab01625a479615328b6f52d8045608a8ee81d08a",
+      "status": "no-call",
+      "edited": false,
+      "ms": 4692,
+      "tokens": 3100,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 3100,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 1403,
+          "requestMs": 2148,
+          "text": true
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "normalize-path",
+      "family": "normalize-path",
+      "bytes": 463,
+      "split": "validation",
+      "round": 1,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "b4b947b82507fc764c904e67ab01625a479615328b6f52d8045608a8ee81d08a",
+      "status": "no-call",
+      "edited": false,
+      "ms": 3292,
+      "tokens": 1341,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1341,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 592,
+          "requestMs": 872,
+          "text": true
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "normalize-path",
+      "family": "normalize-path",
+      "bytes": 463,
+      "split": "validation",
+      "round": 1,
+      "policy": "3d15333a29e6",
+      "strategy": "exact",
+      "sourceHash": "b4b947b82507fc764c904e67ab01625a479615328b6f52d8045608a8ee81d08a",
+      "status": "no-call",
+      "edited": false,
+      "ms": 3551,
+      "tokens": 1023,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1023,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 431,
+          "requestMs": 1173,
+          "text": true
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "decamelize",
+      "family": "decamelize",
+      "bytes": 2081,
+      "split": "validation",
+      "round": 1,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "9438d7f26487966dd3bcff2552bba1c12f1a09edcd0e660168adcd8875e22538",
+      "status": "no-call",
+      "edited": false,
+      "ms": 3737,
+      "tokens": 1355,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1355,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 760,
+          "requestMs": 1213,
+          "text": true
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "decamelize",
+      "family": "decamelize",
+      "bytes": 2081,
+      "split": "validation",
+      "round": 1,
+      "policy": "3d15333a29e6",
+      "strategy": "exact",
+      "sourceHash": "9438d7f26487966dd3bcff2552bba1c12f1a09edcd0e660168adcd8875e22538",
+      "status": "no-call",
+      "edited": false,
+      "ms": 3712,
+      "tokens": 1505,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1505,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 653,
+          "requestMs": 1299,
+          "text": true
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "decamelize",
+      "family": "decamelize",
+      "bytes": 2081,
+      "split": "validation",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "9438d7f26487966dd3bcff2552bba1c12f1a09edcd0e660168adcd8875e22538",
+      "status": "no-call",
+      "edited": false,
+      "ms": 4603,
+      "tokens": 3089,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 3089,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 1599,
+          "requestMs": 1961,
+          "text": true
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "replace-string",
+      "family": "replace-string",
+      "bytes": 1109,
+      "split": "validation",
+      "round": 1,
+      "policy": "3d15333a29e6",
+      "strategy": "exact",
+      "sourceHash": "99b45c59a85990493cde678581d63f6463be5678b6f6847c42ba7fcdd601fa60",
+      "status": "no-call",
+      "edited": false,
+      "ms": 4691,
+      "tokens": 1197,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1197,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 515,
+          "requestMs": 1449,
+          "text": true
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "replace-string",
+      "family": "replace-string",
+      "bytes": 1109,
+      "split": "validation",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "99b45c59a85990493cde678581d63f6463be5678b6f6847c42ba7fcdd601fa60",
+      "status": "no-call",
+      "edited": false,
+      "ms": 5988,
+      "tokens": 3084,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 3084,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 1655,
+          "requestMs": 1797,
+          "text": true
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "replace-string",
+      "family": "replace-string",
+      "bytes": 1109,
+      "split": "validation",
+      "round": 1,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "99b45c59a85990493cde678581d63f6463be5678b6f6847c42ba7fcdd601fa60",
+      "status": "no-call",
+      "edited": false,
+      "ms": 5387,
+      "tokens": 1378,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1378,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 617,
+          "requestMs": 1398,
+          "text": true
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "indent-string",
+      "family": "indent-string",
+      "bytes": 1064,
+      "split": "validation",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "a484c7011bb626ba6d9de5ae43e2fd381f2e526b5125628ffa510fbc6c6e7ac9",
+      "status": "no-call",
+      "edited": false,
+      "ms": 7367,
+      "tokens": 3151,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 3151,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 1467,
+          "requestMs": 2888,
+          "text": true
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "indent-string",
+      "family": "indent-string",
+      "bytes": 1064,
+      "split": "validation",
+      "round": 1,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "a484c7011bb626ba6d9de5ae43e2fd381f2e526b5125628ffa510fbc6c6e7ac9",
+      "status": "no-call",
+      "edited": false,
+      "ms": 5148,
+      "tokens": 1359,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1359,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 812,
+          "requestMs": 1127,
+          "text": true
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "indent-string",
+      "family": "indent-string",
+      "bytes": 1064,
+      "split": "validation",
+      "round": 1,
+      "policy": "3d15333a29e6",
+      "strategy": "exact",
+      "sourceHash": "a484c7011bb626ba6d9de5ae43e2fd381f2e526b5125628ffa510fbc6c6e7ac9",
+      "status": "no-call",
+      "edited": false,
+      "ms": 5393,
+      "tokens": 1216,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1216,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 520,
+          "requestMs": 1300,
+          "text": true
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "detect-indent",
+      "family": "detect-indent",
+      "bytes": 4769,
+      "split": "validation",
+      "round": 1,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "aaa15e648eee300056dfeb1d1870925b891c8811a232bf5dd75be68bec6adabb",
+      "status": "no-call",
+      "edited": false,
+      "ms": 5696,
+      "tokens": 1410,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        6
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1410,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 837,
+          "requestMs": 1599,
+          "text": true
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "detect-indent",
+      "family": "detect-indent",
+      "bytes": 4769,
+      "split": "validation",
+      "round": 1,
+      "policy": "3d15333a29e6",
+      "strategy": "exact",
+      "sourceHash": "aaa15e648eee300056dfeb1d1870925b891c8811a232bf5dd75be68bec6adabb",
+      "status": "no-call",
+      "edited": false,
+      "ms": 5433,
+      "tokens": 2165,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        6
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 2165,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 1198,
+          "requestMs": 1675,
+          "text": true
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "detect-indent",
+      "family": "detect-indent",
+      "bytes": 4769,
+      "split": "validation",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "aaa15e648eee300056dfeb1d1870925b891c8811a232bf5dd75be68bec6adabb",
+      "status": "no-call",
+      "edited": false,
+      "ms": 6437,
+      "tokens": 3132,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        6
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 3132,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 1654,
+          "requestMs": 2087,
+          "text": true
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "pretty-bytes",
+      "family": "pretty-bytes",
+      "bytes": 4269,
+      "split": "validation",
+      "round": 1,
+      "policy": "3d15333a29e6",
+      "strategy": "exact",
+      "sourceHash": "b8fb16ded411603db3a7f68f2dc290366f93de722ac80f41c804aad5ee67edd7",
+      "status": "no-call",
+      "edited": false,
+      "ms": 4540,
+      "tokens": 2096,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        5,
+        8
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 2096,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 1110,
+          "requestMs": 2060,
+          "text": true
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "pretty-bytes",
+      "family": "pretty-bytes",
+      "bytes": 4269,
+      "split": "validation",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "b8fb16ded411603db3a7f68f2dc290366f93de722ac80f41c804aad5ee67edd7",
+      "status": "no-call",
+      "edited": false,
+      "ms": 4510,
+      "tokens": 3089,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        5,
+        8
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 3089,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 1433,
+          "requestMs": 1757,
+          "text": true
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "pretty-bytes",
+      "family": "pretty-bytes",
+      "bytes": 4269,
+      "split": "validation",
+      "round": 1,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "b8fb16ded411603db3a7f68f2dc290366f93de722ac80f41c804aad5ee67edd7",
+      "status": "no-call",
+      "edited": false,
+      "ms": 3720,
+      "tokens": 1351,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        5,
+        8
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1351,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 599,
+          "requestMs": 913,
+          "text": true
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "camelcase",
+      "family": "camelcase",
+      "bytes": 3456,
+      "split": "validation",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "61bfa58716d9461dc7eb50f3a4793793590976af6591c524f25ca7c2de1dcdb9",
+      "status": "no-call",
+      "edited": false,
+      "ms": 6471,
+      "tokens": 3176,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 3176,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 1421,
+          "requestMs": 3420,
+          "text": true
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "camelcase",
+      "family": "camelcase",
+      "bytes": 3456,
+      "split": "validation",
+      "round": 1,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "61bfa58716d9461dc7eb50f3a4793793590976af6591c524f25ca7c2de1dcdb9",
+      "status": "no-call",
+      "edited": false,
+      "ms": 5727,
+      "tokens": 1361,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1361,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 667,
+          "requestMs": 1138,
+          "text": true
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "camelcase",
+      "family": "camelcase",
+      "bytes": 3456,
+      "split": "validation",
+      "round": 1,
+      "policy": "3d15333a29e6",
+      "strategy": "exact",
+      "sourceHash": "61bfa58716d9461dc7eb50f3a4793793590976af6591c524f25ca7c2de1dcdb9",
+      "status": "no-call",
+      "edited": false,
+      "ms": 6272,
+      "tokens": 1818,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1818,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 952,
+          "requestMs": 1475,
+          "text": true
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "ms",
+      "family": "ms",
+      "bytes": 3034,
+      "split": "validation",
+      "round": 2,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "7c9083207b648e648c4d076e7bd7d85af73daae58738199eb8c20a465dfdcd19",
+      "status": "no-call",
+      "edited": false,
+      "ms": 5587,
+      "tokens": 1349,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        5,
+        8
+      ],
+      "failure": "unsupported-return",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1349,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 766,
+          "requestMs": 1081,
+          "text": true
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "ms",
+      "family": "ms",
+      "bytes": 3034,
+      "split": "validation",
+      "round": 2,
+      "policy": "3d15333a29e6",
+      "strategy": "exact",
+      "sourceHash": "7c9083207b648e648c4d076e7bd7d85af73daae58738199eb8c20a465dfdcd19",
+      "status": "no-call",
+      "edited": false,
+      "ms": 5899,
+      "tokens": 1891,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        5,
+        8
+      ],
+      "failure": "unsupported-return",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1891,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 830,
+          "requestMs": 1451,
+          "text": true
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "ms",
+      "family": "ms",
+      "bytes": 3034,
+      "split": "validation",
+      "round": 2,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "7c9083207b648e648c4d076e7bd7d85af73daae58738199eb8c20a465dfdcd19",
+      "status": "no-call",
+      "edited": false,
+      "ms": 6636,
+      "tokens": 3091,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        5,
+        8
+      ],
+      "failure": "unsupported-return",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 3091,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 1358,
+          "requestMs": 1719,
+          "text": true
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "escape-string-regexp",
+      "family": "escape-string-regexp",
+      "bytes": 463,
+      "split": "validation",
+      "round": 2,
+      "policy": "3d15333a29e6",
+      "strategy": "exact",
+      "sourceHash": "44f81777dbee24c245fc220d9e019e031da31a5722743a74272f218b7ffed563",
+      "status": "no-call",
+      "edited": false,
+      "ms": 5744,
+      "tokens": 1001,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1001,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 472,
+          "requestMs": 936,
+          "text": true
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "escape-string-regexp",
+      "family": "escape-string-regexp",
+      "bytes": 463,
+      "split": "validation",
+      "round": 2,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "44f81777dbee24c245fc220d9e019e031da31a5722743a74272f218b7ffed563",
+      "status": "no-call",
+      "edited": false,
+      "ms": 5783,
+      "tokens": 3085,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 3085,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 1431,
+          "requestMs": 1805,
+          "text": true
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "escape-string-regexp",
+      "family": "escape-string-regexp",
+      "bytes": 463,
+      "split": "validation",
+      "round": 2,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "44f81777dbee24c245fc220d9e019e031da31a5722743a74272f218b7ffed563",
+      "status": "no-call",
+      "edited": false,
+      "ms": 7225,
+      "tokens": 1373,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1373,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 610,
+          "requestMs": 1546,
+          "text": true
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "slash",
+      "family": "slash",
+      "bytes": 285,
+      "split": "validation",
+      "round": 2,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "a3b3a473a961354a65c5237f6c8c245813a87bd82836cb3709a3894bfcdd1b81",
+      "status": "no-call",
+      "edited": false,
+      "ms": 6885,
+      "tokens": 3099,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 3099,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 1561,
+          "requestMs": 2341,
+          "text": true
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "slash",
+      "family": "slash",
+      "bytes": 285,
+      "split": "validation",
+      "round": 2,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "a3b3a473a961354a65c5237f6c8c245813a87bd82836cb3709a3894bfcdd1b81",
+      "status": "no-call",
+      "edited": false,
+      "ms": 5139,
+      "tokens": 1345,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1345,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 586,
+          "requestMs": 1044,
+          "text": true
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "slash",
+      "family": "slash",
+      "bytes": 285,
+      "split": "validation",
+      "round": 2,
+      "policy": "3d15333a29e6",
+      "strategy": "exact",
+      "sourceHash": "a3b3a473a961354a65c5237f6c8c245813a87bd82836cb3709a3894bfcdd1b81",
+      "status": "no-call",
+      "edited": false,
+      "ms": 5985,
+      "tokens": 1009,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1009,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 434,
+          "requestMs": 1878,
+          "text": true
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "normalize-path",
+      "family": "normalize-path",
+      "bytes": 463,
+      "split": "validation",
+      "round": 2,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "b4b947b82507fc764c904e67ab01625a479615328b6f52d8045608a8ee81d08a",
+      "status": "no-call",
+      "edited": false,
+      "ms": 5412,
+      "tokens": 1359,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1359,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 571,
+          "requestMs": 1336,
+          "text": true
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "normalize-path",
+      "family": "normalize-path",
+      "bytes": 463,
+      "split": "validation",
+      "round": 2,
+      "policy": "3d15333a29e6",
+      "strategy": "exact",
+      "sourceHash": "b4b947b82507fc764c904e67ab01625a479615328b6f52d8045608a8ee81d08a",
+      "status": "no-call",
+      "edited": false,
+      "ms": 5164,
+      "tokens": 1012,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1012,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 422,
+          "requestMs": 938,
+          "text": true
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "normalize-path",
+      "family": "normalize-path",
+      "bytes": 463,
+      "split": "validation",
+      "round": 2,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "b4b947b82507fc764c904e67ab01625a479615328b6f52d8045608a8ee81d08a",
+      "status": "no-call",
+      "edited": false,
+      "ms": 7354,
+      "tokens": 3078,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 3078,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 1400,
+          "requestMs": 1755,
+          "text": true
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "decamelize",
+      "family": "decamelize",
+      "bytes": 2081,
+      "split": "validation",
+      "round": 2,
+      "policy": "3d15333a29e6",
+      "strategy": "exact",
+      "sourceHash": "9438d7f26487966dd3bcff2552bba1c12f1a09edcd0e660168adcd8875e22538",
+      "status": "no-call",
+      "edited": false,
+      "ms": 9384,
+      "tokens": 1497,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1497,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 784,
+          "requestMs": 1327,
+          "text": true
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "decamelize",
+      "family": "decamelize",
+      "bytes": 2081,
+      "split": "validation",
+      "round": 2,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "9438d7f26487966dd3bcff2552bba1c12f1a09edcd0e660168adcd8875e22538",
+      "status": "no-call",
+      "edited": false,
+      "ms": 11386,
+      "tokens": 3087,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 3087,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 1715,
+          "requestMs": 2084,
+          "text": true
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "decamelize",
+      "family": "decamelize",
+      "bytes": 2081,
+      "split": "validation",
+      "round": 2,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "9438d7f26487966dd3bcff2552bba1c12f1a09edcd0e660168adcd8875e22538",
+      "status": "no-call",
+      "edited": false,
+      "ms": 8841,
+      "tokens": 1368,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1368,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 768,
+          "requestMs": 1495,
+          "text": true
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "replace-string",
+      "family": "replace-string",
+      "bytes": 1109,
+      "split": "validation",
+      "round": 2,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "99b45c59a85990493cde678581d63f6463be5678b6f6847c42ba7fcdd601fa60",
+      "status": "no-call",
+      "edited": false,
+      "ms": 7213,
+      "tokens": 3098,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 3098,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 1515,
+          "requestMs": 1884,
+          "text": true
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "replace-string",
+      "family": "replace-string",
+      "bytes": 1109,
+      "split": "validation",
+      "round": 2,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "99b45c59a85990493cde678581d63f6463be5678b6f6847c42ba7fcdd601fa60",
+      "status": "no-call",
+      "edited": false,
+      "ms": 6925,
+      "tokens": 1378,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1378,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 576,
+          "requestMs": 1315,
+          "text": true
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "replace-string",
+      "family": "replace-string",
+      "bytes": 1109,
+      "split": "validation",
+      "round": 2,
+      "policy": "3d15333a29e6",
+      "strategy": "exact",
+      "sourceHash": "99b45c59a85990493cde678581d63f6463be5678b6f6847c42ba7fcdd601fa60",
+      "status": "no-call",
+      "edited": false,
+      "ms": 8403,
+      "tokens": 1193,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1193,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 728,
+          "requestMs": 1557,
+          "text": true
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "indent-string",
+      "family": "indent-string",
+      "bytes": 1064,
+      "split": "validation",
+      "round": 2,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "a484c7011bb626ba6d9de5ae43e2fd381f2e526b5125628ffa510fbc6c6e7ac9",
+      "status": "no-call",
+      "edited": false,
+      "ms": 6769,
+      "tokens": 1359,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1359,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 797,
+          "requestMs": 1143,
+          "text": true
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "indent-string",
+      "family": "indent-string",
+      "bytes": 1064,
+      "split": "validation",
+      "round": 2,
+      "policy": "3d15333a29e6",
+      "strategy": "exact",
+      "sourceHash": "a484c7011bb626ba6d9de5ae43e2fd381f2e526b5125628ffa510fbc6c6e7ac9",
+      "status": "no-call",
+      "edited": false,
+      "ms": 6804,
+      "tokens": 1217,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1217,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 523,
+          "requestMs": 1317,
+          "text": true
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "indent-string",
+      "family": "indent-string",
+      "bytes": 1064,
+      "split": "validation",
+      "round": 2,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "a484c7011bb626ba6d9de5ae43e2fd381f2e526b5125628ffa510fbc6c6e7ac9",
+      "status": "no-call",
+      "edited": false,
+      "ms": 7182,
+      "tokens": 3109,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 3109,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 1638,
+          "requestMs": 2172,
+          "text": true
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "detect-indent",
+      "family": "detect-indent",
+      "bytes": 4769,
+      "split": "validation",
+      "round": 2,
+      "policy": "3d15333a29e6",
+      "strategy": "exact",
+      "sourceHash": "aaa15e648eee300056dfeb1d1870925b891c8811a232bf5dd75be68bec6adabb",
+      "status": "no-call",
+      "edited": false,
+      "ms": 6091,
+      "tokens": 2199,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        6
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 2199,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 1174,
+          "requestMs": 2303,
+          "text": true
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "detect-indent",
+      "family": "detect-indent",
+      "bytes": 4769,
+      "split": "validation",
+      "round": 2,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "aaa15e648eee300056dfeb1d1870925b891c8811a232bf5dd75be68bec6adabb",
+      "status": "no-call",
+      "edited": false,
+      "ms": 5442,
+      "tokens": 3131,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        6
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 3131,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 1405,
+          "requestMs": 1803,
+          "text": true
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "detect-indent",
+      "family": "detect-indent",
+      "bytes": 4769,
+      "split": "validation",
+      "round": 2,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "aaa15e648eee300056dfeb1d1870925b891c8811a232bf5dd75be68bec6adabb",
+      "status": "no-call",
+      "edited": false,
+      "ms": 5306,
+      "tokens": 1388,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        6
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1388,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 799,
+          "requestMs": 1144,
+          "text": true
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "pretty-bytes",
+      "family": "pretty-bytes",
+      "bytes": 4269,
+      "split": "validation",
+      "round": 2,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "b8fb16ded411603db3a7f68f2dc290366f93de722ac80f41c804aad5ee67edd7",
+      "status": "no-call",
+      "edited": false,
+      "ms": 5824,
+      "tokens": 3091,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        5,
+        8
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 3091,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 1355,
+          "requestMs": 1720,
+          "text": true
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "pretty-bytes",
+      "family": "pretty-bytes",
+      "bytes": 4269,
+      "split": "validation",
+      "round": 2,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "b8fb16ded411603db3a7f68f2dc290366f93de722ac80f41c804aad5ee67edd7",
+      "status": "no-call",
+      "edited": false,
+      "ms": 5698,
+      "tokens": 1372,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        5,
+        8
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1372,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 588,
+          "requestMs": 1365,
+          "text": true
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "pretty-bytes",
+      "family": "pretty-bytes",
+      "bytes": 4269,
+      "split": "validation",
+      "round": 2,
+      "policy": "3d15333a29e6",
+      "strategy": "exact",
+      "sourceHash": "b8fb16ded411603db3a7f68f2dc290366f93de722ac80f41c804aad5ee67edd7",
+      "status": "no-call",
+      "edited": false,
+      "ms": 6882,
+      "tokens": 2086,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        5,
+        8
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 2086,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 1152,
+          "requestMs": 1972,
+          "text": true
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "camelcase",
+      "family": "camelcase",
+      "bytes": 3456,
+      "split": "validation",
+      "round": 2,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "61bfa58716d9461dc7eb50f3a4793793590976af6591c524f25ca7c2de1dcdb9",
+      "status": "no-call",
+      "edited": false,
+      "ms": 6017,
+      "tokens": 1352,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1352,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 692,
+          "requestMs": 1017,
+          "text": true
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "camelcase",
+      "family": "camelcase",
+      "bytes": 3456,
+      "split": "validation",
+      "round": 2,
+      "policy": "3d15333a29e6",
+      "strategy": "exact",
+      "sourceHash": "61bfa58716d9461dc7eb50f3a4793793590976af6591c524f25ca7c2de1dcdb9",
+      "status": "no-call",
+      "edited": false,
+      "ms": 6709,
+      "tokens": 1845,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_change",
+            "checks_run",
+            "read"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 1845,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": true,
+          "headersMs": 808,
+          "requestMs": 1825,
+          "text": true
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "camelcase",
+      "family": "camelcase",
+      "bytes": 3456,
+      "split": "validation",
+      "round": 2,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "61bfa58716d9461dc7eb50f3a4793793590976af6591c524f25ca7c2de1dcdb9",
+      "status": "no-call",
+      "edited": false,
+      "ms": 6541,
+      "tokens": 3092,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [],
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [],
+          "tokens": 3092,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 1495,
+          "requestMs": 1869,
+          "text": true
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    }
+  ],
+  "selected": {
+    "mode": "exact",
+    "hints": [
+      "concise"
+    ]
+  },
+  "lineage": [
+    {
+      "policy": {
+        "mode": "default"
+      },
+      "why": "Unmodified setup",
+      "parent": null,
+      "generation": 0,
+      "id": "c0d0201ed6c1",
+      "cost": {
+        "pass": 0,
+        "timeouts": 0,
+        "tokens": 12397,
+        "ms": 17300
+      }
+    },
+    {
+      "policy": {
+        "mode": "range",
+        "hints": [
+          "concise"
+        ]
+      },
+      "why": "Bind the edit to one file and address lines by number",
+      "evidence": {
+        "n": 4,
+        "missed": 4,
+        "denied": 0,
+        "mismatch": 0,
+        "late": 0,
+        "broken": 0,
+        "wrong": 0,
+        "regression": 0,
+        "solved": 0
+      },
+      "parent": "c0d0201ed6c1",
+      "generation": 1,
+      "id": "b46ddaaa0ce4",
+      "cost": {
+        "pass": 0,
+        "timeouts": 0,
+        "tokens": 5242,
+        "ms": 21526
+      }
+    },
+    {
+      "policy": {
+        "mode": "file",
+        "hints": [
+          "concise"
+        ]
+      },
+      "why": "Avoid fragile edit anchors on small files",
+      "evidence": {
+        "n": 4,
+        "missed": 4,
+        "denied": 0,
+        "mismatch": 0,
+        "late": 0,
+        "broken": 0,
+        "wrong": 0,
+        "regression": 0,
+        "solved": 0
+      },
+      "parent": "c0d0201ed6c1",
+      "generation": 1,
+      "id": "33e29ca1b759",
+      "cost": {
+        "pass": 0,
+        "timeouts": 0,
+        "tokens": 4697,
+        "ms": 72552
+      }
+    },
+    {
+      "policy": {
+        "mode": "exact",
+        "hints": [
+          "concise"
+        ]
+      },
+      "why": "Compare a different edit format using the same feedback",
+      "evidence": {
+        "n": 4,
+        "missed": 4,
+        "denied": 0,
+        "mismatch": 0,
+        "late": 0,
+        "broken": 0,
+        "wrong": 0,
+        "regression": 0,
+        "solved": 0
+      },
+      "parent": "33e29ca1b759",
+      "generation": 2,
+      "id": "3d15333a29e6",
+      "cost": {
+        "pass": 0,
+        "timeouts": 0,
+        "tokens": 4490,
+        "ms": 16579
+      }
+    }
+  ],
+  "complete": true,
+  "recording": true,
+  "summary": {
+    "complete": true,
+    "qualified": false,
+    "reason": "No repeatable improvement under the decision rule.",
+    "choice": "exact + concise",
+    "search": {
+      "n": 16,
+      "pass": 0,
+      "timeouts": 0,
+      "tokens": 26826,
+      "ms": 127957,
+      "failures": [
+        {
+          "stage": "No call",
+          "n": 16,
+          "ms": 127957
+        }
+      ],
+      "errors": 0,
+      "edits": 0,
+      "msPerPass": null,
+      "tokensPerPass": null
+    },
+    "experiment": {
+      "baseline": {
+        "n": 20,
+        "pass": 0,
+        "timeouts": 0,
+        "tokens": 62035,
+        "ms": 122622,
+        "failures": [
+          {
+            "stage": "No call",
+            "n": 20,
+            "ms": 122622
+          }
+        ],
+        "errors": 0,
+        "edits": 0,
+        "msPerPass": null,
+        "tokensPerPass": null
+      },
+      "challenger": {
+        "n": 20,
+        "pass": 0,
+        "timeouts": 0,
+        "tokens": 29843,
+        "ms": 111131,
+        "failures": [
+          {
+            "stage": "No call",
+            "n": 20,
+            "ms": 111131
+          }
+        ],
+        "errors": 0,
+        "edits": 0,
+        "msPerPass": null,
+        "tokensPerPass": null
+      },
+      "wins": 0,
+      "losses": 0,
+      "paired": 20,
+      "sign": {
+        "positive": 0,
+        "negative": 0,
+        "tied": 10,
+        "p": null
+      },
+      "delta": 0,
+      "saved": 0.5189328604819861
+    },
+    "reference": {
+      "baseline": {
+        "n": 20,
+        "pass": 0,
+        "timeouts": 0,
+        "tokens": 27260,
+        "ms": 105931,
+        "failures": [
+          {
+            "stage": "No call",
+            "n": 20,
+            "ms": 105931
+          }
+        ],
+        "errors": 0,
+        "edits": 0,
+        "msPerPass": null,
+        "tokensPerPass": null
+      },
+      "challenger": {
+        "n": 20,
+        "pass": 0,
+        "timeouts": 0,
+        "tokens": 29843,
+        "ms": 111131,
+        "failures": [
+          {
+            "stage": "No call",
+            "n": 20,
+            "ms": 111131
+          }
+        ],
+        "errors": 0,
+        "edits": 0,
+        "msPerPass": null,
+        "tokensPerPass": null
+      },
+      "wins": 0,
+      "losses": 0,
+      "paired": 20,
+      "sign": {
+        "positive": 0,
+        "negative": 0,
+        "tied": 10,
+        "p": null
+      },
+      "delta": 0,
+      "saved": -0.09475421863536315
+    }
+  }
+}

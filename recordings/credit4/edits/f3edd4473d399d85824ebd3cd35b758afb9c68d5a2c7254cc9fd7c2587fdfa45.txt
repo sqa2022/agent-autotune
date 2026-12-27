@@ -1,0 +1,23 @@
+'use strict';
+module.exports = function (str, preserveNewlines) {
+	if (typeof str !== 'string') {
+		throw new TypeError('Expected a string');
+	}
+
+	if (preserveNewlines === true) {
+		const lines = str.split(/\r?\n/);
+		const result = [];
+		let prevLine = '';
+		for (const line of lines) {
+			if (line === '') {
+				result.push('');
+			} else {
+				result.push(prevLine + line);
+			}
+			prevLine = line === '' ? '' : line + '\n';
+		}
+		return result;
+	}
+
+	return str.split(/\r?\n/);
+};

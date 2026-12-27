@@ -1,0 +1,20 @@
+'use strict';
+
+module.exports = url => {
+	if (typeof url !== 'string') {
+		throw new TypeError(`Expected a \`string\`, got \`${typeof url}\``);
+	}
+
+	// Check if it's a URL scheme (like http, https, etc.)
+	if (/^[a-z][a-z\d+.-]*:/.test(url)) {
+		// Reject Windows drive letters (e.g., c:\tmp\file) which are not URLs
+		// A Windows drive letter is lowercase letter followed by colon and backslash
+		if (/^[a-z]:\\/.test(url)) {
+			return false;
+		}
+		// Otherwise, it's a valid URL scheme
+		return true;
+	}
+	// If it doesn't match any scheme, it's not a URL
+	return false;
+};

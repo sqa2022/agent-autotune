@@ -1,0 +1,15 @@
+export default function dlv(obj, key, def, p) {
+	p = 0;
+	key = key.split ? key.split('.') : key;
+	while (obj && p < key.length) {
+		obj = obj[key[p++]];
+		// If the current value is falsy (null, false, 0, "", etc.) but not undefined,
+		// we should return the default value immediately
+		if (obj === null || obj === false || obj === 0 || obj === "" || obj === undefined) {
+			return def;
+		}
+	}
+	// If we've reached the end of the key path, return the actual value
+	// even if it's null or falsy, because the final key exists
+	return obj === undefined ? def : obj;
+}

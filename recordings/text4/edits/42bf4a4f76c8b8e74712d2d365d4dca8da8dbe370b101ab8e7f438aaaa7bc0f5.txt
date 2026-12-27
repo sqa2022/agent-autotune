@@ -1,0 +1,26 @@
+const arrayMoveMutate = (array, from, to) => {
+  const startIndex = to < 0 ? array.length + to : to;
+
+  // Validate source index: ensure from is within bounds
+  if (from < 0 || from >= array.length) {
+    return;
+  }
+
+  // Validate destination index: if out of range, append
+  if (startIndex < 0 || startIndex >= array.length) {
+    array.push(array.splice(from, 1)[0]);
+    return;
+  }
+
+  const item = array.splice(from, 1)[0];
+  array.splice(startIndex, 0, item);
+};
+
+const arrayMove = (array, from, to) => {
+  const copy = [...array];
+  arrayMoveMutate(copy, from, to);
+  return copy;
+};
+
+module.exports = arrayMove;
+module.exports.mutate = arrayMoveMutate;

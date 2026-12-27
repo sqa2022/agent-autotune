@@ -1,0 +1,11 @@
+export default function dlv(obj, key, def, p) {
+	p = 0;
+	key = key.split ? key.split('.') : key;
+	while (obj && p < key.length) {
+		obj = obj[key[p++]];
+		if (obj === null || obj === undefined) {
+			return def;
+		}
+	}
+	return obj === undefined ? def : obj;
+}

@@ -10,11 +10,15 @@ inputs:
     required: false
     default: ''
   before:
-    description: Earlier run for compare or an optional baseline answer file for grade.
+    description: Earlier run for compare, the original run for a transfer gate or baseline answers for grade.
     required: false
     default: ''
   suite:
     description: Specify a captured task suite if using custom cases.
+    required: false
+    default: ''
+  prior-suite:
+    description: Suite used for the earlier run when verifying a custom retest.
     required: false
     default: ''
   opencode-bin:
@@ -35,6 +39,7 @@ runs:
         RUN_PATH: ${{ inputs.run }}
         PREVIOUS: ${{ inputs.before }}
         SUITE: ${{ inputs.suite }}
+        PRIOR_SUITE: ${{ inputs.prior-suite }}
       run: |
         set -euo pipefail
         npm ci --prefix "$GITHUB_ACTION_PATH" --ignore-scripts --no-audit --no-fund
@@ -46,14 +51,18 @@ runs:
           exit 1
         fi
         case "$MODE" in
-          grade)
+          grade|gate)
             baseline=()
             if [[ -n "$PREVIOUS" ]]; then baseline=(--against "$PREVIOUS"); fi
-            node "$cli" grade "$RUN_PATH" "${suite[@]}" "${baseline[@]}"
+            if [[ "$MODE" == gate ]]; then
+              baseline+=(--verify)
+              if [[ -n "$PRIOR_SUITE" ]]; then baseline+=(--prior-suite "$PRIOR_SUITE"); fi
+            fi
+            node "$cli" "$MODE" "$RUN_PATH" "${suite[@]}" "${baseline[@]}"
             exit ;;
           audit) node "$cli" audit "$RUN_PATH" "${suite[@]}"; exit ;;
           stress) node "$cli" stress "$RUN_PATH" "${suite[@]}"; exit ;;
-          gate) node "$cli" gate "$RUN_PATH" --verify "${suite[@]}"; exit ;;
+
           compare)
             if [[ -z "$PREVIOUS" || "$PREVIOUS" == -* ]]; then
               echo "Supply the earlier run with before." >&2

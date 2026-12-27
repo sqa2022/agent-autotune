@@ -1,6 +1,6 @@
 import { execFileSync, spawnSync } from 'node:child_process'
 import { join, resolve } from 'node:path'
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import assert from 'node:assert/strict'
 
@@ -32,11 +32,41 @@ try {
   const run = (...args) =>
     execFileSync(process.execPath, [bin, ...args], { cwd: temp, encoding: 'utf8' })
   assert.equal(JSON.parse(run('validate', '--json')).tasks, 8)
+  const batch = JSON.parse(run('export', '--out', 'batch.jsonl', '--json'))
+  assert.equal(batch.tasks, 10)
+  const jobs = readFileSync(join(temp, 'batch.jsonl'), 'utf8').trim().split('\n').map(JSON.parse)
+  assert.ok(jobs.every((t) => !('hidden' in t) && !('origin' in t)))
+  const answers = jobs.map(({ id, suite, source }) => JSON.stringify({ id, suite, source }))
+  writeFileSync(join(temp, 'answers.jsonl'), answers.join('\n'))
+  assert.throws(
+    () => run('grade', 'answers.jsonl', '--json'),
+    (e) => e.status === 2 && JSON.parse(e.stdout).passed === 0 && JSON.parse(e.stdout).submitted === 10,
+  )
+  assert.throws(
+    () => run('grade', 'answers.jsonl', '--against', 'answers.jsonl', '--json'),
+    (e) => e.status === 2 && JSON.parse(e.stdout).comparison.currentPasses === 0,
+  )
   const demo = JSON.parse(run('demo', '--json'))
+  assert.equal(demo.manifest.partialCredit, true)
   assert.equal(demo.manifest.model.name, 'qwen3:4b-instruct')
   assert.match(readFileSync(demo.html, 'utf8'), /Recorded comparison/)
   assert.equal(demo.complete, true)
-  for (const id of ['history4', 'history7', 'direct4', 'direct7', 'runner4', 'text4', 'credit4']) {
+  const book = JSON.parse(run('demo', '--all', '--out', 'collection', '--json'))
+  assert.equal(book.recordings.length, 8)
+  const combined = readFileSync(book.html, 'utf8')
+  assert.equal(combined.match(/<template id="run-/g).length, 7)
+  assert.equal(combined.match(/<script>/g).length, 1)
+  for (const id of book.recordings) assert.ok(combined.includes('<option value="' + id + '">'))
+  for (const id of [
+    'history4',
+    'history7',
+    'direct4',
+    'direct7',
+    'runner4',
+    'text4',
+    'credit4',
+    'fresh4',
+  ]) {
     const data = JSON.parse(run('demo', '--recording', id, '--json', '--out', id))
     assert.equal(data.complete, true)
     assert.equal(data.recording, true)
@@ -58,6 +88,10 @@ try {
   assert.throws(
     () => run('stress', 'history7', '--json'),
     (e) => e.status === 3 && JSON.parse(e.stdout).checks === 0,
+  )
+  assert.throws(
+    () => run('gate', 'fresh4', '--against', 'credit4', '--json'),
+    (e) => e.status === 2 && JSON.parse(e.stdout).verified && !JSON.parse(e.stdout).local,
   )
   const diff = JSON.parse(
     run('compare', 'history4', 'direct4', '--from', 'baseline', '--verify', '--json'),
@@ -111,7 +145,7 @@ try {
   }
   assert.equal(JSON.parse(run('validate', '--pack', 'transfer', '--json')).tasks, 8)
   console.log(
-    `${pack.filename} · ${pack.size} bytes · offline install, twelve demos, MCP, comparison and regrading passed`,
+    `${pack.filename} · ${pack.size} bytes · offline install, thirteen demos, external answers, MCP, comparison and regrading passed`,
   )
 } finally {
   rmSync(temp, { recursive: true, force: true, maxRetries: 5 })

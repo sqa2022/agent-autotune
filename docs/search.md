@@ -33,6 +33,10 @@ Require a completed comparison with a changed policy, at least two rounds and th
 
 These are local adoption criteria. Read the gain, its family count and the manual comparison alongside the decision. A change can pass the gate on a small suite with considerable uncertainty. The bundled recordings can only be inspected.
 
+## Confirm a result on another suite
+
+A good score can depend on which repositories you chose. Reuse only the search rows, reserve different validation repositories, and run all arms again. Keep the result of each comparison separate. [The transfer check](guide.md#retest-on-new-repositories) compares both sets of evidence and lists any passing tasks the policy lost.
+
 ## What audit checks
 
 `audit` verifies the task split, order, model and suite identifiers in the manifest, the edit hashes and the internal consistency of each trial. It reruns both test groups on every final file. It cannot recreate the original sampling, attest to a remote machine or infer unreported token usage. Use your own trusted trial directories for CI.

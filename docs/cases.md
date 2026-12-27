@@ -2,9 +2,9 @@
 
 Pick fixes where you can describe the bug through inputs and outputs. A parser, a path helper or a data transformation usually works well. The current grader calls one synchronous JavaScript export. It does not install dependencies or run the repository's test suite.
 
-## Rebuild the two public suites
+## Rebuild the three public suites
 
-In a source checkout, run `npm ci --ignore-scripts`. The following command fetches each public commit and its parent into a bare repository, rebuilds both suites, and checks them byte for byte.
+In a source checkout, run `npm ci --ignore-scripts`. The following command fetches each public commit and its parent into a bare repository, rebuilds all three suites, and checks them byte for byte. It also grades the original and fixed files, including the extra checks on each validation repair.
 
 ```sh
 node scripts/rebuild.js --fetch

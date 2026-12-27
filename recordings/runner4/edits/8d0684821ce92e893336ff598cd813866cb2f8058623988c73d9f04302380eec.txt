@@ -1,0 +1,19 @@
+'use strict';
+module.exports = function (str) {
+if (typeof str !== 'string') {
+throw new TypeError('Expected a string');
+}
+
+const preserveNewlines = str.preserveNewlines === true;
+
+if (preserveNewlines) {
+return str.split(/\r?\n/).map((line, index, array) => {
+if (index === 0 || array[index - 1].trim() === '') {
+return line;
+}
+return line + '\n';
+});
+} else {
+return str.split(/\r?\n/);
+}
+};

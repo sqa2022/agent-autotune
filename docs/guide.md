@@ -1,22 +1,26 @@
 # Using Agent Autotune
 
+[Using your own agent? Export the tasks as JSONL.](external.md)
+
 ## Start with an existing comparison
 
 Use Node.js 22.14 or newer. The release tarball includes both QuickJS packages.
 
 ```sh
 npm install -g https://github.com/sqa2022/agent-autotune/releases/download/v0.2.0/agent-autotune-0.2.0.tgz
-agent-autotune demo --recording runner4 --out example
+agent-autotune demo --recording credit4 --out example
 ```
 
 Open `example/report.html`. Each square represents one attempt. Open a row to see the public and hidden pass counts, tool sequence and actual patch. Use [stress](stress.md) to check for regressions beyond the original tests. Pick **Lost** to see any task that the default solved and the selected setup missed in the same round.
 
 ```sh
-agent-autotune audit runner4 --json
+agent-autotune audit credit4 --json
 agent-autotune compare history4 direct4 --from baseline --to learned --verify
 ```
 
 The first command rebuilds the search sequence from the trial ledger, checks the saved source digests and runs the tests again. The second compares separate runs. It requires the same task suite, timeout and number of rounds. A difference can reflect several changes at once. Compare the **Manual** column within a single run to see what the search added over a simple alternative.
+
+Use `agent-autotune demo --all` to regrade all eight comparisons and open them in one offline file. The two 4B results labeled **Partial credit** and **New repositories** use the same editor and search rows. Click the scores above the bars to switch between the two.
 
 ## Run your model
 
@@ -54,6 +58,22 @@ agent-autotune compare ordinary credit --verify
 ```
 
 Reuse requires matching versions, model digest, platform, suite and trial settings. The runner grades the first run’s saved search edits again and stores the digest of those rows. It discards the old selection and runs all three validation arms again. If you need to resume the second command, replace `--reuse-search ordinary` with `--resume`.
+
+## Retest on new repositories
+
+Keep the same four search tasks and replace the validation set. The bundled `fresh` suite uses six repositories outside the history and runner suites. The following command continues from the local `credit` run above.
+
+```sh
+agent-autotune evolve --recipe fresh4 --reuse-search credit --prior-suite runner --budget 45m --keep-edits --out retest
+agent-autotune stress retest
+agent-autotune gate retest --against credit
+```
+
+`--prior-suite` identifies the old suite. Set `--suite` to override the new suite supplied by the recipe. Both suites must have identical search tasks, including the issue and every case. The validation set cannot reuse a task ID, family, repository, original file digest or fix commit from the prior suite. The selector and model settings stay fixed. The runner verifies search edits against the old suite, replays the same choice and reruns all three arms. On resume, omit `--reuse-search` and `--prior-suite`.
+
+The paired gate verifies both directories. It checks the model, setup, exact search results, selected editor and separation of the two validation sets. Both runs must qualify independently. A failure on the selected editor's extra checks also blocks adoption. The paired gate automatically loads extra checks on built-in suites. For custom suites use `--suite NEW --prior-suite OLD` and run `stress` separately with the original Git repositories. A custom report without extra checks says `Original tests only`.
+
+To inspect the published example use `agent-autotune gate fresh4 --against credit4`. This returns 2. Recordings cannot authorize changes to your project.
 
 ## Read a local run
 
@@ -117,6 +137,8 @@ Keep your two output directories and the task suite in a trusted build artifact.
 ```
 
 Omit `suite` for the bundled cases. Use `stress` for extra checks on the bundled suites. Other modes are `audit` for evidence checks, `gate` for a deployment decision and `canary` for client compatibility. The default canary installs OpenCode 1.19.6 on Linux x64. Supply `opencode-bin` for a local binary.
+
+For a policy retest, set `mode: gate`, `run: artifacts/retest` and `before: artifacts/initial`. Use `suite` and `prior-suite` for the respective custom suite files. The Action verifies both runs before checking whether the original improvement carried over.
 
 ## Older prompt comparisons
 

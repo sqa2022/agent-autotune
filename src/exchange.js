@@ -148,9 +148,17 @@ export function gradeText(result) {
       result.submitted +
       ' submitted',
   ]
-  if (result.extra)
-    lines.push(result.extra.regressions + ' regressions in ' + result.extra.checks + ' extra checks')
-  else lines.push('Original tests only')
+  if (!result.extra) lines.push('Original tests only')
+  else if (!result.extra.checks) lines.push('No passing edits to check for regressions.')
+  else {
+    const { regressions, checks } = result.extra
+    lines.push(
+      checks +
+        (checks === 1 ? ' extra check · ' : ' extra checks · ') +
+        regressions +
+        (regressions === 1 ? ' repair failed' : ' repairs failed'),
+    )
+  }
   for (const row of result.rows) {
     const counts = row.visible
       ? ' · public ' + row.visible.join('/') + ' · hidden ' + row.hidden.join('/')

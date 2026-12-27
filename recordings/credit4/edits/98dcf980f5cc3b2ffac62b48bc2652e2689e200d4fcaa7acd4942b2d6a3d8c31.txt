@@ -1,0 +1,1 @@
+'use strict';\nmodule.exports = (flag, argv) => {\n\targv = argv || process.argv;\n\n\tconst terminatorPos = argv.indexOf('--');\n\tconst prefix = /^-{1,2}/.test(flag) ? '' : '--';\n\tlet pos = argv.indexOf(prefix + flag);\n\tpos = pos === -1 && prefix === '--' "--" ? argv.indexOf('-' + flag) : pos;\n\n\treturn pos !== -1 && (terminatorPos === -1 ? true : pos < terminatorPos);\n}

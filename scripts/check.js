@@ -7,6 +7,7 @@ import { readRecord } from '../src/records.js'
 import { html } from '../src/report.js'
 import { audit, readEvolution, recordings } from '../src/proof.js'
 import { parse } from '../src/cli.js'
+import { scorecard } from './scorecard.js'
 import { page } from '../src/compare-report.js'
 
 for (const dir of ['bin', 'src', 'scripts', 'test']) {
@@ -69,7 +70,13 @@ for (const id of recordings) {
     assert.equal(recipe[key], data.manifest[key])
   assert.equal(recipe.model, data.manifest.model.name)
   assert.equal(recipe.reuseSearch, undefined)
-  if (id === 'credit4') {
+  if (id === 'credit4' || id === 'fresh4') {
+    if (id === 'fresh4') {
+      const prior = readEvolution('credit4').data
+      assert.equal(data.manifest.priorSuite, prior.manifest.suite)
+      assert.deepEqual(data.selected, prior.selected)
+      assert.deepEqual(data.selected, { mode: 'code' })
+    }
     const original = readEvolution('text4').data
     assert.ok(data.manifest.reusedSearch)
     assert.deepEqual(
@@ -96,15 +103,21 @@ for (const id of recordings) {
   assert.match(report, /Recorded comparison/)
   assert.doesNotMatch(report, /(?:src|href)="https?:/i)
   assert.equal(data.manifest.repeats, 2)
-  assert.equal(data.manifest.validation.length, ['runner4', 'text4', 'credit4'].includes(id) ? 8 : 10)
-  assert.equal(data.manifest.timeout, ['runner4', 'text4', 'credit4'].includes(id) ? 45000 : 60000)
+  assert.equal(
+    data.manifest.validation.length,
+    id === 'fresh4' ? 6 : ['runner4', 'text4', 'credit4', 'fresh4'].includes(id) ? 8 : 10,
+  )
+  assert.equal(
+    data.manifest.timeout,
+    ['runner4', 'text4', 'credit4', 'fresh4'].includes(id) ? 45000 : 60000,
+  )
   assert.equal(
     data.manifest.steps,
-    ['runner4', 'text4', 'credit4'].includes(id) ? 4 : id.startsWith('direct') ? 3 : 6,
+    ['runner4', 'text4', 'credit4', 'fresh4'].includes(id) ? 4 : id.startsWith('direct') ? 3 : 6,
   )
   assert.equal(
     data.manifest.agent,
-    ['runner4', 'text4', 'credit4'].includes(id)
+    ['runner4', 'text4', 'credit4', 'fresh4'].includes(id)
       ? 'auto'
       : id.startsWith('direct')
         ? 'ollama'
@@ -113,3 +126,5 @@ for (const id of recordings) {
   const { graded, checks } = proof.totals
   console.log(`${id} · ${graded} files graded · ${checks} checks · ${data.summary.reason}`)
 }
+const report = readFileSync('docs/history.md', 'utf8').replaceAll('\r\n', '\n')
+assert.ok(report.includes(await scorecard()), 'Run node scripts/scorecard.js and update docs/history.md')

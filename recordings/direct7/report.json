@@ -1,0 +1,6545 @@
+{
+  "manifest": {
+    "schema": "agent-autotune/evolution-1",
+    "release": "0.2.0",
+    "agent": "ollama",
+    "client": "0.2.0",
+    "model": {
+      "server": "0.40.26",
+      "name": "qwen2.5-coder:7b",
+      "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+      "quant": "Q4_K_M"
+    },
+    "platform": "win32-x64",
+    "node": "v24.19.0",
+    "suite": "a02a5897f39652c1b6af177038db8dd6dae48cda3a5dbccbbc5f273c506c4869",
+    "search": [
+      {
+        "id": "has-flag",
+        "family": "has-flag",
+        "bytes": 363,
+        "source": "eb92de803bac151aa5a53f7c4c841ba7451b0b22fe5e5b126c6d0e75e2841bf6",
+        "visible": 1,
+        "hidden": 7
+      },
+      {
+        "id": "array-move",
+        "family": "array-move",
+        "bytes": 439,
+        "source": "b06ab42142c2e0535b0f4fb8a48f6bdc0457deaf00d6782075218785438a66a5",
+        "visible": 1,
+        "hidden": 7
+      },
+      {
+        "id": "balanced-match",
+        "family": "balanced-match",
+        "bytes": 1174,
+        "source": "5c3415fe87961cffc503e9a1d74fe2cd4c0c2ec57b7ea4fef0a4b663f53e52b4",
+        "visible": 1,
+        "hidden": 6
+      },
+      {
+        "id": "split-lines",
+        "family": "split-lines",
+        "bytes": 159,
+        "source": "73dec3edfb31f35c8bc393eb843365f550745457f8191332808e3a81c3c6a0de",
+        "visible": 1,
+        "hidden": 7
+      }
+    ],
+    "validation": [
+      {
+        "id": "ms",
+        "family": "ms",
+        "bytes": 3034,
+        "source": "7c9083207b648e648c4d076e7bd7d85af73daae58738199eb8c20a465dfdcd19",
+        "visible": 1,
+        "hidden": 8
+      },
+      {
+        "id": "escape-string-regexp",
+        "family": "escape-string-regexp",
+        "bytes": 463,
+        "source": "44f81777dbee24c245fc220d9e019e031da31a5722743a74272f218b7ffed563",
+        "visible": 1,
+        "hidden": 7
+      },
+      {
+        "id": "slash",
+        "family": "slash",
+        "bytes": 285,
+        "source": "a3b3a473a961354a65c5237f6c8c245813a87bd82836cb3709a3894bfcdd1b81",
+        "visible": 1,
+        "hidden": 7
+      },
+      {
+        "id": "normalize-path",
+        "family": "normalize-path",
+        "bytes": 463,
+        "source": "b4b947b82507fc764c904e67ab01625a479615328b6f52d8045608a8ee81d08a",
+        "visible": 1,
+        "hidden": 7
+      },
+      {
+        "id": "decamelize",
+        "family": "decamelize",
+        "bytes": 2081,
+        "source": "9438d7f26487966dd3bcff2552bba1c12f1a09edcd0e660168adcd8875e22538",
+        "visible": 1,
+        "hidden": 7
+      },
+      {
+        "id": "replace-string",
+        "family": "replace-string",
+        "bytes": 1109,
+        "source": "99b45c59a85990493cde678581d63f6463be5678b6f6847c42ba7fcdd601fa60",
+        "visible": 1,
+        "hidden": 7
+      },
+      {
+        "id": "indent-string",
+        "family": "indent-string",
+        "bytes": 1064,
+        "source": "a484c7011bb626ba6d9de5ae43e2fd381f2e526b5125628ffa510fbc6c6e7ac9",
+        "visible": 1,
+        "hidden": 7
+      },
+      {
+        "id": "detect-indent",
+        "family": "detect-indent",
+        "bytes": 4769,
+        "source": "aaa15e648eee300056dfeb1d1870925b891c8811a232bf5dd75be68bec6adabb",
+        "visible": 1,
+        "hidden": 6
+      },
+      {
+        "id": "pretty-bytes",
+        "family": "pretty-bytes",
+        "bytes": 4269,
+        "source": "b8fb16ded411603db3a7f68f2dc290366f93de722ac80f41c804aad5ee67edd7",
+        "visible": 1,
+        "hidden": 8
+      },
+      {
+        "id": "camelcase",
+        "family": "camelcase",
+        "bytes": 3456,
+        "source": "61bfa58716d9461dc7eb50f3a4793793590976af6591c524f25ca7c2de1dcdb9",
+        "visible": 1,
+        "hidden": 7
+      }
+    ],
+    "generations": 2,
+    "width": 2,
+    "steps": 3,
+    "repeats": 2,
+    "timeout": 60000
+  },
+  "rows": [
+    {
+      "id": "has-flag",
+      "family": "has-flag",
+      "bytes": 363,
+      "split": "search",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "398069c0776881196f59597475ac6dd0a481696e3b9f799c1add723c5a750b27",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 9099,
+      "tokens": 1336,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        0,
+        7
+      ],
+      "failure": "load-error",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 340,
+          "requestMs": 2990,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 498,
+          "requestMs": 3034,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 498,
+          "requestMs": 3066,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "search",
+      "generation": 0
+    },
+    {
+      "id": "array-move",
+      "family": "array-move",
+      "bytes": 439,
+      "split": "search",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "b36021be98e9cf06dbf52c724ce195ccd888bc9b20d2cf0b0055c47857a761f0",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 4514,
+      "tokens": 420,
+      "visible": [
+        1,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 420,
+          "requestMs": 4509,
+          "finish": "stop",
+          "outcome": "public-pass"
+        }
+      ],
+      "arm": "search",
+      "generation": 0
+    },
+    {
+      "id": "balanced-match",
+      "family": "balanced-match",
+      "bytes": 1174,
+      "split": "search",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "efb6badfe87b80b4fdb99c9ed6d773a9c0c31021dc24c7a1047d18559c4cc161",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 32658,
+      "tokens": 3852,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        0,
+        6
+      ],
+      "failure": "load-error",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 950,
+          "requestMs": 10865,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1451,
+          "requestMs": 11099,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1451,
+          "requestMs": 10688,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "search",
+      "generation": 0
+    },
+    {
+      "id": "split-lines",
+      "family": "split-lines",
+      "bytes": 159,
+      "split": "search",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "1f0ca4af32e1a40fb49da5b1fafe11cbf0db38c540a65510b3c33fbe2769417c",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 11066,
+      "tokens": 1323,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        0,
+        7
+      ],
+      "failure": "load-error",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 313,
+          "requestMs": 3713,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 505,
+          "requestMs": 3746,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 505,
+          "requestMs": 3600,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "search",
+      "generation": 0
+    },
+    {
+      "id": "has-flag",
+      "family": "has-flag",
+      "bytes": 363,
+      "split": "search",
+      "round": 1,
+      "policy": "4583d3ffeae1",
+      "strategy": "file",
+      "sourceHash": "398069c0776881196f59597475ac6dd0a481696e3b9f799c1add723c5a750b27",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 9582,
+      "tokens": 1543,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        0,
+        7
+      ],
+      "failure": "load-error",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 409,
+          "requestMs": 3264,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 567,
+          "requestMs": 3216,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 567,
+          "requestMs": 3097,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "search",
+      "generation": 1
+    },
+    {
+      "id": "has-flag",
+      "family": "has-flag",
+      "bytes": 363,
+      "split": "search",
+      "round": 1,
+      "policy": "d676fb3d057b",
+      "strategy": "exact",
+      "sourceHash": "6618099ed584ddcbd74df8e12f6b861b8d41f318ce9229b1c5a86b682f032f19",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 4338,
+      "tokens": 1202,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "call-error",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 336,
+          "requestMs": 1362,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 433,
+          "requestMs": 1740,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 433,
+          "requestMs": 1229,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "search",
+      "generation": 1
+    },
+    {
+      "id": "array-move",
+      "family": "array-move",
+      "bytes": 439,
+      "split": "search",
+      "round": 1,
+      "policy": "d676fb3d057b",
+      "strategy": "exact",
+      "sourceHash": "98fda09cf325f97716a66bd1332c86c4c6af828faa41f89d00e8ef8929e0f49a",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 7718,
+      "tokens": 627,
+      "visible": [
+        1,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 627,
+          "requestMs": 7713,
+          "finish": "stop",
+          "outcome": "public-pass"
+        }
+      ],
+      "arm": "search",
+      "generation": 1
+    },
+    {
+      "id": "array-move",
+      "family": "array-move",
+      "bytes": 439,
+      "split": "search",
+      "round": 1,
+      "policy": "4583d3ffeae1",
+      "strategy": "file",
+      "sourceHash": "98fda09cf325f97716a66bd1332c86c4c6af828faa41f89d00e8ef8929e0f49a",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 4279,
+      "tokens": 475,
+      "visible": [
+        1,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 475,
+          "requestMs": 4273,
+          "finish": "stop",
+          "outcome": "public-pass"
+        }
+      ],
+      "arm": "search",
+      "generation": 1
+    },
+    {
+      "id": "balanced-match",
+      "family": "balanced-match",
+      "bytes": 1174,
+      "split": "search",
+      "round": 1,
+      "policy": "4583d3ffeae1",
+      "strategy": "file",
+      "sourceHash": "5c3415fe87961cffc503e9a1d74fe2cd4c0c2ec57b7ea4fef0a4b663f53e52b4",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 32804,
+      "tokens": 3996,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        6
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 1020,
+          "requestMs": 11032,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1488,
+          "requestMs": 11096,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1488,
+          "requestMs": 10672,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "search",
+      "generation": 1
+    },
+    {
+      "id": "balanced-match",
+      "family": "balanced-match",
+      "bytes": 1174,
+      "split": "search",
+      "round": 1,
+      "policy": "d676fb3d057b",
+      "strategy": "exact",
+      "sourceHash": "5c3415fe87961cffc503e9a1d74fe2cd4c0c2ec57b7ea4fef0a4b663f53e52b4",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 5541,
+      "tokens": 2125,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        6
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 648,
+          "requestMs": 2018,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 738,
+          "requestMs": 1745,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 739,
+          "requestMs": 1774,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "search",
+      "generation": 1
+    },
+    {
+      "id": "split-lines",
+      "family": "split-lines",
+      "bytes": 159,
+      "split": "search",
+      "round": 1,
+      "policy": "d676fb3d057b",
+      "strategy": "exact",
+      "sourceHash": "73dec3edfb31f35c8bc393eb843365f550745457f8191332808e3a81c3c6a0de",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 11087,
+      "tokens": 1501,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 392,
+          "requestMs": 3957,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 559,
+          "requestMs": 3713,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 550,
+          "requestMs": 3412,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "search",
+      "generation": 1
+    },
+    {
+      "id": "split-lines",
+      "family": "split-lines",
+      "bytes": 159,
+      "split": "search",
+      "round": 1,
+      "policy": "4583d3ffeae1",
+      "strategy": "file",
+      "sourceHash": "850f36c192e84f3cb7ca75794a4454ace26320761eb5e6cc2cd878e68f8e1e05",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 14500,
+      "tokens": 1780,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        0,
+        7
+      ],
+      "failure": "load-error",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 432,
+          "requestMs": 4812,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 674,
+          "requestMs": 4904,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 674,
+          "requestMs": 4780,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "search",
+      "generation": 1
+    },
+    {
+      "id": "has-flag",
+      "family": "has-flag",
+      "bytes": 363,
+      "split": "search",
+      "round": 1,
+      "policy": "20b14dee8578",
+      "strategy": "cascade",
+      "sourceHash": "3fa1b4c60168753924339618af046ba85e83e5c74d82bf37e3c15156f47a078e",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 8112,
+      "tokens": 1256,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        0,
+        7
+      ],
+      "failure": "load-error",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 336,
+          "requestMs": 1411,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 418,
+          "requestMs": 3301,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 502,
+          "requestMs": 3395,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "search",
+      "generation": 2
+    },
+    {
+      "id": "has-flag",
+      "family": "has-flag",
+      "bytes": 363,
+      "split": "search",
+      "round": 1,
+      "policy": "5a8520b41d7e",
+      "strategy": "cascade",
+      "sourceHash": "0144168a6add841820f61a9eb6a5d82a658d0c4cb1bacd42f03b25aaeb0927b4",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 7682,
+      "tokens": 1290,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        6,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 340,
+          "requestMs": 3596,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 509,
+          "requestMs": 2123,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 441,
+          "requestMs": 1955,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "search",
+      "generation": 2
+    },
+    {
+      "id": "array-move",
+      "family": "array-move",
+      "bytes": 439,
+      "split": "search",
+      "round": 1,
+      "policy": "5a8520b41d7e",
+      "strategy": "cascade",
+      "sourceHash": "b36021be98e9cf06dbf52c724ce195ccd888bc9b20d2cf0b0055c47857a761f0",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 5631,
+      "tokens": 420,
+      "visible": [
+        1,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 420,
+          "requestMs": 5626,
+          "finish": "stop",
+          "outcome": "public-pass"
+        }
+      ],
+      "arm": "search",
+      "generation": 2
+    },
+    {
+      "id": "array-move",
+      "family": "array-move",
+      "bytes": 439,
+      "split": "search",
+      "round": 1,
+      "policy": "20b14dee8578",
+      "strategy": "cascade",
+      "sourceHash": "98fda09cf325f97716a66bd1332c86c4c6af828faa41f89d00e8ef8929e0f49a",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 8921,
+      "tokens": 627,
+      "visible": [
+        1,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 627,
+          "requestMs": 8917,
+          "finish": "stop",
+          "outcome": "public-pass"
+        }
+      ],
+      "arm": "search",
+      "generation": 2
+    },
+    {
+      "id": "balanced-match",
+      "family": "balanced-match",
+      "bytes": 1174,
+      "split": "search",
+      "round": 1,
+      "policy": "20b14dee8578",
+      "strategy": "cascade",
+      "sourceHash": "efb6badfe87b80b4fdb99c9ed6d773a9c0c31021dc24c7a1047d18559c4cc161",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 27716,
+      "tokens": 3139,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        0,
+        6
+      ],
+      "failure": "load-error",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 648,
+          "requestMs": 2286,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1040,
+          "requestMs": 12726,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1451,
+          "requestMs": 12690,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "search",
+      "generation": 2
+    },
+    {
+      "id": "balanced-match",
+      "family": "balanced-match",
+      "bytes": 1174,
+      "split": "search",
+      "round": 1,
+      "policy": "5a8520b41d7e",
+      "strategy": "cascade",
+      "sourceHash": "1fad6dda1afe8a1f1862b848f21dec9e1c2a90a0203cd2f12f28cf906a8a6efa",
+      "status": "timeout",
+      "edited": true,
+      "ms": 60020,
+      "tokens": 2954,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        6
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 952,
+          "requestMs": 12929,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 2002,
+          "requestMs": 27089,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "search",
+      "generation": 2
+    },
+    {
+      "id": "split-lines",
+      "family": "split-lines",
+      "bytes": 159,
+      "split": "search",
+      "round": 1,
+      "policy": "5a8520b41d7e",
+      "strategy": "cascade",
+      "sourceHash": "1f0ca4af32e1a40fb49da5b1fafe11cbf0db38c540a65510b3c33fbe2769417c",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 18027,
+      "tokens": 1636,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        0,
+        7
+      ],
+      "failure": "load-error",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 313,
+          "requestMs": 4705,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 641,
+          "requestMs": 6636,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 682,
+          "requestMs": 6681,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "search",
+      "generation": 2
+    },
+    {
+      "id": "split-lines",
+      "family": "split-lines",
+      "bytes": 159,
+      "split": "search",
+      "round": 1,
+      "policy": "20b14dee8578",
+      "strategy": "cascade",
+      "sourceHash": "a2cef3c3fa3db1e3fe7ad365db380ed7d00ee1edcfccdc38de7a396cf1ae4db5",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 11539,
+      "tokens": 1239,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        0,
+        7
+      ],
+      "failure": "load-error",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 392,
+          "requestMs": 4711,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 440,
+          "requestMs": 3415,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 407,
+          "requestMs": 3408,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "search",
+      "generation": 2
+    },
+    {
+      "id": "ms",
+      "family": "ms",
+      "bytes": 3034,
+      "split": "validation",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "f76edde2e0a8cf5c43066f1b4610fcdb396ea44d34844fb67a7ceada91ffe20a",
+      "status": "timeout",
+      "edited": true,
+      "ms": 60020,
+      "tokens": 2091,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        5,
+        8
+      ],
+      "failure": "unsupported-return",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 2091,
+          "requestMs": 32549,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "ms",
+      "family": "ms",
+      "bytes": 3034,
+      "split": "validation",
+      "round": 1,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "b074eaf820203bacd680366c0cb1d4602e8c0da48deb7400b8309c6dd07c7429",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 3545,
+      "tokens": 3571,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        8
+      ],
+      "failure": "unsupported-return",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 1156,
+          "requestMs": 1841,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1207,
+          "requestMs": 823,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1208,
+          "requestMs": 874,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "ms",
+      "family": "ms",
+      "bytes": 3034,
+      "split": "validation",
+      "round": 1,
+      "policy": "d676fb3d057b",
+      "strategy": "exact",
+      "sourceHash": "7c9083207b648e648c4d076e7bd7d85af73daae58738199eb8c20a465dfdcd19",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 3785,
+      "tokens": 3770,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        5,
+        8
+      ],
+      "failure": "unsupported-return",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 1216,
+          "requestMs": 1575,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1269,
+          "requestMs": 940,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1285,
+          "requestMs": 1263,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "escape-string-regexp",
+      "family": "escape-string-regexp",
+      "bytes": 463,
+      "split": "validation",
+      "round": 1,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "44f81777dbee24c245fc220d9e019e031da31a5722743a74272f218b7ffed563",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 7995,
+      "tokens": 1212,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 326,
+          "requestMs": 2663,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 443,
+          "requestMs": 2706,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 443,
+          "requestMs": 2621,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "escape-string-regexp",
+      "family": "escape-string-regexp",
+      "bytes": 463,
+      "split": "validation",
+      "round": 1,
+      "policy": "d676fb3d057b",
+      "strategy": "exact",
+      "sourceHash": "44f81777dbee24c245fc220d9e019e031da31a5722743a74272f218b7ffed563",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 6826,
+      "tokens": 1399,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 391,
+          "requestMs": 2321,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 504,
+          "requestMs": 2266,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 504,
+          "requestMs": 2236,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "escape-string-regexp",
+      "family": "escape-string-regexp",
+      "bytes": 463,
+      "split": "validation",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "086234454501ec5fc4a73c2d0a78ed1e829f26312df7b6ffa42e0c58df6c78ff",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 10307,
+      "tokens": 1448,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        0,
+        7
+      ],
+      "failure": "load-error",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 366,
+          "requestMs": 3421,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 541,
+          "requestMs": 3503,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 541,
+          "requestMs": 3376,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "slash",
+      "family": "slash",
+      "bytes": 285,
+      "split": "validation",
+      "round": 1,
+      "policy": "d676fb3d057b",
+      "strategy": "exact",
+      "sourceHash": "a3b3a473a961354a65c5237f6c8c245813a87bd82836cb3709a3894bfcdd1b81",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 14976,
+      "tokens": 1863,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 467,
+          "requestMs": 5003,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 698,
+          "requestMs": 5053,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 698,
+          "requestMs": 4916,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "slash",
+      "family": "slash",
+      "bytes": 285,
+      "split": "validation",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "a3b3a473a961354a65c5237f6c8c245813a87bd82836cb3709a3894bfcdd1b81",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 8489,
+      "tokens": 1097,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 284,
+          "requestMs": 2746,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 407,
+          "requestMs": 2730,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 406,
+          "requestMs": 3008,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "slash",
+      "family": "slash",
+      "bytes": 285,
+      "split": "validation",
+      "round": 1,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "a3b3a473a961354a65c5237f6c8c245813a87bd82836cb3709a3894bfcdd1b81",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 19534,
+      "tokens": 1656,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 398,
+          "requestMs": 6409,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 629,
+          "requestMs": 6790,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 629,
+          "requestMs": 6332,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "normalize-path",
+      "family": "normalize-path",
+      "bytes": 463,
+      "split": "validation",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "113ff4d67d62195ae7c3fa7418793f70fc7640170a4cf1910b2067f0ec1377f4",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 14594,
+      "tokens": 1576,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 394,
+          "requestMs": 4613,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 591,
+          "requestMs": 4821,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 591,
+          "requestMs": 5154,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "normalize-path",
+      "family": "normalize-path",
+      "bytes": 463,
+      "split": "validation",
+      "round": 1,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "b4b947b82507fc764c904e67ab01625a479615328b6f52d8045608a8ee81d08a",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 21241,
+      "tokens": 1818,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 450,
+          "requestMs": 7141,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 683,
+          "requestMs": 7120,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 685,
+          "requestMs": 6976,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "normalize-path",
+      "family": "normalize-path",
+      "bytes": 463,
+      "split": "validation",
+      "round": 1,
+      "policy": "d676fb3d057b",
+      "strategy": "exact",
+      "sourceHash": "b4b947b82507fc764c904e67ab01625a479615328b6f52d8045608a8ee81d08a",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 4323,
+      "tokens": 1178,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 350,
+          "requestMs": 1488,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 414,
+          "requestMs": 1426,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 414,
+          "requestMs": 1405,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "decamelize",
+      "family": "decamelize",
+      "bytes": 2081,
+      "split": "validation",
+      "round": 1,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "9438d7f26487966dd3bcff2552bba1c12f1a09edcd0e660168adcd8875e22538",
+      "status": "timeout",
+      "edited": false,
+      "ms": 60018,
+      "tokens": 2200,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 2200,
+          "requestMs": 47380,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "decamelize",
+      "family": "decamelize",
+      "bytes": 2081,
+      "split": "validation",
+      "round": 1,
+      "policy": "d676fb3d057b",
+      "strategy": "exact",
+      "sourceHash": "9438d7f26487966dd3bcff2552bba1c12f1a09edcd0e660168adcd8875e22538",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 16547,
+      "tokens": 3256,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 961,
+          "requestMs": 5564,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1148,
+          "requestMs": 5536,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1147,
+          "requestMs": 5438,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "decamelize",
+      "family": "decamelize",
+      "bytes": 2081,
+      "split": "validation",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "fa2cee14c92311a1adf6b7452357065d6944b0306a05d67bb731bc47321d4758",
+      "status": "timeout",
+      "edited": true,
+      "ms": 60024,
+      "tokens": 3816,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        1,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 1498,
+          "requestMs": 25248,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 2318,
+          "requestMs": 27169,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "replace-string",
+      "family": "replace-string",
+      "bytes": 1109,
+      "split": "validation",
+      "round": 1,
+      "policy": "d676fb3d057b",
+      "strategy": "exact",
+      "sourceHash": "3495d9b2ea6a389aa05152dc76f4888a510abe91e9bb1a46fbf48005edc5b375",
+      "status": "pass",
+      "edited": true,
+      "ms": 2266,
+      "tokens": 526,
+      "visible": [
+        1,
+        1
+      ],
+      "hidden": [
+        7,
+        7
+      ],
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 526,
+          "requestMs": 2257,
+          "finish": "stop",
+          "outcome": "public-pass"
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "replace-string",
+      "family": "replace-string",
+      "bytes": 1109,
+      "split": "validation",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "97b7a97421b526a09b6c1ae78c5644598c036c65c923b641b1d516564c2f062e",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 33579,
+      "tokens": 3131,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        0,
+        7
+      ],
+      "failure": "load-error",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 769,
+          "requestMs": 11651,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1181,
+          "requestMs": 11895,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1181,
+          "requestMs": 10003,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "replace-string",
+      "family": "replace-string",
+      "bytes": 1109,
+      "split": "validation",
+      "round": 1,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "3495d9b2ea6a389aa05152dc76f4888a510abe91e9bb1a46fbf48005edc5b375",
+      "status": "pass",
+      "edited": true,
+      "ms": 1649,
+      "tokens": 457,
+      "visible": [
+        1,
+        1
+      ],
+      "hidden": [
+        7,
+        7
+      ],
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 457,
+          "requestMs": 1639,
+          "finish": "stop",
+          "outcome": "public-pass"
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "indent-string",
+      "family": "indent-string",
+      "bytes": 1064,
+      "split": "validation",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "3674b2c9fe8d9d9e9163c2f79a7a26583c472163f56320d9247d77ea73aef2e2",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 28173,
+      "tokens": 3224,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        0,
+        7
+      ],
+      "failure": "load-error",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 798,
+          "requestMs": 9559,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1213,
+          "requestMs": 9318,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1213,
+          "requestMs": 9284,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "indent-string",
+      "family": "indent-string",
+      "bytes": 1064,
+      "split": "validation",
+      "round": 1,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "a484c7011bb626ba6d9de5ae43e2fd381f2e526b5125628ffa510fbc6c6e7ac9",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 4328,
+      "tokens": 1573,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 477,
+          "requestMs": 1508,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 544,
+          "requestMs": 1318,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 552,
+          "requestMs": 1494,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "indent-string",
+      "family": "indent-string",
+      "bytes": 1064,
+      "split": "validation",
+      "round": 1,
+      "policy": "d676fb3d057b",
+      "strategy": "exact",
+      "sourceHash": "a484c7011bb626ba6d9de5ae43e2fd381f2e526b5125628ffa510fbc6c6e7ac9",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 4504,
+      "tokens": 1777,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 546,
+          "requestMs": 1512,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 613,
+          "requestMs": 1378,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 618,
+          "requestMs": 1608,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "detect-indent",
+      "family": "detect-indent",
+      "bytes": 4769,
+      "split": "validation",
+      "round": 1,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "aaa15e648eee300056dfeb1d1870925b891c8811a232bf5dd75be68bec6adabb",
+      "status": "timeout",
+      "edited": false,
+      "ms": 60030,
+      "tokens": 2930,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        6
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 2930,
+          "requestMs": 48356,
+          "finish": "length",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "detect-indent",
+      "family": "detect-indent",
+      "bytes": 4769,
+      "split": "validation",
+      "round": 1,
+      "policy": "d676fb3d057b",
+      "strategy": "exact",
+      "sourceHash": "aaa15e648eee300056dfeb1d1870925b891c8811a232bf5dd75be68bec6adabb",
+      "status": "timeout",
+      "edited": false,
+      "ms": 60028,
+      "tokens": 2999,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        6
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 2999,
+          "requestMs": 53717,
+          "finish": "length",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "detect-indent",
+      "family": "detect-indent",
+      "bytes": 4769,
+      "split": "validation",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "a78689487dffef0d0093007d32642aff02f758f5f820b863b87c3ab520c92a1a",
+      "status": "timeout",
+      "edited": true,
+      "ms": 60019,
+      "tokens": 2911,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        0,
+        6
+      ],
+      "failure": "load-error",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 2911,
+          "requestMs": 52389,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "pretty-bytes",
+      "family": "pretty-bytes",
+      "bytes": 4269,
+      "split": "validation",
+      "round": 1,
+      "policy": "d676fb3d057b",
+      "strategy": "exact",
+      "sourceHash": "d4409c1e3f5eadb3a295e89c4703b1579a8e30f608f67d2b852b4eacc4bd55e6",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 7627,
+      "tokens": 4497,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        5,
+        8
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 1424,
+          "requestMs": 3112,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1532,
+          "requestMs": 2220,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1541,
+          "requestMs": 2281,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "pretty-bytes",
+      "family": "pretty-bytes",
+      "bytes": 4269,
+      "split": "validation",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "b8fb16ded411603db3a7f68f2dc290366f93de722ac80f41c804aad5ee67edd7",
+      "status": "timeout",
+      "edited": false,
+      "ms": 60672,
+      "tokens": 2781,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        5,
+        8
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 2781,
+          "requestMs": 52223,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "pretty-bytes",
+      "family": "pretty-bytes",
+      "bytes": 4269,
+      "split": "validation",
+      "round": 1,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "b8fb16ded411603db3a7f68f2dc290366f93de722ac80f41c804aad5ee67edd7",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 3114,
+      "tokens": 4109,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        5,
+        8
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 1335,
+          "requestMs": 1483,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1387,
+          "requestMs": 801,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1387,
+          "requestMs": 819,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "camelcase",
+      "family": "camelcase",
+      "bytes": 3456,
+      "split": "validation",
+      "round": 1,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "2e9bcc3b65b851a09cfd625f800e23cd9133705bec147a5128aae64c7ae6bf7a",
+      "status": "pass",
+      "edited": true,
+      "ms": 32012,
+      "tokens": 2339,
+      "visible": [
+        1,
+        1
+      ],
+      "hidden": [
+        7,
+        7
+      ],
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 2339,
+          "requestMs": 32004,
+          "finish": "stop",
+          "outcome": "public-pass"
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "camelcase",
+      "family": "camelcase",
+      "bytes": 3456,
+      "split": "validation",
+      "round": 1,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "61bfa58716d9461dc7eb50f3a4793793590976af6591c524f25ca7c2de1dcdb9",
+      "status": "timeout",
+      "edited": false,
+      "ms": 60032,
+      "tokens": 2583,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 2583,
+          "requestMs": 38094,
+          "finish": "length",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "camelcase",
+      "family": "camelcase",
+      "bytes": 3456,
+      "split": "validation",
+      "round": 1,
+      "policy": "d676fb3d057b",
+      "strategy": "exact",
+      "sourceHash": "61bfa58716d9461dc7eb50f3a4793793590976af6591c524f25ca7c2de1dcdb9",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 7050,
+      "tokens": 3789,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 1193,
+          "requestMs": 2840,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1308,
+          "requestMs": 2651,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1288,
+          "requestMs": 1546,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "ms",
+      "family": "ms",
+      "bytes": 3034,
+      "split": "validation",
+      "round": 2,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "7c9083207b648e648c4d076e7bd7d85af73daae58738199eb8c20a465dfdcd19",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 14388,
+      "tokens": 4277,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        5,
+        8
+      ],
+      "failure": "unsupported-return",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 1293,
+          "requestMs": 5193,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1492,
+          "requestMs": 4554,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1492,
+          "requestMs": 4632,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "ms",
+      "family": "ms",
+      "bytes": 3034,
+      "split": "validation",
+      "round": 2,
+      "policy": "d676fb3d057b",
+      "strategy": "exact",
+      "sourceHash": "7c9083207b648e648c4d076e7bd7d85af73daae58738199eb8c20a465dfdcd19",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 3783,
+      "tokens": 3744,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        5,
+        8
+      ],
+      "failure": "unsupported-return",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 1214,
+          "requestMs": 1689,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1265,
+          "requestMs": 1163,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1265,
+          "requestMs": 923,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "ms",
+      "family": "ms",
+      "bytes": 3034,
+      "split": "validation",
+      "round": 2,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "f76edde2e0a8cf5c43066f1b4610fcdb396ea44d34844fb67a7ceada91ffe20a",
+      "status": "timeout",
+      "edited": true,
+      "ms": 60020,
+      "tokens": 5187,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        5,
+        8
+      ],
+      "failure": "unsupported-return",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 2089,
+          "requestMs": 25913,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 3098,
+          "requestMs": 27672,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "escape-string-regexp",
+      "family": "escape-string-regexp",
+      "bytes": 463,
+      "split": "validation",
+      "round": 2,
+      "policy": "d676fb3d057b",
+      "strategy": "exact",
+      "sourceHash": "44f81777dbee24c245fc220d9e019e031da31a5722743a74272f218b7ffed563",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 8561,
+      "tokens": 1419,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 395,
+          "requestMs": 2848,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 512,
+          "requestMs": 2851,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 512,
+          "requestMs": 2850,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "escape-string-regexp",
+      "family": "escape-string-regexp",
+      "bytes": 463,
+      "split": "validation",
+      "round": 2,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "5d3a2977170439839ebcf5cda814086ce525983650a3201a9483b6a8f35ad9f1",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 11832,
+      "tokens": 1438,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        0,
+        7
+      ],
+      "failure": "load-error",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 364,
+          "requestMs": 3890,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 537,
+          "requestMs": 3994,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 537,
+          "requestMs": 3895,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "escape-string-regexp",
+      "family": "escape-string-regexp",
+      "bytes": 463,
+      "split": "validation",
+      "round": 2,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "44f81777dbee24c245fc220d9e019e031da31a5722743a74272f218b7ffed563",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 4293,
+      "tokens": 967,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 277,
+          "requestMs": 1578,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 345,
+          "requestMs": 1422,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 345,
+          "requestMs": 1284,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "slash",
+      "family": "slash",
+      "bytes": 285,
+      "split": "validation",
+      "round": 2,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "a3b3a473a961354a65c5237f6c8c245813a87bd82836cb3709a3894bfcdd1b81",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 8783,
+      "tokens": 1107,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 286,
+          "requestMs": 3006,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 411,
+          "requestMs": 2870,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 410,
+          "requestMs": 2899,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "slash",
+      "family": "slash",
+      "bytes": 285,
+      "split": "validation",
+      "round": 2,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "a3b3a473a961354a65c5237f6c8c245813a87bd82836cb3709a3894bfcdd1b81",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 18004,
+      "tokens": 1656,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 398,
+          "requestMs": 5823,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 629,
+          "requestMs": 6208,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 629,
+          "requestMs": 5969,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "slash",
+      "family": "slash",
+      "bytes": 285,
+      "split": "validation",
+      "round": 2,
+      "policy": "d676fb3d057b",
+      "strategy": "exact",
+      "sourceHash": "a3b3a473a961354a65c5237f6c8c245813a87bd82836cb3709a3894bfcdd1b81",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 18437,
+      "tokens": 1863,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 467,
+          "requestMs": 6038,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 698,
+          "requestMs": 6223,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 698,
+          "requestMs": 6172,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "normalize-path",
+      "family": "normalize-path",
+      "bytes": 463,
+      "split": "validation",
+      "round": 2,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "b4b947b82507fc764c904e67ab01625a479615328b6f52d8045608a8ee81d08a",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 19653,
+      "tokens": 1859,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 456,
+          "requestMs": 6477,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 699,
+          "requestMs": 6677,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 704,
+          "requestMs": 6494,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "normalize-path",
+      "family": "normalize-path",
+      "bytes": 463,
+      "split": "validation",
+      "round": 2,
+      "policy": "d676fb3d057b",
+      "strategy": "exact",
+      "sourceHash": "b4b947b82507fc764c904e67ab01625a479615328b6f52d8045608a8ee81d08a",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 3957,
+      "tokens": 1178,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 350,
+          "requestMs": 1403,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 414,
+          "requestMs": 1235,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 414,
+          "requestMs": 1314,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "normalize-path",
+      "family": "normalize-path",
+      "bytes": 463,
+      "split": "validation",
+      "round": 2,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "7c27b6c4a5757160b7e483a8d949891c384752f94c6fe4a729884f20b69ad68f",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 14293,
+      "tokens": 1577,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        0,
+        7
+      ],
+      "failure": "load-error",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 395,
+          "requestMs": 4693,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 591,
+          "requestMs": 4838,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 591,
+          "requestMs": 4754,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "decamelize",
+      "family": "decamelize",
+      "bytes": 2081,
+      "split": "validation",
+      "round": 2,
+      "policy": "d676fb3d057b",
+      "strategy": "exact",
+      "sourceHash": "7bcdc1caf2e10e4e96014f9f9c82b88e5552db8608fb669cfae6cea0f2946cb9",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 46290,
+      "tokens": 5599,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        0,
+        7
+      ],
+      "failure": "load-error",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 1559,
+          "requestMs": 22689,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 2356,
+          "requestMs": 21177,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1684,
+          "requestMs": 2415,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "decamelize",
+      "family": "decamelize",
+      "bytes": 2081,
+      "split": "validation",
+      "round": 2,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "3aa8064a61f54a7ba73eb3620421fcd4cdf9164962f7095c289acd8ffc866312",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 56048,
+      "tokens": 5761,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        0,
+        7
+      ],
+      "failure": "load-error",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 1425,
+          "requestMs": 18604,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 2168,
+          "requestMs": 18954,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 2168,
+          "requestMs": 18480,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "decamelize",
+      "family": "decamelize",
+      "bytes": 2081,
+      "split": "validation",
+      "round": 2,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "9438d7f26487966dd3bcff2552bba1c12f1a09edcd0e660168adcd8875e22538",
+      "status": "timeout",
+      "edited": false,
+      "ms": 60017,
+      "tokens": 2260,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 2260,
+          "requestMs": 40150,
+          "finish": "length",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "replace-string",
+      "family": "replace-string",
+      "bytes": 1109,
+      "split": "validation",
+      "round": 2,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "97b7a97421b526a09b6c1ae78c5644598c036c65c923b641b1d516564c2f062e",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 28067,
+      "tokens": 3130,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        0,
+        7
+      ],
+      "failure": "load-error",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 768,
+          "requestMs": 9329,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1181,
+          "requestMs": 9470,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1181,
+          "requestMs": 9256,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "replace-string",
+      "family": "replace-string",
+      "bytes": 1109,
+      "split": "validation",
+      "round": 2,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "3495d9b2ea6a389aa05152dc76f4888a510abe91e9bb1a46fbf48005edc5b375",
+      "status": "pass",
+      "edited": true,
+      "ms": 1607,
+      "tokens": 457,
+      "visible": [
+        1,
+        1
+      ],
+      "hidden": [
+        7,
+        7
+      ],
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 457,
+          "requestMs": 1602,
+          "finish": "stop",
+          "outcome": "public-pass"
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "replace-string",
+      "family": "replace-string",
+      "bytes": 1109,
+      "split": "validation",
+      "round": 2,
+      "policy": "d676fb3d057b",
+      "strategy": "exact",
+      "sourceHash": "3495d9b2ea6a389aa05152dc76f4888a510abe91e9bb1a46fbf48005edc5b375",
+      "status": "pass",
+      "edited": true,
+      "ms": 1613,
+      "tokens": 526,
+      "visible": [
+        1,
+        1
+      ],
+      "hidden": [
+        7,
+        7
+      ],
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 526,
+          "requestMs": 1609,
+          "finish": "stop",
+          "outcome": "public-pass"
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "indent-string",
+      "family": "indent-string",
+      "bytes": 1064,
+      "split": "validation",
+      "round": 2,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "a484c7011bb626ba6d9de5ae43e2fd381f2e526b5125628ffa510fbc6c6e7ac9",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 57322,
+      "tokens": 5095,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 1183,
+          "requestMs": 18748,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1956,
+          "requestMs": 19484,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1956,
+          "requestMs": 19080,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "indent-string",
+      "family": "indent-string",
+      "bytes": 1064,
+      "split": "validation",
+      "round": 2,
+      "policy": "d676fb3d057b",
+      "strategy": "exact",
+      "sourceHash": "a484c7011bb626ba6d9de5ae43e2fd381f2e526b5125628ffa510fbc6c6e7ac9",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 4015,
+      "tokens": 1772,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 546,
+          "requestMs": 1552,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 613,
+          "requestMs": 1260,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 613,
+          "requestMs": 1199,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "indent-string",
+      "family": "indent-string",
+      "bytes": 1064,
+      "split": "validation",
+      "round": 2,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "460f648ada880464cdd2eb9b901ec2bed24055bc57a0374678a9fc148535c221",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 28110,
+      "tokens": 3234,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        0,
+        7
+      ],
+      "failure": "load-error",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 800,
+          "requestMs": 9545,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1217,
+          "requestMs": 9453,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1217,
+          "requestMs": 9104,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "detect-indent",
+      "family": "detect-indent",
+      "bytes": 4769,
+      "split": "validation",
+      "round": 2,
+      "policy": "d676fb3d057b",
+      "strategy": "exact",
+      "sourceHash": "aaa15e648eee300056dfeb1d1870925b891c8811a232bf5dd75be68bec6adabb",
+      "status": "timeout",
+      "edited": false,
+      "ms": 60096,
+      "tokens": 2999,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        6
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 2999,
+          "requestMs": 41036,
+          "finish": "length",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "detect-indent",
+      "family": "detect-indent",
+      "bytes": 4769,
+      "split": "validation",
+      "round": 2,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "d80597522de34cb293311c884298a51afe585b02df8cd659bdda0a0f645c38cc",
+      "status": "timeout",
+      "edited": true,
+      "ms": 60020,
+      "tokens": 2915,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        0,
+        6
+      ],
+      "failure": "load-error",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 2915,
+          "requestMs": 39871,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "detect-indent",
+      "family": "detect-indent",
+      "bytes": 4769,
+      "split": "validation",
+      "round": 2,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "aaa15e648eee300056dfeb1d1870925b891c8811a232bf5dd75be68bec6adabb",
+      "status": "timeout",
+      "edited": false,
+      "ms": 60021,
+      "tokens": 2930,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        6
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 2930,
+          "requestMs": 40841,
+          "finish": "length",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "pretty-bytes",
+      "family": "pretty-bytes",
+      "bytes": 4269,
+      "split": "validation",
+      "round": 2,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "b8fb16ded411603db3a7f68f2dc290366f93de722ac80f41c804aad5ee67edd7",
+      "status": "timeout",
+      "edited": false,
+      "ms": 60016,
+      "tokens": 2781,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        5,
+        8
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 2781,
+          "requestMs": 39359,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    },
+    {
+      "id": "pretty-bytes",
+      "family": "pretty-bytes",
+      "bytes": 4269,
+      "split": "validation",
+      "round": 2,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "a4e03b17dfd0d9df836b0a82bee2b90a304af4f9eb68f91c270970ea7d24b8a7",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 7633,
+      "tokens": 4422,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        0,
+        8
+      ],
+      "failure": "load-error",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 1390,
+          "requestMs": 3118,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1516,
+          "requestMs": 2307,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1516,
+          "requestMs": 2198,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "pretty-bytes",
+      "family": "pretty-bytes",
+      "bytes": 4269,
+      "split": "validation",
+      "round": 2,
+      "policy": "d676fb3d057b",
+      "strategy": "exact",
+      "sourceHash": "a4e03b17dfd0d9df836b0a82bee2b90a304af4f9eb68f91c270970ea7d24b8a7",
+      "status": "failed-tests",
+      "edited": true,
+      "ms": 7691,
+      "tokens": 4629,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        0,
+        8
+      ],
+      "failure": "load-error",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        },
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 1459,
+          "requestMs": 3169,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1585,
+          "requestMs": 2311,
+          "finish": "stop",
+          "outcome": "public-failure"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1585,
+          "requestMs": 2204,
+          "finish": "stop",
+          "outcome": "public-failure"
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "camelcase",
+      "family": "camelcase",
+      "bytes": 3456,
+      "split": "validation",
+      "round": 2,
+      "policy": "777461695234",
+      "strategy": "manual",
+      "sourceHash": "61bfa58716d9461dc7eb50f3a4793793590976af6591c524f25ca7c2de1dcdb9",
+      "status": "timeout",
+      "edited": false,
+      "ms": 60016,
+      "tokens": 2583,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 2583,
+          "requestMs": 37823,
+          "finish": "length",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "manual",
+      "generation": null
+    },
+    {
+      "id": "camelcase",
+      "family": "camelcase",
+      "bytes": 3456,
+      "split": "validation",
+      "round": 2,
+      "policy": "d676fb3d057b",
+      "strategy": "exact",
+      "sourceHash": "61bfa58716d9461dc7eb50f3a4793793590976af6591c524f25ca7c2de1dcdb9",
+      "status": "no-edit",
+      "edited": false,
+      "ms": 12420,
+      "tokens": 4104,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        4,
+        7
+      ],
+      "failure": "unexpected-value",
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        },
+        {
+          "tool": "checks_change",
+          "ok": false,
+          "cause": "invalid-change"
+        }
+      ],
+      "turns": [
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 1215,
+          "requestMs": 3329,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1406,
+          "requestMs": 4375,
+          "finish": "stop",
+          "outcome": "rejected"
+        },
+        {
+          "format": "exact",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [
+            "checks_change"
+          ],
+          "tokens": 1483,
+          "requestMs": 4705,
+          "finish": "stop",
+          "outcome": "rejected"
+        }
+      ],
+      "arm": "learned",
+      "generation": null
+    },
+    {
+      "id": "camelcase",
+      "family": "camelcase",
+      "bytes": 3456,
+      "split": "validation",
+      "round": 2,
+      "policy": "c0d0201ed6c1",
+      "strategy": "default",
+      "sourceHash": "a943e0f5c4f8290445e79218d63283349b247eaacc6a6376d41a8dc0f4fff7cd",
+      "status": "pass",
+      "edited": true,
+      "ms": 34367,
+      "tokens": 2337,
+      "visible": [
+        1,
+        1
+      ],
+      "hidden": [
+        7,
+        7
+      ],
+      "tools": [
+        {
+          "tool": "checks_change",
+          "ok": true
+        }
+      ],
+      "turns": [
+        {
+          "format": "file",
+          "tools": [
+            "checks_change"
+          ],
+          "calls": [
+            "checks_change"
+          ],
+          "received": [],
+          "tokens": 2337,
+          "requestMs": 34361,
+          "finish": "stop",
+          "outcome": "public-pass"
+        }
+      ],
+      "arm": "baseline",
+      "generation": null
+    }
+  ],
+  "selected": {
+    "mode": "exact",
+    "hints": [
+      "preserve",
+      "syntax",
+      "verify"
+    ]
+  },
+  "lineage": [
+    {
+      "policy": {
+        "mode": "default"
+      },
+      "why": "Unmodified setup",
+      "parent": null,
+      "generation": 0,
+      "id": "c0d0201ed6c1",
+      "cost": {
+        "pass": 0,
+        "timeouts": 0,
+        "tokens": 6931,
+        "ms": 57337
+      }
+    },
+    {
+      "policy": {
+        "mode": "file",
+        "hints": [
+          "preserve",
+          "syntax",
+          "verify"
+        ]
+      },
+      "why": "Avoid fragile edit anchors on small files",
+      "evidence": {
+        "n": 4,
+        "missed": 0,
+        "denied": 0,
+        "mismatch": 0,
+        "late": 0,
+        "broken": 3,
+        "wrong": 3,
+        "regression": 1,
+        "solved": 0
+      },
+      "parent": "c0d0201ed6c1",
+      "generation": 1,
+      "id": "4583d3ffeae1",
+      "cost": {
+        "pass": 0,
+        "timeouts": 0,
+        "tokens": 7794,
+        "ms": 61165
+      }
+    },
+    {
+      "policy": {
+        "mode": "exact",
+        "hints": [
+          "preserve",
+          "syntax",
+          "verify"
+        ]
+      },
+      "why": "Constrain the change to a unique source fragment",
+      "evidence": {
+        "n": 4,
+        "missed": 0,
+        "denied": 0,
+        "mismatch": 0,
+        "late": 0,
+        "broken": 3,
+        "wrong": 3,
+        "regression": 1,
+        "solved": 0
+      },
+      "parent": "c0d0201ed6c1",
+      "generation": 1,
+      "id": "d676fb3d057b",
+      "cost": {
+        "pass": 0,
+        "timeouts": 0,
+        "tokens": 5455,
+        "ms": 28684
+      }
+    },
+    {
+      "policy": {
+        "mode": "cascade",
+        "actions": [
+          {
+            "mode": "exact",
+            "hints": [
+              "preserve",
+              "syntax",
+              "verify"
+            ]
+          },
+          {
+            "mode": "default"
+          }
+        ]
+      },
+      "derivedFrom": "d676fb3d057b",
+      "why": "Retry public failures with a complementary format from search",
+      "evidence": {
+        "n": 4,
+        "missed": 2,
+        "denied": 0,
+        "mismatch": 2,
+        "late": 0,
+        "broken": 0,
+        "wrong": 1,
+        "regression": 1,
+        "solved": 0
+      },
+      "parent": "d676fb3d057b",
+      "generation": 2,
+      "id": "20b14dee8578",
+      "cost": {
+        "pass": 0,
+        "timeouts": 0,
+        "tokens": 6261,
+        "ms": 56288
+      }
+    },
+    {
+      "policy": {
+        "mode": "cascade",
+        "actions": [
+          {
+            "mode": "default"
+          },
+          {
+            "mode": "exact",
+            "hints": [
+              "preserve",
+              "syntax",
+              "verify"
+            ]
+          }
+        ]
+      },
+      "derivedFrom": "c0d0201ed6c1",
+      "why": "Retry public failures with a complementary format from search",
+      "evidence": {
+        "n": 4,
+        "missed": 0,
+        "denied": 0,
+        "mismatch": 0,
+        "late": 0,
+        "broken": 3,
+        "wrong": 3,
+        "regression": 1,
+        "solved": 0
+      },
+      "parent": "c0d0201ed6c1",
+      "generation": 2,
+      "id": "5a8520b41d7e",
+      "cost": {
+        "pass": 0,
+        "timeouts": 1,
+        "tokens": 6300,
+        "ms": 91360
+      }
+    }
+  ],
+  "complete": true,
+  "recording": true,
+  "summary": {
+    "complete": true,
+    "qualified": false,
+    "reason": "The change lost a passing baseline trial.",
+    "choice": "exact + preserve + syntax + verify",
+    "search": {
+      "n": 20,
+      "pass": 0,
+      "timeouts": 1,
+      "tokens": 32741,
+      "ms": 294834,
+      "failures": [
+        {
+          "stage": "Broken module",
+          "n": 9,
+          "ms": 142299
+        },
+        {
+          "stage": "Hidden test",
+          "n": 5,
+          "ms": 31063
+        },
+        {
+          "stage": "Rejected call",
+          "n": 3,
+          "ms": 49432
+        },
+        {
+          "stage": "Public test",
+          "n": 2,
+          "ms": 12020
+        },
+        {
+          "stage": "Timeout",
+          "n": 1,
+          "ms": 60020
+        }
+      ],
+      "errors": 0,
+      "edits": 17,
+      "msPerPass": null,
+      "tokensPerPass": null
+    },
+    "experiment": {
+      "baseline": {
+        "n": 20,
+        "pass": 2,
+        "timeouts": 7,
+        "tokens": 53881,
+        "ms": 729445,
+        "failures": [
+          {
+            "stage": "Broken module",
+            "n": 8,
+            "ms": 210409
+          },
+          {
+            "stage": "Timeout",
+            "n": 7,
+            "ms": 420791
+          },
+          {
+            "stage": "Rejected call",
+            "n": 2,
+            "ms": 17272
+          },
+          {
+            "stage": "Public test",
+            "n": 1,
+            "ms": 14594
+          }
+        ],
+        "errors": 0,
+        "edits": 16,
+        "msPerPass": 364723,
+        "tokensPerPass": 26941
+      },
+      "challenger": {
+        "n": 20,
+        "pass": 2,
+        "timeouts": 2,
+        "tokens": 52887,
+        "ms": 294795,
+        "failures": [
+          {
+            "stage": "Rejected call",
+            "n": 13,
+            "ms": 109184
+          },
+          {
+            "stage": "Timeout",
+            "n": 2,
+            "ms": 120124
+          },
+          {
+            "stage": "Broken module",
+            "n": 2,
+            "ms": 53981
+          },
+          {
+            "stage": "Public test",
+            "n": 1,
+            "ms": 7627
+          }
+        ],
+        "errors": 0,
+        "edits": 5,
+        "msPerPass": 147398,
+        "tokensPerPass": 26444
+      },
+      "wins": 2,
+      "losses": 2,
+      "paired": 20,
+      "sign": {
+        "positive": 1,
+        "negative": 1,
+        "tied": 8,
+        "p": 1
+      },
+      "delta": 0,
+      "saved": 0.0184480614687923
+    },
+    "reference": {
+      "baseline": {
+        "n": 20,
+        "pass": 2,
+        "timeouts": 6,
+        "tokens": 48615,
+        "ms": 544440,
+        "failures": [
+          {
+            "stage": "Rejected call",
+            "n": 10,
+            "ms": 169872
+          },
+          {
+            "stage": "Timeout",
+            "n": 6,
+            "ms": 360134
+          },
+          {
+            "stage": "Public test",
+            "n": 1,
+            "ms": 3545
+          },
+          {
+            "stage": "Broken module",
+            "n": 1,
+            "ms": 7633
+          }
+        ],
+        "errors": 0,
+        "edits": 4,
+        "msPerPass": 272220,
+        "tokensPerPass": 24308
+      },
+      "challenger": {
+        "n": 20,
+        "pass": 2,
+        "timeouts": 2,
+        "tokens": 52887,
+        "ms": 294795,
+        "failures": [
+          {
+            "stage": "Rejected call",
+            "n": 13,
+            "ms": 109184
+          },
+          {
+            "stage": "Timeout",
+            "n": 2,
+            "ms": 120124
+          },
+          {
+            "stage": "Broken module",
+            "n": 2,
+            "ms": 53981
+          },
+          {
+            "stage": "Public test",
+            "n": 1,
+            "ms": 7627
+          }
+        ],
+        "errors": 0,
+        "edits": 5,
+        "msPerPass": 147398,
+        "tokensPerPass": 26444
+      },
+      "wins": 0,
+      "losses": 0,
+      "paired": 20,
+      "sign": {
+        "positive": 0,
+        "negative": 0,
+        "tied": 10,
+        "p": null
+      },
+      "delta": 0,
+      "saved": -0.08787411292810865
+    }
+  }
+}

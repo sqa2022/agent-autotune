@@ -128,7 +128,12 @@ export async function suggest({ input, project = '.', file, cases, host, binary,
   })
   await ensure()
   if (moduleSource(project, file) !== task.source) throw Error('Source changed while testing the patch')
+  const feedback =
+    row.status === 'failed-tests' && row.visible[0] < row.visible[1]
+      ? (await assessFile(task, source, 'visible')).message
+      : undefined
   return {
+    ...(feedback && { feedback }),
     policy: describe(selected),
     base: sha(task.source),
     row,
