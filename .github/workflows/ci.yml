@@ -19,7 +19,8 @@ jobs:
         include:
           - os: macos-15-intel
             node: 22
-          - os: macos-15
+          # Reserve the ARM runner for manual runs when hosted capacity is available.
+          - os: ${{ github.event_name == 'workflow_dispatch' && 'macos-15' || 'macos-15-intel' }}
             node: 24
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
