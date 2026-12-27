@@ -17,6 +17,7 @@ export const recordings = new Set([
   'runner4',
   'text4',
   'credit4',
+  'fresh4',
 ])
 export function evolutionFile(input) {
   if (recordings.has(input))
@@ -97,7 +98,7 @@ export async function audit(data, dir, suitePath) {
     graded++
   }
   const proof = { tasks, changes, totals: { graded, checks, edits, uniqueFiles: changes.size, passes } }
-  if (d.complete && (!suitePath || ['history', 'runner'].includes(suitePath)))
+  if (d.complete && (!suitePath || ['history', 'runner', 'fresh'].includes(suitePath)))
     proof.extra = await stress(d, proof)
   return proof
 }

@@ -28,7 +28,7 @@ test('agreement probes exclude known inputs and disagreements between revisions'
 
 test('all public probes have fresh inputs and the expected parent behavior', async () => {
   const cases = readJson('examples/probes.json')
-  for (const name of ['history', 'runner']) {
+  for (const name of ['history', 'runner', 'fresh']) {
     const s = await loadSuite(name)
     const item = cases.find((p) => p.suite === s.hash)
     assert.equal(item.schema, 'agent-autotune/probes-1')

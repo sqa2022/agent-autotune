@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { loadSuite, builtinSuite } from '../src/history.js'
-import { plan, identity } from '../src/evolution.js'
+import { plan, identity, verifyHoldout } from '../src/evolution.js'
 import { policyId } from '../src/policy.js'
 import { failureStage, failures } from '../src/comparison.js'
 import { parse } from '../src/cli.js'
@@ -134,4 +134,16 @@ test('recipes start a fresh search with explicit limits and local model choice',
   )
   assert.throws(() => parse(['evolve', '--recipe', 'other', '--budget', '50m']), /recording/)
   assert.throws(() => parse(['evolve', '--recipe', 'direct4']), /time limit/)
+})
+test('the fresh suite keeps all of its validation repositories out of earlier comparisons', async () => {
+  const fresh = await loadSuite('fresh')
+  assert.equal(builtinSuite(fresh.hash), 'fresh')
+  assert.equal(fresh.validation.length, 6)
+  assert.equal(new Set(fresh.validation.map((t) => t.origin.repository)).size, 6)
+  for (const prior of ['history', 'runner']) verifyHoldout(await loadSuite(prior), fresh)
+  assert.ok(readFileSync('docs/fresh-protocol.md', 'utf8').includes(fresh.hash))
+  assert.throws(
+    () => parse(['evolve', '--model', 'm', '--prior-suite', 'runner', '--budget', '1m']),
+    /reuse-search/,
+  )
 })

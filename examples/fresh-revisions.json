@@ -1,0 +1,566 @@
+[
+  {
+    "id": "has-flag",
+    "repo": "has-flag",
+    "family": "has-flag",
+    "repository": "sindresorhus/has-flag",
+    "fix": "7e8ea8fbf135336ef174e658a9676e8e3ab467be",
+    "path": "index.js",
+    "entry": "commonjs",
+    "split": "search",
+    "issue": "Resolve a bare single-letter flag as a short option only and a bare long name as a double-dash option only. Preserve explicit prefixes and the end-of-options marker.",
+    "visible": [
+      [
+        "v",
+        [
+          "--v"
+        ]
+      ]
+    ],
+    "hidden": [
+      [
+        "color",
+        [
+          "-color"
+        ]
+      ],
+      [
+        "-all",
+        [
+          "-all"
+        ]
+      ],
+      [
+        "x",
+        [
+          "-x"
+        ]
+      ],
+      [
+        "verbose",
+        [
+          "--verbose"
+        ]
+      ],
+      [
+        "help",
+        [
+          "--",
+          "--help"
+        ]
+      ],
+      [
+        "--test",
+        [
+          "--test"
+        ]
+      ],
+      [
+        "u",
+        [
+          "-u",
+          "--",
+          "-k"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "array-move",
+    "repo": "array-move",
+    "family": "array-move",
+    "repository": "sindresorhus/array-move",
+    "fix": "690f7d9e2c1e556fea44cf37c5f24113387e0590",
+    "path": "index.js",
+    "entry": "commonjs",
+    "split": "search",
+    "issue": "Validate the source index before moving an item. Ignore out-of-range sources. A destination past the end appends the item. Preserve negative offsets.",
+    "visible": [
+      [
+        [
+          1,
+          2,
+          3
+        ],
+        5,
+        1
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        0,
+        20
+      ],
+      [
+        [
+          1,
+          2,
+          3
+        ],
+        -5,
+        0
+      ],
+      [
+        [
+          1,
+          2,
+          3
+        ],
+        -1,
+        0
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        0,
+        -2
+      ],
+      [
+        [
+          1,
+          2
+        ],
+        0,
+        1
+      ],
+      [
+        [],
+        1,
+        0
+      ],
+      [
+        [
+          1,
+          2
+        ],
+        -2,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "balanced-match",
+    "repo": "balanced-match",
+    "family": "balanced-match",
+    "repository": "juliangruber/balanced-match",
+    "fix": "a508f2cb510d0848684caba628355852384d85be",
+    "path": "index.js",
+    "entry": "commonjs",
+    "split": "search",
+    "issue": "When the opening and closing delimiters are identical, return the first pair and the text between them. Keep nested parsing for distinct delimiters.",
+    "visible": [
+      [
+        "\"",
+        "\"",
+        "left \"item\" right"
+      ]
+    ],
+    "hidden": [
+      [
+        "*",
+        "*",
+        "*word*"
+      ],
+      [
+        "#",
+        "#",
+        "a#b#c#d#"
+      ],
+      [
+        "[",
+        "]",
+        "x[a[b]c]z"
+      ],
+      [
+        "|",
+        "|",
+        "a||b"
+      ],
+      [
+        "(",
+        ")",
+        "(ok)"
+      ],
+      [
+        "{",
+        "}",
+        "a{b}c"
+      ]
+    ]
+  },
+  {
+    "id": "split-lines",
+    "repo": "split-lines",
+    "family": "split-lines",
+    "repository": "sindresorhus/split-lines",
+    "fix": "23ff0488986b117aed060e6392c7c0bc1d06c325",
+    "path": "index.js",
+    "entry": "commonjs",
+    "split": "search",
+    "issue": "Add an optional preserveNewlines boolean. When true keep LF or CRLF on the preceding line. Preserve empty and trailing lines and leave the default behavior unchanged.",
+    "visible": [
+      [
+        "one\ntwo",
+        {
+          "preserveNewlines": true
+        }
+      ]
+    ],
+    "hidden": [
+      [
+        "A\r\nB\nC",
+        {
+          "preserveNewlines": true
+        }
+      ],
+      [
+        "\r\n",
+        {
+          "preserveNewlines": true
+        }
+      ],
+      [
+        "",
+        {
+          "preserveNewlines": true
+        }
+      ],
+      [
+        "a\n\nb",
+        {
+          "preserveNewlines": true
+        }
+      ],
+      [
+        "hi\r\n"
+      ],
+      [
+        "xy\nz",
+        {
+          "preserveNewlines": false
+        }
+      ],
+      [
+        "a\n",
+        {
+          "preserveNewlines": true
+        }
+      ]
+    ]
+  },
+  {
+    "id": "clsx",
+    "repo": "clsx",
+    "family": "clsx",
+    "repository": "lukeed/clsx",
+    "fix": "0d6023a0ab7ec28c68c39d5e8534fee82bea3af5",
+    "path": "src/index.js",
+    "entry": "default",
+    "split": "validation",
+    "issue": "Keep a class named push when an object has a truthy push property. Nested arrays should still expand into class names.",
+    "visible": [
+      [
+        {
+          "push": true,
+          "blue": true
+        }
+      ]
+    ],
+    "hidden": [
+      [
+        {
+          "x": true,
+          "push": 1
+        }
+      ],
+      [
+        [
+          "a",
+          {
+            "push": "yes",
+            "c": 1
+          }
+        ]
+      ],
+      [
+        "one",
+        [
+          "two",
+          [
+            "three"
+          ]
+        ]
+      ],
+      [
+        "a",
+        false,
+        null,
+        "b"
+      ],
+      [
+        {
+          "ok": true,
+          "off": false
+        }
+      ],
+      [
+        "b",
+        {
+          "push": false
+        }
+      ]
+    ]
+  },
+  {
+    "id": "compare-versions",
+    "repo": "compare-versions",
+    "family": "compare-versions",
+    "repository": "omichelsen/compare-versions",
+    "fix": "9b7377948f73fcc712a7a3cd1944928167980640",
+    "path": "index.js",
+    "entry": "commonjs",
+    "split": "validation",
+    "issue": "Ignore build metadata when ordering version strings, including hyphenated build IDs. Handle a leading v and keep prerelease ordering.",
+    "visible": [
+      [
+        "1.0.0+build-a",
+        "1.0.0"
+      ]
+    ],
+    "hidden": [
+      [
+        "1.2.0",
+        "1.2.0+dev-2"
+      ],
+      [
+        "v2.1.0+nightly-3",
+        "2.1.0"
+      ],
+      [
+        "1.2.3-alpha",
+        "1.2.3"
+      ],
+      [
+        "1.2.3-rc.2",
+        "1.2.3-rc.1"
+      ],
+      [
+        "2.1.0",
+        "1.4.0"
+      ],
+      [
+        "v1.2.3",
+        "1.2.3"
+      ]
+    ]
+  },
+  {
+    "id": "dlv",
+    "repo": "dlv",
+    "family": "dlv",
+    "repository": "developit/dlv",
+    "fix": "f9e44658f3d9a11571969e3e04bfd5ca9a0bc9ef",
+    "path": "index.js",
+    "entry": "default",
+    "split": "validation",
+    "issue": "Return the supplied default when a path stops at a null or falsy intermediate value. Keep the actual value, including null, when the final key exists.",
+    "visible": [
+      [
+        {
+          "a": null
+        },
+        "a.b",
+        "x"
+      ]
+    ],
+    "hidden": [
+      [
+        {
+          "ok": false
+        },
+        "ok.title",
+        2
+      ],
+      [
+        {
+          "a": {
+            "n": null
+          }
+        },
+        [
+          "a",
+          "n",
+          "key"
+        ],
+        false
+      ],
+      [
+        {
+          "a": null
+        },
+        "a",
+        "fallback"
+      ],
+      [
+        {
+          "k": 0
+        },
+        "k",
+        92
+      ],
+      [
+        {
+          "a": {
+            "c": "value"
+          }
+        },
+        "a.c",
+        "fallback"
+      ],
+      [
+        {},
+        "a",
+        "fallback"
+      ]
+    ]
+  },
+  {
+    "id": "split-on-first",
+    "repo": "split-on-first",
+    "family": "split-on-first",
+    "repository": "sindresorhus/split-on-first",
+    "fix": "91c3ac2c33826055f59e0ede9f69ac51038d05df",
+    "path": "index.js",
+    "entry": "commonjs",
+    "split": "validation",
+    "issue": "An absent separator or an empty separator should return an empty array. When there is a match, split at the first occurrence only.",
+    "visible": [
+      [
+        "hello",
+        "/"
+      ]
+    ],
+    "hidden": [
+      [
+        "abc",
+        ""
+      ],
+      [
+        "",
+        "/"
+      ],
+      [
+        "abc",
+        "::"
+      ],
+      [
+        "a::b::c",
+        "::"
+      ],
+      [
+        "/first",
+        "/"
+      ],
+      [
+        "a/",
+        "/"
+      ]
+    ]
+  },
+  {
+    "id": "strip-indent",
+    "repo": "strip-indent",
+    "family": "strip-indent",
+    "repository": "sindresorhus/strip-indent",
+    "fix": "4803b579ae53c8d884834049f8bc2f2013621add",
+    "path": "index.js",
+    "entry": "commonjs",
+    "split": "validation",
+    "issue": "Compute the shared indent from nonblank lines only. An unindented line counts as zero. Remove that many spaces or tabs from lines long enough and keep line breaks.",
+    "visible": [
+      [
+        "  a\n \n  b"
+      ]
+    ],
+    "hidden": [
+      [
+        "zero\n  x"
+      ],
+      [
+        "    a\n  \n    b"
+      ],
+      [
+        "\t\tone\n\t\n\t\ttwo"
+      ],
+      [
+        "  a\n   b"
+      ],
+      [
+        "a\nb"
+      ],
+      [
+        " \n  "
+      ]
+    ]
+  },
+  {
+    "id": "url-join",
+    "repo": "url-join",
+    "family": "url-join",
+    "repository": "jfromaniello/url-join",
+    "fix": "b08b70c0382032f077e27f6cc2f668ae1cd8e93f",
+    "path": "lib/url-join.js",
+    "entry": "default",
+    "split": "validation",
+    "issue": "Collapse leading slash-only path segments to one root slash even if the next segment starts with a slash. Preserve schemes, query parameters and fragments.",
+    "visible": [
+      [
+        "/",
+        "/docs"
+      ]
+    ],
+    "hidden": [
+      [
+        "/",
+        "/",
+        "/docs"
+      ],
+      [
+        "///",
+        "//posts",
+        "all"
+      ],
+      [
+        [
+          "/",
+          "/",
+          "file"
+        ]
+      ],
+      [
+        "https://example.org",
+        "docs/"
+      ],
+      [
+        "foo",
+        "bar",
+        "?v=2",
+        "#about"
+      ],
+      [
+        "/",
+        "alpha",
+        "beta"
+      ]
+    ]
+  }
+]

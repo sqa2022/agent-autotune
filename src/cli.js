@@ -13,7 +13,8 @@ import { readRecord } from './records.js'
 import { apply, undo } from './apply.js'
 import { html, emit, terminal, seconds } from './report.js'
 import { evolve } from './evolution.js'
-import { commits, captureAll, verifySuite, readJson, builtinSuite } from './history.js'
+import { commits, captureAll, verifySuite, readJson, builtinSuite, loadSuite } from './history.js'
+import { grade, gradeText, readAnswers, selectJobs, writeJobs, compareGrades } from './exchange.js'
 import { stress, stressText } from './stress.js'
 import { diffRuns, diffText } from './compare-runs.js'
 import { readEvolution, audit, recordings } from './proof.js'
@@ -27,6 +28,8 @@ Usage
   agent-autotune evolve --model NAME --budget 30m    Learn from failures on Git revisions
   agent-autotune mine [--project DIR]                List recently changed JS modules
   agent-autotune capture SPEC --out SUITE.json       Turn past commits into a task suite
+  agent-autotune export --out jobs.jsonl             Prepare cases for another harness
+  agent-autotune grade answers.jsonl                 Score external edits and check regressions
   agent-autotune audit RUN                           Regrade saved edits without a model
   agent-autotune stress RUN                          Check passing edits for regressions
   agent-autotune compare OLD NEW                     List gains and regressions by task
@@ -54,14 +57,18 @@ Options
   --steps N            Model steps per task (2–12, default 6 for evolve, otherwise 5)
   --recipe NAME        Rerun the settings of a demo on a local model
   --agent NAME         opencode (default), ollama or auto to search both
-  --suite FILE         history (default), runner or a captured JSON suite
+  --suite FILE         history (default), runner, fresh or a captured JSON suite
+  --split NAME         Export or grade validation (default) or search
+  --against FILE       Regrade earlier JSONL answers and flag lost passes
+  --task ID            Select one task for check, export or grade
   --generations N      Search rounds after the baseline (1–8, default 2)
   --width N            Proposals per search round (1–4, default 2)
   --partial-credit     Rank changed files by checks passed if search has no solves
   --reuse-search DIR   Regrade a prior local search and rerun validation
+  --prior-suite FILE   Use that search unchanged on new validation families
   --text               Try plain code on failed structured edits (--agent auto)
   --keep-edits         Save generated source for local regrading and report diffs
-  --recording NAME     Offline demo (credit4, text4, runner4, direct4, direct7, history4, history7 or instruct)
+  --recording NAME     Offline demo (fresh4, credit4, text4, runner4, direct4, direct7, history4, history7 or instruct)
   --from NAME          First arm for compare (baseline, manual or learned)
   --to NAME            Second arm for compare (both default to learned)
   --verify             Regrade both sides of compare or the input to gate
@@ -73,13 +80,13 @@ Options
   --no-thinking        Request reasoning_effort=none for all arms
   --pack FILE          Set a JSON path, or use transfer for eight fresh tasks
   --profile NAME       Check one profile (default, concise, serial, rewrite or direct)
-  --resume             Continue an partial run with the original --out
+  --resume             Continue a partial run with the original --out
   --full               Validate even if every search trial timed out
   --project DIR        Project or parent of Git checkouts (default current directory)
   --json               Print machine-readable output
   --help, --version
 
-Demo compares historical fixes with qwen3:4b-instruct or qwen2.5-coder:7b.
+Demo opens credit4 by default. Use --recording history4 or history7 for OpenCode.
 Try --model qwen3:1.7b or qwen3:4b for the original synthetic packs.
 Use demo --profile direct or rewrite for the other qwen3:1.7b runs.
 RUN is a run directory or its report.json. No settings change during a trial.`
@@ -110,11 +117,14 @@ const options = Object.fromEntries(
     'repeats',
     'agent',
     'suite',
+    'split',
     'generations',
     'width',
     'recording',
     'recipe',
     'reuse-search',
+    'prior-suite',
+    'against',
     'from',
     'to',
     'file',
@@ -131,9 +141,11 @@ options.help.short = 'h'
 options.version.short = 'v'
 const valid = {
   evolve:
-    'agent model host opencode suite out timeout budget steps repeats generations width resume keep-edits text partial-credit reuse-search recipe',
+    'agent model host opencode suite out timeout budget steps repeats generations width resume keep-edits text partial-credit reuse-search prior-suite recipe',
   mine: 'project',
   capture: 'project out',
+  export: 'suite split task out',
+  grade: 'suite split task project against',
   audit: 'suite out',
   stress: 'suite project',
   gate: 'suite verify',
@@ -182,9 +194,18 @@ export function parse(args) {
     cmd === 'compare'
       ? !input || rest.length !== 1
       : rest.length ||
-        ['report', 'apply', 'cache', 'audit', 'stress', 'gate', 'fix', 'mcp', 'capture'].includes(
-          cmd,
-        ) !== Boolean(input)
+        [
+          'report',
+          'apply',
+          'cache',
+          'audit',
+          'stress',
+          'gate',
+          'fix',
+          'mcp',
+          'capture',
+          'grade',
+        ].includes(cmd) !== Boolean(input)
   )
     throw Error(`Check the arguments for ${cmd}. See --help.`)
   if (v.recipe !== undefined) {
@@ -222,16 +243,19 @@ export function parse(args) {
     (v.profile || v.model || (!recordings.has(v.recording) && v.recording !== 'instruct'))
   )
     throw Error(
-      'Use --recording credit4, text4, runner4, direct4, direct7, history4, history7 or instruct on its own',
+      'Use --recording fresh4, credit4, text4, runner4, direct4, direct7, history4, history7 or instruct on its own',
     )
   if ((cmd === 'compare' || cmd === 'gate') && v.suite && !v.verify && !v['fail-on-loss'])
     throw Error('Use --verify to regrade a custom suite')
   if (cmd === 'capture' && !v.out) throw Error('Choose a suite file with --out')
+  if (cmd === 'export' && !v.out) throw Error('Choose a new JSONL file with --out')
   if (
     (cmd === 'fix' && (!v.file || !v.cases)) ||
     (cmd === 'mcp' && Boolean(v.file) !== Boolean(v.cases))
   )
     throw Error('Supply both --file and --cases')
+  if (v['prior-suite'] !== undefined && (!v['prior-suite'] || !v['reuse-search']))
+    throw Error('Supply --prior-suite together with --reuse-search')
   if (v.resume && v['reuse-search']) throw Error('Resume without --reuse-search')
   if (v.resume && !v.out) throw Error('Use --out with --resume.')
   const candidates = cmd === 'tune' ? (v.profiles ?? 'concise,serial').split(',') : []
@@ -255,6 +279,7 @@ export function parse(args) {
       text: v.text,
       partialCredit: v['partial-credit'],
       reuseSearch: v['reuse-search'],
+      priorSuite: v['prior-suite'],
       agent: v.agent ?? 'opencode',
       suite: v.suite ?? 'history',
       generations: integer(v.generations ?? '2', 1, 8, 'generations'),
@@ -306,6 +331,25 @@ export async function main(args) {
       suite.search.length + ' search · ' + suite.validation.length + ' validation · ' + resolve(v.out),
     )
     return 0
+  }
+  if (cmd === 'export' || cmd === 'grade') {
+    const jobs = selectJobs(await loadSuite(cfg.suite), v.split, v.task)
+    if (cmd === 'export') {
+      writeJobs(jobs, v.out)
+      const file = resolve(v.out)
+      print(
+        { suite: jobs.suite, split: jobs.split, tasks: jobs.tasks.length, file },
+        jobs.tasks.length + ' ' + jobs.split + ' tasks · ' + file,
+      )
+      return 0
+    }
+    const current = await grade(jobs, readAnswers(input), v.project)
+    const result =
+      v.against !== undefined
+        ? compareGrades(await grade(jobs, readAnswers(v.against), v.project), current)
+        : current
+    print(result, gradeText(result))
+    return result.ok ? 0 : 2
   }
   if (cmd === 'fix' || cmd === 'mcp') {
     const opts = {
@@ -406,7 +450,10 @@ export async function main(args) {
           'agent-autotune/evolution-1')
     if (exampleHistory || modern) {
       const { data, dir } = readEvolution(
-        demo ? (v.recording ?? (v.model === 'qwen2.5-coder:7b' ? 'history7' : 'history4')) : input,
+        demo
+          ? (v.recording ??
+              (!v.model ? 'credit4' : v.model === 'qwen2.5-coder:7b' ? 'history7' : 'history4'))
+          : input,
       )
       const proof = demo || cfg.keepEdits ? await audit(data, dir, v.suite) : null
       const out = savePage(data, cfg.dir, proof, true)

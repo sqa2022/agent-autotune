@@ -2,15 +2,15 @@ name: Agent Autotune
 description: Test OpenCode locally, regrade a repair comparison or block regressions between two saved runs.
 inputs:
   mode:
-    description: Choose canary, audit, stress, gate or compare.
+    description: Choose canary, audit, stress, grade, gate or compare.
     required: false
     default: canary
   run:
-    description: Run directory with saved edits, or a built-in recording for audit.
+    description: Run directory, a built-in recording or a JSONL answer file for grade.
     required: false
     default: ''
   before:
-    description: Earlier run for compare mode.
+    description: Earlier run for compare or an optional baseline answer file for grade.
     required: false
     default: ''
   suite:
@@ -46,6 +46,11 @@ runs:
           exit 1
         fi
         case "$MODE" in
+          grade)
+            baseline=()
+            if [[ -n "$PREVIOUS" ]]; then baseline=(--against "$PREVIOUS"); fi
+            node "$cli" grade "$RUN_PATH" "${suite[@]}" "${baseline[@]}"
+            exit ;;
           audit) node "$cli" audit "$RUN_PATH" "${suite[@]}"; exit ;;
           stress) node "$cli" stress "$RUN_PATH" "${suite[@]}"; exit ;;
           gate) node "$cli" gate "$RUN_PATH" --verify "${suite[@]}"; exit ;;

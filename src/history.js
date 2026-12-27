@@ -6,10 +6,17 @@ import { sha } from './pack.js'
 import { validEntry, assessFile, invokeExport } from './judge.js'
 
 const builtIn = new Map(
-  ['history', 'runner'].map((id) => [id, new URL('../examples/' + id + '.json', import.meta.url)]),
+  ['history', 'runner', 'fresh'].map((id) => [
+    id,
+    new URL('../examples/' + id + '.json', import.meta.url),
+  ]),
 )
 export const builtinSuite = (hash) =>
-  hash === 'b912133e03626c7cb25ffa6b0cf40fb13d2ed3d942f7dee0c34f388ece084d14' ? 'runner' : 'history'
+  hash === '207cb0be173bb028f7117f278af54661efe04935abd64907e81c1c9823f13710'
+    ? 'fresh'
+    : hash === 'b912133e03626c7cb25ffa6b0cf40fb13d2ed3d942f7dee0c34f388ece084d14'
+      ? 'runner'
+      : 'history'
 const slug = /^[a-z0-9][a-z0-9-]{0,54}$/
 export const readJson = (path) => JSON.parse(readFileSync(path, 'utf8').replace(/^\uFEFF/, ''))
 export function fileName(path) {

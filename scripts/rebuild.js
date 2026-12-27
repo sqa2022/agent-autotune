@@ -3,7 +3,8 @@ import { execFileSync } from 'node:child_process'
 import { join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import { buildProbes } from '../src/stress.js'
-import { captureAll, readJson, verifySuite } from '../src/history.js'
+import { captureAll, git, readJson, verifySuite } from '../src/history.js'
+import { grade, selectJobs } from '../src/exchange.js'
 import assert from 'node:assert/strict'
 
 const { values } = parseArgs({ options: { fetch: { type: 'boolean' }, project: { type: 'string' } } })
@@ -12,6 +13,7 @@ if (values.fetch) mkdirSync(root, { recursive: true })
 for (const [name, revision] of [
   ['history', 'revisions'],
   ['runner', 'runner-revisions'],
+  ['fresh', 'fresh-revisions'],
 ]) {
   const spec = readJson('examples/' + revision + '.json')
   for (const { repo, repository, fix } of spec) {
@@ -43,5 +45,32 @@ for (const [name, revision] of [
     probes,
     readJson('examples/probes.json').find((item) => item.suite === suite.hash),
   )
+  // Positive and negative controls go through the same grader as the JSONL CLI.
+  for (const split of ['search', 'validation']) {
+    const jobs = selectJobs(suite, split)
+    const edits = jobs.tasks.map((t) => {
+      const repo = join(root, spec.find((s) => s.id === t.id).repo)
+      return { suite: suite.hash, id: t.id, source: git(repo, 'show', t.origin.fix + ':' + t.path) }
+    })
+    const fixed = await grade(jobs, edits)
+    const old = await grade(
+      jobs,
+      edits.map((r, i) => ({ ...r, source: jobs.tasks[i].source })),
+    )
+    assert.equal(fixed.ok, true)
+    assert.equal(old.passed, 0)
+    if (split === 'validation')
+      assert.equal(fixed.extra.checks, Object.values(probes.cases).flat().length)
+    console.log(
+      name,
+      split,
+      '· parent',
+      old.passed + '/' + old.total,
+      '· fixed',
+      fixed.passed + '/' + fixed.total,
+      '· extra',
+      fixed.extra?.checks ?? 0,
+    )
+  }
   console.log(name + ' · ' + suite.tasks.length + ' tasks · ' + suite.hash)
 }

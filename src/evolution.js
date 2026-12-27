@@ -131,6 +131,8 @@ function checkManifest(m) {
     m?.schema !== 'agent-autotune/evolution-1' ||
     (m.partialCredit !== undefined && m.partialCredit !== true) ||
     (m.reusedSearch !== undefined && !/^[a-f0-9]{64}$/.test(m.reusedSearch)) ||
+    (m.priorSuite !== undefined &&
+      (!m.reusedSearch || m.priorSuite === m.suite || !/^[a-f0-9]{64}$/.test(m.priorSuite))) ||
     (m.text !== undefined && (m.text !== true || m.agent !== 'auto' || m.generations < 2)) ||
     !['opencode', 'ollama', 'auto'].includes(m.agent) ||
     !/^[\w.-]+(?:\/[\w.-]+)*(?::[\w.-]+)?$/.test(m.model?.name) ||
@@ -299,16 +301,36 @@ export function verifyEvolution(input) {
   return { ...result, summary: summary(result) }
 }
 
+export function verifyHoldout(before, after) {
+  if (!isDeepStrictEqual(before.search, after.search))
+    throw Error('Keep all search tasks and tests identical')
+  const keys = (t) => [
+    'id:' + t.id,
+    'family:' + t.family,
+    'source:' + sha(t.source),
+    ...(t.origin?.repository ? ['repository:' + t.origin.repository] : []),
+    ...(t.origin?.fix ? ['fix:' + t.origin.fix] : []),
+  ]
+  const known = new Set(before.tasks.flatMap(keys))
+  for (const t of after.validation) {
+    if (keys(t).some((k) => known.has(k)))
+      throw Error('Previously seen validation task, family or repository: ' + t.id)
+  }
+}
 // Only the frozen search prefix can cross into a new experiment. Regrade
 // all its final files, including failures, before choosing a new policy.
-async function reuseSearch(opt, manifest) {
+async function reuseSearch(opt, manifest, suite) {
   const { audit } = await import('./proof.js')
   const source = readJson(join(opt.reuseSearch, 'report.json'))
   if (source.recording || !Array.isArray(source.rows))
     throw Error('Reuse requires a local search with saved edits')
   const settings = (m) => {
     const env = { ...m }
-    delete env.partialCredit
+    if (opt.priorSuite) {
+      delete env.suite
+      delete env.validation
+    } else delete env.partialCredit
+    delete env.priorSuite
     delete env.reusedSearch
     return env
   }
@@ -318,7 +340,8 @@ async function reuseSearch(opt, manifest) {
   const rows = source.rows.slice(0, stop < 0 ? source.rows.length : stop)
   const original = verifyEvolution({ manifest: source.manifest, rows })
   if (!original.selected) throw Error('Source search is incomplete')
-  const { changes } = await audit(original, opt.reuseSearch, opt.suite)
+  const { changes } = await audit(original, opt.reuseSearch, opt.priorSuite ?? opt.suite)
+  if (opt.priorSuite) verifyHoldout(await loadSuite(opt.priorSuite), suite)
   const hash = sha(JSON.stringify(rows))
   verifyEvolution({ manifest: { ...manifest, reusedSearch: hash }, rows })
   if (opt.keepEdits && changes.size) {
@@ -327,7 +350,7 @@ async function reuseSearch(opt, manifest) {
     for (const [key, src] of changes)
       writeFileSync(join(dest, key + '.txt'), src, { flag: 'wx', mode: 0o600 })
   }
-  return { hash, rows }
+  return { hash, rows, priorSuite: opt.priorSuite ? source.manifest.suite : null }
 }
 
 export async function evolve(opt) {
@@ -349,12 +372,14 @@ export async function evolve(opt) {
       if (opt.reuseSearch) throw Error('Resume the new run without --reuse-search')
       const saved = readJson(meta)
       if (saved.reusedSearch) manifest.reusedSearch = saved.reusedSearch
+      if (saved.priorSuite) manifest.priorSuite = saved.priorSuite
       if (!isDeepStrictEqual(manifest, saved)) throw Error('Environment, task pack or settings changed')
     } else {
       if ([meta, ledger, freeze, join(dir, 'report.json')].some(existsSync))
         throw Error('Run already exists. Use --resume or a new directory.')
       if (opt.reuseSearch) {
-        const prefix = await reuseSearch(opt, manifest)
+        const prefix = await reuseSearch(opt, manifest, suite)
+        if (prefix.priorSuite) manifest.priorSuite = prefix.priorSuite
         manifest.reusedSearch = prefix.hash
         save(ledger, prefix.rows.map((r) => JSON.stringify(r)).join('\n') + '\n')
         progress(

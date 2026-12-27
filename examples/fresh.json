@@ -1,0 +1,941 @@
+{
+  "schema": "agent-autotune/suite-1",
+  "tasks": [
+    {
+      "id": "has-flag",
+      "family": "has-flag",
+      "split": "search",
+      "path": "index.js",
+      "entry": "commonjs",
+      "issue": "Resolve a bare single-letter flag as a short option only and a bare long name as a double-dash option only. Preserve explicit prefixes and the end-of-options marker.",
+      "source": "'use strict';\nmodule.exports = (flag, argv) => {\n\targv = argv || process.argv;\n\n\tconst terminatorPos = argv.indexOf('--');\n\tconst prefix = /^-{1,2}/.test(flag) ? '' : '--';\n\tlet pos = argv.indexOf(prefix + flag);\n\tpos = pos === -1 && prefix === '--' ? argv.indexOf('-' + flag) : pos;\n\n\treturn pos !== -1 && (terminatorPos === -1 ? true : pos < terminatorPos);\n};\n",
+      "files": {},
+      "origin": {
+        "parent": "94ca43d961868aedbe8181a65eb4e3b631315b6f",
+        "fix": "7e8ea8fbf135336ef174e658a9676e8e3ab467be",
+        "fixedHash": "dc0f89bdb136779f9ec062e0a2963a3ec89f45731eec9e8028907ae9f9e9034d",
+        "repository": "sindresorhus/has-flag"
+      },
+      "visible": [
+        [
+          [
+            "v",
+            [
+              "--v"
+            ]
+          ],
+          false
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "color",
+            [
+              "-color"
+            ]
+          ],
+          false
+        ],
+        [
+          [
+            "-all",
+            [
+              "-all"
+            ]
+          ],
+          true
+        ],
+        [
+          [
+            "x",
+            [
+              "-x"
+            ]
+          ],
+          true
+        ],
+        [
+          [
+            "verbose",
+            [
+              "--verbose"
+            ]
+          ],
+          true
+        ],
+        [
+          [
+            "help",
+            [
+              "--",
+              "--help"
+            ]
+          ],
+          false
+        ],
+        [
+          [
+            "--test",
+            [
+              "--test"
+            ]
+          ],
+          true
+        ],
+        [
+          [
+            "u",
+            [
+              "-u",
+              "--",
+              "-k"
+            ]
+          ],
+          true
+        ]
+      ]
+    },
+    {
+      "id": "array-move",
+      "family": "array-move",
+      "split": "search",
+      "path": "index.js",
+      "entry": "commonjs",
+      "issue": "Validate the source index before moving an item. Ignore out-of-range sources. A destination past the end appends the item. Preserve negative offsets.",
+      "source": "'use strict';\n\nconst arrayMoveMutate = (array, from, to) => {\n\tconst startIndex = to < 0 ? array.length + to : to;\n\n\tif (startIndex >= 0 && startIndex < array.length) {\n\t\tconst item = array.splice(from, 1)[0];\n\t\tarray.splice(startIndex, 0, item);\n\t}\n};\n\nconst arrayMove = (array, from, to) => {\n\tarray = [...array];\n\tarrayMoveMutate(array, from, to);\n\treturn array;\n};\n\nmodule.exports = arrayMove;\nmodule.exports.mutate = arrayMoveMutate;\n",
+      "files": {},
+      "origin": {
+        "parent": "ad75af1fb6dc1e74958bfbba3a85677050282a59",
+        "fix": "690f7d9e2c1e556fea44cf37c5f24113387e0590",
+        "fixedHash": "445b0059e37bebfcf441a12e5d119ee44338ec47b39638954df04dfc4a9a1147",
+        "repository": "sindresorhus/array-move"
+      },
+      "visible": [
+        [
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            5,
+            1
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            [
+              "a",
+              "b",
+              "c"
+            ],
+            0,
+            20
+          ],
+          [
+            "b",
+            "c",
+            "a"
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            -5,
+            0
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            -1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            0,
+            -2
+          ],
+          [
+            2,
+            3,
+            1,
+            4
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              2
+            ],
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            [],
+            1,
+            0
+          ],
+          []
+        ],
+        [
+          [
+            [
+              1,
+              2
+            ],
+            -2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "balanced-match",
+      "family": "balanced-match",
+      "split": "search",
+      "path": "index.js",
+      "entry": "commonjs",
+      "issue": "When the opening and closing delimiters are identical, return the first pair and the text between them. Keep nested parsing for distinct delimiters.",
+      "source": "'use strict';\nmodule.exports = balanced;\nfunction balanced(a, b, str) {\n  if (a instanceof RegExp) a = maybeMatch(a, str);\n  if (b instanceof RegExp) b = maybeMatch(b, str);\n\n  var r = range(a, b, str);\n\n  return r && {\n    start: r[0],\n    end: r[1],\n    pre: str.slice(0, r[0]),\n    body: str.slice(r[0] + a.length, r[1]),\n    post: str.slice(r[1] + b.length)\n  };\n}\n\nfunction maybeMatch(reg, str) {\n  var m = str.match(reg);\n  return m ? m[0] : null;\n}\n\nbalanced.range = range;\nfunction range(a, b, str) {\n  var begs, beg, left, right, result;\n  var ai = str.indexOf(a);\n  var bi = str.indexOf(b, ai + 1);\n  var i = ai;\n\n  if (ai >= 0 && bi > 0) {\n    begs = [];\n    left = str.length;\n\n    while (i >= 0 && !result) {\n      if (i == ai) {\n        begs.push(i);\n        ai = str.indexOf(a, i + 1);\n      } else if (begs.length == 1) {\n        result = [ begs.pop(), bi ];\n      } else {\n        beg = begs.pop();\n        if (beg < left) {\n          left = beg;\n          right = bi;\n        }\n\n        bi = str.indexOf(b, i + 1);\n      }\n\n      i = ai < bi && ai >= 0 ? ai : bi;\n    }\n\n    if (begs.length) {\n      result = [ left, right ];\n    }\n  }\n\n  return result;\n}\n",
+      "files": {},
+      "origin": {
+        "parent": "6b08b36beba0c7b1225900a282506bde8ac4d52e",
+        "fix": "a508f2cb510d0848684caba628355852384d85be",
+        "fixedHash": "06e4d0037715251cb3be2b2db063662f555b3538d9e30a9c517a54374d941cbc",
+        "repository": "juliangruber/balanced-match"
+      },
+      "visible": [
+        [
+          [
+            "\"",
+            "\"",
+            "left \"item\" right"
+          ],
+          {
+            "start": 5,
+            "end": 10,
+            "pre": "left ",
+            "body": "item",
+            "post": " right"
+          }
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "*",
+            "*",
+            "*word*"
+          ],
+          {
+            "start": 0,
+            "end": 5,
+            "pre": "",
+            "body": "word",
+            "post": ""
+          }
+        ],
+        [
+          [
+            "#",
+            "#",
+            "a#b#c#d#"
+          ],
+          {
+            "start": 1,
+            "end": 3,
+            "pre": "a",
+            "body": "b",
+            "post": "c#d#"
+          }
+        ],
+        [
+          [
+            "[",
+            "]",
+            "x[a[b]c]z"
+          ],
+          {
+            "start": 1,
+            "end": 7,
+            "pre": "x",
+            "body": "a[b]c",
+            "post": "z"
+          }
+        ],
+        [
+          [
+            "|",
+            "|",
+            "a||b"
+          ],
+          {
+            "start": 1,
+            "end": 2,
+            "pre": "a",
+            "body": "",
+            "post": "b"
+          }
+        ],
+        [
+          [
+            "(",
+            ")",
+            "(ok)"
+          ],
+          {
+            "start": 0,
+            "end": 3,
+            "pre": "",
+            "body": "ok",
+            "post": ""
+          }
+        ],
+        [
+          [
+            "{",
+            "}",
+            "a{b}c"
+          ],
+          {
+            "start": 1,
+            "end": 3,
+            "pre": "a",
+            "body": "b",
+            "post": "c"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "split-lines",
+      "family": "split-lines",
+      "split": "search",
+      "path": "index.js",
+      "entry": "commonjs",
+      "issue": "Add an optional preserveNewlines boolean. When true keep LF or CRLF on the preceding line. Preserve empty and trailing lines and leave the default behavior unchanged.",
+      "source": "'use strict';\nmodule.exports = function (str) {\n\tif (typeof str !== 'string') {\n\t\tthrow new TypeError('Expected a string');\n\t}\n\n\treturn str.split(/\\r?\\n/);\n};\n",
+      "files": {},
+      "origin": {
+        "parent": "553c1d2308c83eaa4cd1cf4c331513ffa4479beb",
+        "fix": "23ff0488986b117aed060e6392c7c0bc1d06c325",
+        "fixedHash": "9d2b3601f77645478dcecd929114956758d95012b10efaafef53547b0db5cc81",
+        "repository": "sindresorhus/split-lines"
+      },
+      "visible": [
+        [
+          [
+            "one\ntwo",
+            {
+              "preserveNewlines": true
+            }
+          ],
+          [
+            "one\n",
+            "two"
+          ]
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "A\r\nB\nC",
+            {
+              "preserveNewlines": true
+            }
+          ],
+          [
+            "A\r\n",
+            "B\n",
+            "C"
+          ]
+        ],
+        [
+          [
+            "\r\n",
+            {
+              "preserveNewlines": true
+            }
+          ],
+          [
+            "\r\n",
+            ""
+          ]
+        ],
+        [
+          [
+            "",
+            {
+              "preserveNewlines": true
+            }
+          ],
+          [
+            ""
+          ]
+        ],
+        [
+          [
+            "a\n\nb",
+            {
+              "preserveNewlines": true
+            }
+          ],
+          [
+            "a\n",
+            "\n",
+            "b"
+          ]
+        ],
+        [
+          [
+            "hi\r\n"
+          ],
+          [
+            "hi",
+            ""
+          ]
+        ],
+        [
+          [
+            "xy\nz",
+            {
+              "preserveNewlines": false
+            }
+          ],
+          [
+            "xy",
+            "z"
+          ]
+        ],
+        [
+          [
+            "a\n",
+            {
+              "preserveNewlines": true
+            }
+          ],
+          [
+            "a\n",
+            ""
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "clsx",
+      "family": "clsx",
+      "split": "validation",
+      "path": "src/index.js",
+      "entry": "default",
+      "issue": "Keep a class named push when an object has a truthy push property. Nested arrays should still expand into class names.",
+      "source": "function toVal(mix) {\n\tvar k, y, str='';\n\tif (mix) {\n\t\tif (typeof mix === 'object') {\n\t\t\tif (!!mix.push) {\n\t\t\t\tfor (k=0; k < mix.length; k++) {\n\t\t\t\t\tif (mix[k] && (y = toVal(mix[k]))) {\n\t\t\t\t\t\tstr && (str += ' ');\n\t\t\t\t\t\tstr += y;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t} else {\n\t\t\t\tfor (k in mix) {\n\t\t\t\t\tif (mix[k] && (y = toVal(k))) {\n\t\t\t\t\t\tstr && (str += ' ');\n\t\t\t\t\t\tstr += y;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t} else if (typeof mix !== 'boolean' && !mix.call) {\n\t\t\tstr && (str += ' ');\n\t\t\tstr += mix;\n\t\t}\n\t}\n\treturn str;\n}\n\nexport default function () {\n\tvar i=0, x, str='';\n\twhile (i < arguments.length) {\n\t\tif (x = toVal(arguments[i++])) {\n\t\t\tstr && (str += ' ');\n\t\t\tstr += x\n\t\t}\n\t}\n\treturn str;\n}\n",
+      "files": {},
+      "origin": {
+        "parent": "af19571baaf00d73c8e7600cc0f0ede163b45bca",
+        "fix": "0d6023a0ab7ec28c68c39d5e8534fee82bea3af5",
+        "fixedHash": "8131d1a50e8815a10222a35d6223706dd4b76bd44e2c21970fcce990435f3cd4",
+        "repository": "lukeed/clsx"
+      },
+      "visible": [
+        [
+          [
+            {
+              "push": true,
+              "blue": true
+            }
+          ],
+          "push blue"
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            {
+              "x": true,
+              "push": 1
+            }
+          ],
+          "x push"
+        ],
+        [
+          [
+            [
+              "a",
+              {
+                "push": "yes",
+                "c": 1
+              }
+            ]
+          ],
+          "a push c"
+        ],
+        [
+          [
+            "one",
+            [
+              "two",
+              [
+                "three"
+              ]
+            ]
+          ],
+          "one two three"
+        ],
+        [
+          [
+            "a",
+            false,
+            null,
+            "b"
+          ],
+          "a b"
+        ],
+        [
+          [
+            {
+              "ok": true,
+              "off": false
+            }
+          ],
+          "ok"
+        ],
+        [
+          [
+            "b",
+            {
+              "push": false
+            }
+          ],
+          "b"
+        ]
+      ]
+    },
+    {
+      "id": "compare-versions",
+      "family": "compare-versions",
+      "split": "validation",
+      "path": "index.js",
+      "entry": "commonjs",
+      "issue": "Ignore build metadata when ordering version strings, including hyphenated build IDs. Handle a leading v and keep prerelease ordering.",
+      "source": "/* global define */\n(function (root, factory) {\n  /* istanbul ignore next */\n  if (typeof define === 'function' && define.amd) {\n    define([], factory);\n  } else if (typeof exports === 'object') {\n    module.exports = factory();\n  } else {\n    root.compareVersions = factory();\n  }\n}(this, function () {\n\n  var semver = /^v?(?:\\d+)(\\.(?:[x*]|\\d+)(\\.(?:[x*]|\\d+)(\\.(?:[x*]|\\d+))?(?:-[\\da-z\\-]+(?:\\.[\\da-z\\-]+)*)?(?:\\+[\\da-z\\-]+(?:\\.[\\da-z\\-]+)*)?)?)?$/i;\n\n  function indexOrEnd(str, q) {\n    return str.indexOf(q) === -1 ? str.length : str.indexOf(q);\n  }\n\n  function split(v) {\n    var patchIndex = indexOrEnd(v, '-');\n    var arr = v.replace(/^v/, '').substring(0, patchIndex).split('.');\n    arr.push(v.substring(patchIndex + 1));\n    return arr;\n  }\n\n  function tryParse(v) {\n    return isNaN(Number(v)) ? v : Number(v);\n  }\n\n  function validate(version) {\n    if (typeof version !== 'string') {\n      throw new TypeError('Invalid argument expected string');\n    }\n    if (!semver.test(version)) {\n      throw new Error('Invalid argument not valid semver');\n    }\n  }\n\n  return function compareVersions(v1, v2) {\n    [v1, v2].forEach(validate);\n\n    var s1 = split(v1);\n    var s2 = split(v2);\n\n    for (var i = 0; i < Math.max(s1.length - 1, s2.length - 1); i++) {\n      var n1 = parseInt(s1[i] || 0, 10);\n      var n2 = parseInt(s2[i] || 0, 10);\n\n      if (n1 > n2) return 1;\n      if (n2 > n1) return -1;\n    }\n\n    var sp1 = s1[s1.length - 1];\n    var sp2 = s2[s2.length - 1];\n\n    if (sp1 && sp2) {\n      var p1 = sp1.substring(0, indexOrEnd(sp1, '+')).split('.').map(tryParse);\n      var p2 = sp2.substring(0, indexOrEnd(sp2, '+')).split('.').map(tryParse);\n\n      for (i = 0; i < Math.max(p1.length, p2.length); i++) {\n        if (p1[i] === undefined || typeof p2[i] === 'string' && typeof p1[i] === 'number') return -1;\n        if (p2[i] === undefined || typeof p1[i] === 'string' && typeof p2[i] === 'number') return 1;\n\n        if (p1[i] > p2[i]) return 1;\n        if (p2[i] > p1[i]) return -1;\n      }\n    } else if (sp1 || sp2) {\n      return sp1 ? -1 : 1;\n    }\n\n    return 0;\n  };\n\n}));\n",
+      "files": {},
+      "origin": {
+        "parent": "a509a46e84bf6e52069fed39d56a747e27d8510a",
+        "fix": "9b7377948f73fcc712a7a3cd1944928167980640",
+        "fixedHash": "9dc5cd831d07caa67c2466ced222ce8c31d9a802e5b2e5e6e2c9577eed3fb441",
+        "repository": "omichelsen/compare-versions"
+      },
+      "visible": [
+        [
+          [
+            "1.0.0+build-a",
+            "1.0.0"
+          ],
+          0
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "1.2.0",
+            "1.2.0+dev-2"
+          ],
+          0
+        ],
+        [
+          [
+            "v2.1.0+nightly-3",
+            "2.1.0"
+          ],
+          0
+        ],
+        [
+          [
+            "1.2.3-alpha",
+            "1.2.3"
+          ],
+          -1
+        ],
+        [
+          [
+            "1.2.3-rc.2",
+            "1.2.3-rc.1"
+          ],
+          1
+        ],
+        [
+          [
+            "2.1.0",
+            "1.4.0"
+          ],
+          1
+        ],
+        [
+          [
+            "v1.2.3",
+            "1.2.3"
+          ],
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dlv",
+      "family": "dlv",
+      "split": "validation",
+      "path": "index.js",
+      "entry": "default",
+      "issue": "Return the supplied default when a path stops at a null or falsy intermediate value. Keep the actual value, including null, when the final key exists.",
+      "source": "export default function dlv(obj, key, def, p) {\n\tp = 0;\n\tkey = key.split ? key.split('.') : key;\n\twhile (obj && p<key.length) obj = obj[key[p++]];\n\treturn obj===undefined ? def : obj;\n}",
+      "files": {},
+      "origin": {
+        "parent": "250e18e95f873c967cc465e50bdab501cbcffdd6",
+        "fix": "f9e44658f3d9a11571969e3e04bfd5ca9a0bc9ef",
+        "fixedHash": "23c1850399b83d30742514939107f79f0d6fd953bdc0bebf4f5333d6beccba5d",
+        "repository": "developit/dlv"
+      },
+      "visible": [
+        [
+          [
+            {
+              "a": null
+            },
+            "a.b",
+            "x"
+          ],
+          "x"
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            {
+              "ok": false
+            },
+            "ok.title",
+            2
+          ],
+          2
+        ],
+        [
+          [
+            {
+              "a": {
+                "n": null
+              }
+            },
+            [
+              "a",
+              "n",
+              "key"
+            ],
+            false
+          ],
+          false
+        ],
+        [
+          [
+            {
+              "a": null
+            },
+            "a",
+            "fallback"
+          ],
+          null
+        ],
+        [
+          [
+            {
+              "k": 0
+            },
+            "k",
+            92
+          ],
+          0
+        ],
+        [
+          [
+            {
+              "a": {
+                "c": "value"
+              }
+            },
+            "a.c",
+            "fallback"
+          ],
+          "value"
+        ],
+        [
+          [
+            {},
+            "a",
+            "fallback"
+          ],
+          "fallback"
+        ]
+      ]
+    },
+    {
+      "id": "split-on-first",
+      "family": "split-on-first",
+      "split": "validation",
+      "path": "index.js",
+      "entry": "commonjs",
+      "issue": "An absent separator or an empty separator should return an empty array. When there is a match, split at the first occurrence only.",
+      "source": "'use strict';\n\nmodule.exports = (string, separator) => {\n\tif (!(typeof string === 'string' && typeof separator === 'string')) {\n\t\tthrow new TypeError('Expected the arguments to be of type `string`');\n\t}\n\n\tif (separator === '') {\n\t\treturn [string];\n\t}\n\n\tconst separatorIndex = string.indexOf(separator);\n\n\tif (separatorIndex === -1) {\n\t\treturn [string];\n\t}\n\n\treturn [\n\t\tstring.slice(0, separatorIndex),\n\t\tstring.slice(separatorIndex + separator.length)\n\t];\n};\n",
+      "files": {},
+      "origin": {
+        "parent": "b7a32b6e9fde45ec4897741268b285eea6e2aab8",
+        "fix": "91c3ac2c33826055f59e0ede9f69ac51038d05df",
+        "fixedHash": "8207cd25cfb48c6e086664dcca6254ec78beb500605500993ad955a3554121dc",
+        "repository": "sindresorhus/split-on-first"
+      },
+      "visible": [
+        [
+          [
+            "hello",
+            "/"
+          ],
+          []
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "abc",
+            ""
+          ],
+          []
+        ],
+        [
+          [
+            "",
+            "/"
+          ],
+          []
+        ],
+        [
+          [
+            "abc",
+            "::"
+          ],
+          []
+        ],
+        [
+          [
+            "a::b::c",
+            "::"
+          ],
+          [
+            "a",
+            "b::c"
+          ]
+        ],
+        [
+          [
+            "/first",
+            "/"
+          ],
+          [
+            "",
+            "first"
+          ]
+        ],
+        [
+          [
+            "a/",
+            "/"
+          ],
+          [
+            "a",
+            ""
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "strip-indent",
+      "family": "strip-indent",
+      "split": "validation",
+      "path": "index.js",
+      "entry": "commonjs",
+      "issue": "Compute the shared indent from nonblank lines only. An unindented line counts as zero. Remove that many spaces or tabs from lines long enough and keep line breaks.",
+      "source": "'use strict';\nmodule.exports = function (str) {\n\tvar match = str.match(/^[ \\t]+/gm);\n\n\tif (!match) {\n\t\treturn str;\n\t}\n\n\tvar indent = Math.min.apply(Math, match.map(function (el) { return el.length }));\n\tvar re = new RegExp('^[ \\\\t]{' + indent + '}', 'gm');\n\n\treturn indent > 0 ? str.replace(re, '') : str;\n};\n",
+      "files": {},
+      "origin": {
+        "parent": "87078faeca84f03f528bf0ede5887323a7def755",
+        "fix": "4803b579ae53c8d884834049f8bc2f2013621add",
+        "fixedHash": "2b52fd8af20e2411a6c8b6b0e48713d8fa224aed1e32259498f4fb37df64fc73",
+        "repository": "sindresorhus/strip-indent"
+      },
+      "visible": [
+        [
+          [
+            "  a\n \n  b"
+          ],
+          "a\n \nb"
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "zero\n  x"
+          ],
+          "zero\n  x"
+        ],
+        [
+          [
+            "    a\n  \n    b"
+          ],
+          "a\n  \nb"
+        ],
+        [
+          [
+            "\t\tone\n\t\n\t\ttwo"
+          ],
+          "one\n\t\ntwo"
+        ],
+        [
+          [
+            "  a\n   b"
+          ],
+          "a\n b"
+        ],
+        [
+          [
+            "a\nb"
+          ],
+          "a\nb"
+        ],
+        [
+          [
+            " \n  "
+          ],
+          " \n  "
+        ]
+      ]
+    },
+    {
+      "id": "url-join",
+      "family": "url-join",
+      "split": "validation",
+      "path": "lib/url-join.js",
+      "entry": "default",
+      "issue": "Collapse leading slash-only path segments to one root slash even if the next segment starts with a slash. Preserve schemes, query parameters and fragments.",
+      "source": "const SCHEME = '[^/:\\\\d][^/:]*';\nconst PLAIN_PROTOCOL = new RegExp('^' + SCHEME + ':/*$');\nconst PROTOCOL_PREFIX = new RegExp('^(' + SCHEME + '):/*');\nconst HOST_PORT = /^[^/:]+:\\d+(?:[/?#]|$)/;\n\nfunction normalize (strArray) {\n  const resultArray = [];\n  // Whether each part in resultArray was separated from the previous one by a slash in the input.\n  const slashBefore = [];\n\n  // Filter out any empty string values.\n  strArray = strArray.filter((part) => part !== '');\n  if (strArray.length === 0) { return ''; }\n\n  if (typeof strArray[0] !== 'string') {\n    throw new TypeError('Url must be a string. Received ' + strArray[0]);\n  }\n\n  // Check before joining a plain protocol so ('http:', '3000') stays explicit.\n  const isHostPort = HOST_PORT.test(strArray[0]);\n\n  // If the first part is a plain protocol, we combine it with the next part.\n  if (PLAIN_PROTOCOL.test(strArray[0]) && strArray.length > 1) {\n    strArray[0] = strArray.shift() + strArray[0];\n  }\n\n  // If the first part is a leading slash, we combine it with the next part.\n  if (strArray[0] === '/' && strArray.length > 1) {\n    strArray[0] = strArray.shift() + strArray[0];\n  }\n\n  // There must be two or three slashes in the file protocol, two slashes in anything else.\n  if (strArray[0].match(/^file:\\/\\/\\//)) {\n    strArray[0] = strArray[0].replace(PROTOCOL_PREFIX, '$1:///');\n  } else if (!isHostPort && !strArray[0].match(/^\\[.*:.*\\]/)) {\n    // If the first part is not a host with a port or an IPv6 host, replace the protocol.\n    strArray[0] = strArray[0].replace(PROTOCOL_PREFIX, '$1://');\n  }\n\n  let prevEndsWithSlash = false;\n  let hasSuffix = false;\n  let preserveTrailingSlash = false;\n\n  for (let i = 0; i < strArray.length; i++) {\n    let component = strArray[i];\n\n    if (typeof component !== 'string') {\n      throw new TypeError('Url must be a string. Received ' + component);\n    }\n\n    const suffixIndex = component.search(/[?&#]/);\n    if (!hasSuffix && suffixIndex !== -1) {\n      preserveTrailingSlash = suffixIndex === 0\n        ? prevEndsWithSlash\n        : component[suffixIndex - 1] === '/';\n      hasSuffix = true;\n    }\n\n    const startsWithSlash = component.startsWith('/');\n    const endsWithSlash = component.endsWith('/');\n\n    if (i > 0) {\n      // Removing the starting slashes for each component but the first.\n      component = component.replace(/^[\\/]+/, '');\n    }\n    if (i < strArray.length - 1) {\n      // Removing the ending slashes for each component but the last.\n      component = component.replace(/[\\/]+$/, '');\n    } else {\n      // For the last component we will combine multiple slashes to a single one.\n      component = component.replace(/[\\/]+$/, '/');\n    }\n\n    if (component === '') {\n      prevEndsWithSlash = prevEndsWithSlash || startsWithSlash;\n      continue;\n    }\n\n    resultArray.push(component);\n    slashBefore.push(startsWithSlash || prevEndsWithSlash);\n    prevEndsWithSlash = endsWithSlash;\n  }\n\n  let str = '';\n\n  for (let i = 0; i < resultArray.length; i++) {\n    const part = resultArray[i];\n\n    // Do not add a slash if this is the first part.\n    if (i === 0) {\n      str += part;\n      continue;\n    }\n\n    const prevPart = resultArray[i - 1]\n\n    // Do not add a slash if the previous part ends with start of the query param or hash.\n    if (prevPart && prevPart.endsWith('?')) {\n      str += part;\n      continue;\n    }\n\n    // After a hash, keep the slash only if the input had one (eg: '#', '/tenant' -> '#/tenant').\n    if (prevPart.endsWith('#')) {\n      str += (slashBefore[i] ? '/' : '') + part;\n      continue;\n    }\n\n    str += '/' + part;\n  }\n  // Each input component is now separated by a single slash except the possible first plain protocol part.\n\n  // Keep an explicit path slash, but retain normalization for query-only\n  // and hash-only inputs such as '/?a' and '/#a'.\n  const suffixIndex = str.search(/[?&#]/);\n  str = str.replace(/\\/(\\?|&|#[^!])/g, (match, separator, offset) =>\n    preserveTrailingSlash && offset > 0 && offset + 1 === suffixIndex\n      ? match\n      : separator\n  );\n\n  // replace ? and & in parameters with &\n  const hashIndex = str.indexOf('#');\n  const beforeHash = hashIndex === -1 ? str : str.slice(0, hashIndex);\n  const afterHash = hashIndex === -1 ? '' : str.slice(hashIndex + 1);\n  // The base can be empty when the URL starts with a query or hash (eg: '?a=1' or '#a').\n  const [base, ...params] = beforeHash.split(/(?:\\?|&)+/);\n  const query = params.filter(Boolean);\n  str = base + (query.length > 0 ? '?': '') + query.join('&') + (afterHash && afterHash.length > 0 ? '#' + afterHash : '');\n\n  return str;\n}\n\nexport default function urlJoin(...args) {\n  const parts = Array.from(Array.isArray(args[0]) ? args[0] : args);\n  return normalize(parts);\n}\n",
+      "files": {},
+      "origin": {
+        "parent": "293985957b8cbc704f2768584307c06361263e42",
+        "fix": "b08b70c0382032f077e27f6cc2f668ae1cd8e93f",
+        "fixedHash": "22d0958e293aa09678715811c015c0417bc9c7976557b14822e34ca3d0a791e9",
+        "repository": "jfromaniello/url-join"
+      },
+      "visible": [
+        [
+          [
+            "/",
+            "/docs"
+          ],
+          "/docs"
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "/",
+            "/",
+            "/docs"
+          ],
+          "/docs"
+        ],
+        [
+          [
+            "///",
+            "//posts",
+            "all"
+          ],
+          "/posts/all"
+        ],
+        [
+          [
+            [
+              "/",
+              "/",
+              "file"
+            ]
+          ],
+          "/file"
+        ],
+        [
+          [
+            "https://example.org",
+            "docs/"
+          ],
+          "https://example.org/docs/"
+        ],
+        [
+          [
+            "foo",
+            "bar",
+            "?v=2",
+            "#about"
+          ],
+          "foo/bar?v=2#about"
+        ],
+        [
+          [
+            "/",
+            "alpha",
+            "beta"
+          ],
+          "/alpha/beta"
+        ]
+      ]
+    }
+  ]
+}

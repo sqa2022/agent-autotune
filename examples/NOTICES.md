@@ -1,8 +1,8 @@
 # Upstream licenses
 
-The JavaScript snapshots and their portions in saved edits retain their upstream licenses. See [history revisions](revisions.json) and [runner revisions](runner-revisions.json) for full commit IDs. The four search files are shared by both suites.
+The JavaScript snapshots and their portions in saved edits retain their upstream licenses. See [history revisions](revisions.json), [runner revisions](runner-revisions.json) and [fresh revisions](fresh-revisions.json) for full commit IDs. The four search files are shared by all three suites.
 
-## [sindresorhus/has-flag](https://github.com/sindresorhus/has-flag), [sindresorhus/replace-string](https://github.com/sindresorhus/replace-string)
+## [sindresorhus/has-flag](https://github.com/sindresorhus/has-flag), [sindresorhus/split-on-first](https://github.com/sindresorhus/split-on-first), [sindresorhus/replace-string](https://github.com/sindresorhus/replace-string)
 
 ~~~~text
 MIT License
@@ -148,7 +148,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ~~~~
 
-## [sindresorhus/hex-rgb](https://github.com/sindresorhus/hex-rgb), [sindresorhus/leven](https://github.com/sindresorhus/leven), [sindresorhus/rgb-hex](https://github.com/sindresorhus/rgb-hex), [sindresorhus/strip-json-comments](https://github.com/sindresorhus/strip-json-comments)
+## [sindresorhus/hex-rgb](https://github.com/sindresorhus/hex-rgb), [sindresorhus/strip-indent](https://github.com/sindresorhus/strip-indent), [sindresorhus/leven](https://github.com/sindresorhus/leven), [sindresorhus/rgb-hex](https://github.com/sindresorhus/rgb-hex), [sindresorhus/strip-json-comments](https://github.com/sindresorhus/strip-json-comments)
 
 ~~~~text
 MIT License
@@ -162,7 +162,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ~~~~
 
-## [lukeed/regexparam](https://github.com/lukeed/regexparam), [lukeed/mri](https://github.com/lukeed/mri)
+## [lukeed/regexparam](https://github.com/lukeed/regexparam), [lukeed/mri](https://github.com/lukeed/mri), [lukeed/clsx](https://github.com/lukeed/clsx)
 
 ~~~~text
 The MIT License (MIT)
@@ -186,4 +186,72 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+~~~~
+
+## [omichelsen/compare-versions](https://github.com/omichelsen/compare-versions)
+
+~~~~text
+The MIT License (MIT)
+
+Copyright (c) 2015-2017 Ole Michelsen
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+~~~~
+
+## [jfromaniello/url-join](https://github.com/jfromaniello/url-join)
+
+~~~~text
+MIT License
+
+Copyright (c) 2015 José F. Romaniello
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+~~~~
+
+## [developit/dlv](https://github.com/developit/dlv)
+
+The [package metadata](https://github.com/developit/dlv/blob/f9e44658f3d9a11571969e3e04bfd5ca9a0bc9ef/package.json) and README specify MIT.
+
+~~~~text
+MIT License
+
+Copyright (c) Jason Miller and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ~~~~

@@ -384,3 +384,39 @@ test('reusing search verifies saved edits and runs every validation attempt afre
   writeFileSync(source, JSON.stringify(first))
   await assert.rejects(evolve({ ...next, dir: join(root, 'recording') }), /local search/)
 })
+test('a new holdout requires identical search inputs and a different validation set', async (t) => {
+  const { root, opt } = await fixture(t)
+  const first = await evolve(opt)
+  const packet = JSON.parse(readFileSync(opt.suite, 'utf8'))
+  for (const task of packet.tasks.slice(1)) {
+    task.id += '-extra'
+    task.family = task.id
+    task.source += ' extra'
+  }
+  const suite = join(root, 'another.json')
+  writeFileSync(suite, JSON.stringify(packet))
+  const follow = {
+    ...opt,
+    dir: join(root, 'follow'),
+    priorSuite: opt.suite,
+    reuseSearch: opt.dir,
+    suite,
+  }
+  const next = await evolve(follow)
+  assert.deepEqual(next.selected, first.selected)
+  assert.equal(next.manifest.priorSuite, first.manifest.suite)
+  assert.equal(next.complete, true)
+  assert.equal((await audit(next, follow.dir, suite)).totals.graded, next.rows.length)
+  assert.deepEqual(
+    await evolve({ ...follow, priorSuite: undefined, reuseSearch: undefined, resume: true }),
+    next,
+  )
+  const retry = (change) => evolve({ ...follow, dir: join(root, change) })
+  packet.tasks[1].family = 'second'
+  writeFileSync(suite, JSON.stringify(packet))
+  await assert.rejects(retry('old'), /Previously seen/)
+  packet.tasks[1].family = packet.tasks[1].id
+  packet.tasks[0].issue += ' New request.'
+  writeFileSync(suite, JSON.stringify(packet))
+  await assert.rejects(retry('changed'), /identical/)
+})

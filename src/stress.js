@@ -102,12 +102,27 @@ export async function buildProbes(tasks, suite, project) {
   }
   return { schema: 'agent-autotune/probes-1', suite, cases }
 }
+export async function checkProbes(task, source, cases) {
+  let failed = 0,
+    witness = null
+  for (const [args, expected] of cases) {
+    const actual = await run(task, source, args)
+    if (actual.failure || !isDeepStrictEqual(actual.value, expected)) {
+      failed++
+      witness ??= { args, expected, actual }
+    }
+  }
+  return { total: cases.length, failed, witness }
+}
+export async function probesFor(hash, tasks, project) {
+  return project
+    ? await buildProbes(tasks, hash, project)
+    : readJson(new URL('../examples/probes.json', import.meta.url)).find((item) => item.suite === hash)
+}
 export async function stress(data, proof, project) {
   if (!data.complete) throw Error('Complete the run before stress testing')
   const hash = data.manifest.suite
-  const probes = project
-    ? await buildProbes(proof.tasks.values(), hash, project)
-    : readJson(new URL('../examples/probes.json', import.meta.url)).find((item) => item.suite === hash)
+  const probes = await probesFor(hash, proof.tasks.values(), project)
   if (!probes) throw Error('Supply --project with the original Git repositories')
   const saved = new Map(),
     trials = []
@@ -119,16 +134,7 @@ export async function stress(data, proof, project) {
     if (!cases?.length) throw Error('No new agreement cases for ' + r.id)
     if (!saved.has(key)) {
       const source = proof.changes.get(r.sourceHash)
-      let failed = 0,
-        witness = null
-      for (const [args, expected] of cases) {
-        const actual = await run(task, source, args)
-        if (actual.failure || !isDeepStrictEqual(actual.value, expected)) {
-          failed++
-          witness ??= { args, expected, actual }
-        }
-      }
-      saved.set(key, { total: cases.length, failed, witness })
+      saved.set(key, await checkProbes(task, source, cases))
     }
     trials.push({ id: r.id, round: r.round, arm: r.arm, sourceHash: r.sourceHash, ...saved.get(key) })
   }
