@@ -1,0 +1,3174 @@
+[
+  {
+    "schema": "agent-autotune/probes-1",
+    "suite": "a02a5897f39652c1b6af177038db8dd6dae48cda3a5dbccbbc5f273c506c4869",
+    "cases": {
+      "ms": [
+        [
+          [
+            0
+          ],
+          "0ms"
+        ],
+        [
+          [
+            0,
+            {
+              "long": true
+            }
+          ],
+          "0 ms"
+        ],
+        [
+          [
+            -2000
+          ],
+          "-2s"
+        ],
+        [
+          [
+            -60000,
+            {
+              "long": true
+            }
+          ],
+          "-1 minute"
+        ],
+        [
+          [
+            2001
+          ],
+          "2s"
+        ],
+        [
+          [
+            60001,
+            {
+              "long": true
+            }
+          ],
+          "1 minute"
+        ],
+        [
+          [
+            1999
+          ],
+          "2s"
+        ],
+        [
+          [
+            59999,
+            {
+              "long": true
+            }
+          ],
+          "60 seconds"
+        ],
+        [
+          [
+            "-.5D"
+          ],
+          -43200000
+        ],
+        [
+          [
+            "7.5S"
+          ],
+          7500
+        ],
+        [
+          [
+            "1 WEEK"
+          ],
+          604800000
+        ],
+        [
+          [
+            0.5
+          ],
+          "0.5ms"
+        ],
+        [
+          [
+            0.5,
+            {
+              "long": true
+            }
+          ],
+          "0.5 ms"
+        ],
+        [
+          [
+            60000,
+            {
+              "long": false
+            }
+          ],
+          "1m"
+        ]
+      ],
+      "escape-string-regexp": [
+        [
+          [
+            "Ωlain"
+          ],
+          "Ωlain"
+        ],
+        [
+          [
+            " .^$+*? "
+          ],
+          " \\.\\^\\$\\+\\*\\? "
+        ],
+        [
+          [
+            " plain "
+          ],
+          " plain "
+        ],
+        [
+          [
+            "  "
+          ],
+          "  "
+        ],
+        [
+          [
+            "PLAIN"
+          ],
+          "PLAIN"
+        ],
+        [
+          [
+            ".^$+*?0"
+          ],
+          "\\.\\^\\$\\+\\*\\?0"
+        ],
+        [
+          [
+            "plain0"
+          ],
+          "plain0"
+        ],
+        [
+          [
+            "0"
+          ],
+          "0"
+        ],
+        [
+          [
+            "a_b"
+          ],
+          "a_b"
+        ],
+        [
+          [
+            "x__z"
+          ],
+          "x__z"
+        ],
+        [
+          [
+            "[a_z]"
+          ],
+          "\\[a_z\\]"
+        ],
+        [
+          [
+            "\\_"
+          ],
+          "\\\\_"
+        ],
+        [
+          [
+            "()|{}_"
+          ],
+          "\\(\\)\\|\\{\\}_"
+        ],
+        [
+          [
+            ".^$+*?\n"
+          ],
+          "\\.\\^\\$\\+\\*\\?\n"
+        ],
+        [
+          [
+            "plain\n"
+          ],
+          "plain\n"
+        ],
+        [
+          [
+            "\n"
+          ],
+          "\n"
+        ],
+        [
+          [
+            ".^$+*?.^$+*?"
+          ],
+          "\\.\\^\\$\\+\\*\\?\\.\\^\\$\\+\\*\\?"
+        ],
+        [
+          [
+            "plainplain"
+          ],
+          "plainplain"
+        ]
+      ],
+      "slash": [
+        [
+          [
+            "/éo/éhange"
+          ],
+          "/éo/éhange"
+        ],
+        [
+          [
+            "\\\\?\\Ω:\\foo\\bar"
+          ],
+          "\\\\?\\Ω:\\foo\\bar"
+        ],
+        [
+          [
+            "/Ωo/change"
+          ],
+          "/Ωo/change"
+        ],
+        [
+          [
+            "\\\\?\\Ωisk\\ä"
+          ],
+          "\\\\?\\Ωisk\\ä"
+        ],
+        [
+          [
+            ""
+          ],
+          ""
+        ],
+        [
+          [
+            " c:\\a\\b "
+          ],
+          " c:/a/b "
+        ],
+        [
+          [
+            " \\\\?\\C:\\foo\\bar "
+          ],
+          " //?/C:/foo/bar "
+        ],
+        [
+          [
+            " /no/change "
+          ],
+          " /no/change "
+        ],
+        [
+          [
+            "C:\\A\\B"
+          ],
+          "C:/A/B"
+        ],
+        [
+          [
+            "\\\\?\\C:\\FOO\\BAR"
+          ],
+          "\\\\?\\C:\\FOO\\BAR"
+        ],
+        [
+          [
+            "/NO/CHANGE"
+          ],
+          "/NO/CHANGE"
+        ],
+        [
+          [
+            "\\\\?\\DISK\\Ä"
+          ],
+          "\\\\?\\DISK\\Ä"
+        ],
+        [
+          [
+            "\\\\?\\c:\\foo\\bar"
+          ],
+          "\\\\?\\c:\\foo\\bar"
+        ],
+        [
+          [
+            "c:\\a\\b0"
+          ],
+          "c:/a/b0"
+        ],
+        [
+          [
+            "\\\\?\\C:\\foo\\bar0"
+          ],
+          "\\\\?\\C:\\foo\\bar0"
+        ],
+        [
+          [
+            "/no/change0"
+          ],
+          "/no/change0"
+        ],
+        [
+          [
+            "\\\\?\\disk\\ä0"
+          ],
+          "\\\\?\\disk\\ä0"
+        ],
+        [
+          [
+            "\\no\\change"
+          ],
+          "/no/change"
+        ],
+        [
+          [
+            "c:\\a\\b\n"
+          ],
+          "c:/a/b\n"
+        ],
+        [
+          [
+            "\\\\?\\C:\\foo\\bar\n"
+          ],
+          "\\\\?\\C:\\foo\\bar\n"
+        ],
+        [
+          [
+            "/no/change\n"
+          ],
+          "/no/change\n"
+        ],
+        [
+          [
+            "\\\\?\\disk\\ä\n"
+          ],
+          "\\\\?\\disk\\ä\n"
+        ],
+        [
+          [
+            "c:\\a\\bc:\\a\\b"
+          ],
+          "c:/a/bc:/a/b"
+        ],
+        [
+          [
+            "\\\\?\\C:\\foo\\bar\\\\?\\C:\\foo\\bar"
+          ],
+          "\\\\?\\C:\\foo\\bar\\\\?\\C:\\foo\\bar"
+        ]
+      ],
+      "normalize-path": [
+        [
+          [
+            "../éib/éoo"
+          ],
+          "../éib/éoo"
+        ],
+        [
+          [
+            "a/é/",
+            false
+          ],
+          "a/é/"
+        ],
+        [
+          [
+            "/é/é/é"
+          ],
+          "/é/é/é"
+        ],
+        [
+          [
+            "../Ωib/foo"
+          ],
+          "../Ωib/foo"
+        ],
+        [
+          [
+            "Ω\\\\b\\c/"
+          ],
+          "Ω/b/c"
+        ],
+        [
+          [
+            "Ω/b/",
+            false
+          ],
+          "Ω/b/"
+        ],
+        [
+          [
+            "/Ω/b/c"
+          ],
+          "/Ω/b/c"
+        ],
+        [
+          [
+            ""
+          ],
+          ""
+        ],
+        [
+          [
+            "",
+            false
+          ],
+          ""
+        ],
+        [
+          [
+            " ./src/main.js "
+          ],
+          " ./src/main.js "
+        ],
+        [
+          [
+            " .\\lib\\foo "
+          ],
+          " ./lib/foo "
+        ],
+        [
+          [
+            " .//foo/ "
+          ],
+          " ./foo/ "
+        ],
+        [
+          [
+            " ./foo/ ",
+            false
+          ],
+          " ./foo/ "
+        ],
+        [
+          [
+            " ../lib/foo "
+          ],
+          " ../lib/foo "
+        ],
+        [
+          [
+            " a\\\\b\\c/ "
+          ],
+          " a/b/c/ "
+        ],
+        [
+          [
+            " a/b/ ",
+            false
+          ],
+          " a/b/ "
+        ],
+        [
+          [
+            " /a/b/c "
+          ],
+          " /a/b/c "
+        ],
+        [
+          [
+            "../LIB/FOO"
+          ],
+          "../LIB/FOO"
+        ],
+        [
+          [
+            "A\\\\B\\C/"
+          ],
+          "A/B/C"
+        ],
+        [
+          [
+            "A/B/",
+            false
+          ],
+          "A/B/"
+        ],
+        [
+          [
+            "/A/B/C"
+          ],
+          "/A/B/C"
+        ],
+        [
+          [
+            "../lib/foo0"
+          ],
+          "../lib/foo0"
+        ],
+        [
+          [
+            "a\\\\b\\c/0"
+          ],
+          "a/b/c/0"
+        ],
+        [
+          [
+            "a/b/0",
+            false
+          ],
+          "a/b/0"
+        ]
+      ],
+      "decamelize": [
+        [
+          [
+            "ΩttpRequest"
+          ],
+          "ωttp_request"
+        ],
+        [
+          [
+            "ΩTMLParser",
+            {
+              "separator": "::"
+            }
+          ],
+          "ωtml::parser"
+        ],
+        [
+          [
+            "Ωbc"
+          ],
+          "ωbc"
+        ],
+        [
+          [
+            "",
+            {
+              "separator": "$&"
+            }
+          ],
+          ""
+        ],
+        [
+          [
+            "",
+            {
+              "separator": "$1"
+            }
+          ],
+          ""
+        ],
+        [
+          [
+            "",
+            {
+              "separator": "$$"
+            }
+          ],
+          ""
+        ],
+        [
+          [
+            "",
+            {
+              "separator": "$2"
+            }
+          ],
+          ""
+        ],
+        [
+          [
+            ""
+          ],
+          ""
+        ],
+        [
+          [
+            "",
+            {
+              "separator": "::"
+            }
+          ],
+          ""
+        ],
+        [
+          [
+            " httpRequest "
+          ],
+          " http_request "
+        ],
+        [
+          [
+            " HTMLParser ",
+            {
+              "separator": "::"
+            }
+          ],
+          " html::parser "
+        ],
+        [
+          [
+            " abc "
+          ],
+          " abc "
+        ],
+        [
+          [
+            "REDBLUE",
+            {
+              "separator": "$&"
+            }
+          ],
+          "redblue"
+        ],
+        [
+          [
+            "HELLOWORLD",
+            {
+              "separator": "$1"
+            }
+          ],
+          "helloworld"
+        ],
+        [
+          [
+            "XMLREADER",
+            {
+              "separator": "$$"
+            }
+          ],
+          "xmlreader"
+        ],
+        [
+          [
+            "NEWTASKRUNNER",
+            {
+              "separator": "$2"
+            }
+          ],
+          "newtaskrunner"
+        ],
+        [
+          [
+            "HTTPREQUEST"
+          ],
+          "httprequest"
+        ],
+        [
+          [
+            "HTMLPARSER",
+            {
+              "separator": "::"
+            }
+          ],
+          "htmlparser"
+        ],
+        [
+          [
+            "MYURLPATH",
+            {
+              "separator": "$&"
+            }
+          ],
+          "myurlpath"
+        ],
+        [
+          [
+            "ABC"
+          ],
+          "abc"
+        ],
+        [
+          [
+            "redblue",
+            {
+              "separator": "$&"
+            }
+          ],
+          "redblue"
+        ],
+        [
+          [
+            "helloworld",
+            {
+              "separator": "$1"
+            }
+          ],
+          "helloworld"
+        ],
+        [
+          [
+            "xmlreader",
+            {
+              "separator": "$$"
+            }
+          ],
+          "xmlreader"
+        ],
+        [
+          [
+            "newtaskrunner",
+            {
+              "separator": "$2"
+            }
+          ],
+          "newtaskrunner"
+        ]
+      ],
+      "replace-string": [
+        [
+          [
+            "ab éB éb",
+            "AB",
+            "Q",
+            {
+              "caseInsensitive": true,
+              "fromIndex": 2
+            }
+          ],
+          "ab éB éb"
+        ],
+        [
+          [
+            "red éed",
+            "red",
+            "blue"
+          ],
+          "blue éed"
+        ],
+        [
+          [
+            "Ωne TWO one",
+            "one",
+            "X",
+            {
+              "caseInsensitive": true
+            }
+          ],
+          "Ωne TWO X"
+        ],
+        [
+          [
+            "ΩiXeD",
+            "mixed",
+            "ok",
+            {
+              "caseInsensitive": true
+            }
+          ],
+          "ΩiXeD"
+        ],
+        [
+          [
+            "Ωoo",
+            "f",
+            "x"
+          ],
+          "Ωoo"
+        ],
+        [
+          [
+            "Ωed red",
+            "red",
+            "blue"
+          ],
+          "Ωed blue"
+        ],
+        [
+          [
+            "Ωa",
+            "bb",
+            "c"
+          ],
+          "Ωa"
+        ],
+        [
+          [
+            "ΩOO",
+            "foo",
+            "bar",
+            {
+              "caseInsensitive": false
+            }
+          ],
+          "ΩOO"
+        ],
+        [
+          [
+            "",
+            "one",
+            "X",
+            {
+              "caseInsensitive": true
+            }
+          ],
+          ""
+        ],
+        [
+          [
+            "",
+            "AB",
+            "Q",
+            {
+              "caseInsensitive": true,
+              "fromIndex": 2
+            }
+          ],
+          ""
+        ],
+        [
+          [
+            "",
+            "mixed",
+            "ok",
+            {
+              "caseInsensitive": true
+            }
+          ],
+          ""
+        ],
+        [
+          [
+            "",
+            "f",
+            "x"
+          ],
+          ""
+        ],
+        [
+          [
+            "",
+            "aa",
+            "!",
+            {
+              "caseInsensitive": true
+            }
+          ],
+          ""
+        ],
+        [
+          [
+            "",
+            "red",
+            "blue"
+          ],
+          ""
+        ],
+        [
+          [
+            "",
+            "bb",
+            "c"
+          ],
+          ""
+        ],
+        [
+          [
+            "",
+            "foo",
+            "bar",
+            {
+              "caseInsensitive": false
+            }
+          ],
+          ""
+        ],
+        [
+          [
+            " Foo ",
+            "f",
+            "x"
+          ],
+          " Foo "
+        ],
+        [
+          [
+            " red red ",
+            "red",
+            "blue"
+          ],
+          " blue blue "
+        ],
+        [
+          [
+            " aa ",
+            "bb",
+            "c"
+          ],
+          " aa "
+        ],
+        [
+          [
+            " FOO ",
+            "foo",
+            "bar",
+            {
+              "caseInsensitive": false
+            }
+          ],
+          " FOO "
+        ],
+        [
+          [
+            "AB AB AB",
+            "AB",
+            "Q",
+            {
+              "caseInsensitive": true,
+              "fromIndex": 2
+            }
+          ],
+          "AB Q Q"
+        ],
+        [
+          [
+            "FOO",
+            "f",
+            "x"
+          ],
+          "FOO"
+        ],
+        [
+          [
+            "RED RED",
+            "red",
+            "blue"
+          ],
+          "RED RED"
+        ],
+        [
+          [
+            "AA",
+            "bb",
+            "c"
+          ],
+          "AA"
+        ]
+      ],
+      "indent-string": [
+        [
+          [
+            "Ω\ry",
+            1,
+            {
+              "includeEmptyLines": true
+            }
+          ],
+          " Ω\r y"
+        ],
+        [
+          [
+            "Ω\ny\n",
+            1,
+            {
+              "includeEmptyLines": true
+            }
+          ],
+          " Ω\n y\n "
+        ],
+        [
+          [
+            "Ω\n\nb"
+          ],
+          " Ω\n\n b"
+        ],
+        [
+          [
+            "Ωb",
+            3
+          ],
+          "   Ωb"
+        ],
+        [
+          [
+            "",
+            1,
+            {
+              "includeEmptyLines": true
+            }
+          ],
+          " "
+        ],
+        [
+          [
+            "",
+            2,
+            {
+              "includeEmptyLines": true
+            }
+          ],
+          "  "
+        ],
+        [
+          [
+            ""
+          ],
+          ""
+        ],
+        [
+          [
+            "",
+            3
+          ],
+          ""
+        ],
+        [
+          [
+            "",
+            1,
+            {
+              "includeEmptyLines": true,
+              "indent": "-"
+            }
+          ],
+          "-"
+        ],
+        [
+          [
+            " x\ry ",
+            1,
+            {
+              "includeEmptyLines": true
+            }
+          ],
+          "  x\r y "
+        ],
+        [
+          [
+            " x\ny\n ",
+            1,
+            {
+              "includeEmptyLines": true
+            }
+          ],
+          "  x\n y\n  "
+        ],
+        [
+          [
+            " a\n\nb "
+          ],
+          "  a\n\n b "
+        ],
+        [
+          [
+            " ab ",
+            3
+          ],
+          "    ab "
+        ],
+        [
+          [
+            "X\rY",
+            1,
+            {
+              "includeEmptyLines": true
+            }
+          ],
+          " X\r Y"
+        ],
+        [
+          [
+            "X\nY\n",
+            1,
+            {
+              "includeEmptyLines": true
+            }
+          ],
+          " X\n Y\n "
+        ],
+        [
+          [
+            "A\n\nB"
+          ],
+          " A\n\n B"
+        ],
+        [
+          [
+            "AB",
+            3
+          ],
+          "   AB"
+        ],
+        [
+          [
+            "x\ry0",
+            1,
+            {
+              "includeEmptyLines": true
+            }
+          ],
+          " x\r y0"
+        ],
+        [
+          [
+            "x\ny\n0",
+            1,
+            {
+              "includeEmptyLines": true
+            }
+          ],
+          " x\n y\n 0"
+        ],
+        [
+          [
+            "a\n\nb0"
+          ],
+          " a\n\n b0"
+        ],
+        [
+          [
+            "ab0",
+            3
+          ],
+          "   ab0"
+        ],
+        [
+          [
+            "a\r\n\r\nb"
+          ],
+          " a\r\n\r\n b"
+        ],
+        [
+          [
+            "x\ry\n",
+            1,
+            {
+              "includeEmptyLines": true
+            }
+          ],
+          " x\r y\n "
+        ],
+        [
+          [
+            "x\ny\n\n",
+            1,
+            {
+              "includeEmptyLines": true
+            }
+          ],
+          " x\n y\n \n "
+        ]
+      ],
+      "detect-indent": [
+        [
+          [
+            "{\n    éoo\n}"
+          ],
+          {
+            "amount": 4,
+            "type": "space",
+            "indent": "    "
+          }
+        ],
+        [
+          [
+            "foo\n  éar\n    éaz"
+          ],
+          {
+            "amount": 2,
+            "type": "space",
+            "indent": "  "
+          }
+        ],
+        [
+          [
+            "\n  éello\n    éhere\n  !"
+          ],
+          {
+            "amount": 2,
+            "type": "space",
+            "indent": "  "
+          }
+        ],
+        [
+          [
+            "{\n    Ωoo\n}"
+          ],
+          {
+            "amount": 4,
+            "type": "space",
+            "indent": "    "
+          }
+        ],
+        [
+          [
+            "Ωain\r\n\tone\r\n\ttwo\r\n"
+          ],
+          {
+            "amount": 1,
+            "type": "tab",
+            "indent": "\t"
+          }
+        ],
+        [
+          [
+            "Ωoo\n  bar\n    baz"
+          ],
+          {
+            "amount": 2,
+            "type": "space",
+            "indent": "  "
+          }
+        ],
+        [
+          [
+            "\n  Ωello\n    there\n  !"
+          ],
+          {
+            "amount": 2,
+            "type": "space",
+            "indent": "  "
+          }
+        ],
+        [
+          [
+            ""
+          ],
+          {
+            "amount": 0,
+            "indent": ""
+          }
+        ],
+        [
+          [
+            " {\n    foo\n} "
+          ],
+          {
+            "amount": 4,
+            "type": "space",
+            "indent": "    "
+          }
+        ],
+        [
+          [
+            " main\r\n\tone\r\n\ttwo\r\n "
+          ],
+          {
+            "amount": 1,
+            "type": "tab",
+            "indent": "\t"
+          }
+        ],
+        [
+          [
+            " foo\n  bar\n    baz "
+          ],
+          {
+            "amount": 2,
+            "type": "space",
+            "indent": "  "
+          }
+        ],
+        [
+          [
+            " \n  hello\n    there\n  ! "
+          ],
+          {
+            "amount": 2,
+            "type": "space",
+            "indent": "  "
+          }
+        ],
+        [
+          [
+            "{\n    FOO\n}"
+          ],
+          {
+            "amount": 4,
+            "type": "space",
+            "indent": "    "
+          }
+        ],
+        [
+          [
+            "MAIN\r\n\tONE\r\n\tTWO\r\n"
+          ],
+          {
+            "amount": 1,
+            "type": "tab",
+            "indent": "\t"
+          }
+        ],
+        [
+          [
+            "FOO\n  BAR\n    BAZ"
+          ],
+          {
+            "amount": 2,
+            "type": "space",
+            "indent": "  "
+          }
+        ],
+        [
+          [
+            "\n  HELLO\n    THERE\n  !"
+          ],
+          {
+            "amount": 2,
+            "type": "space",
+            "indent": "  "
+          }
+        ],
+        [
+          [
+            "{\n    foo\n}0"
+          ],
+          {
+            "amount": 4,
+            "type": "space",
+            "indent": "    "
+          }
+        ],
+        [
+          [
+            "main\r\n\tone\r\n\ttwo\r\n0"
+          ],
+          {
+            "amount": 1,
+            "type": "tab",
+            "indent": "\t"
+          }
+        ],
+        [
+          [
+            "foo\n  bar\n    baz0"
+          ],
+          {
+            "amount": 2,
+            "type": "space",
+            "indent": "  "
+          }
+        ],
+        [
+          [
+            "\n  hello\n    there\n  !0"
+          ],
+          {
+            "amount": 2,
+            "type": "space",
+            "indent": "  "
+          }
+        ],
+        [
+          [
+            "{\r\n    foo\r\n}"
+          ],
+          {
+            "amount": 4,
+            "type": "space",
+            "indent": "    "
+          }
+        ],
+        [
+          [
+            "foo\r\n  bar\r\n    baz"
+          ],
+          {
+            "amount": 2,
+            "type": "space",
+            "indent": "  "
+          }
+        ],
+        [
+          [
+            "\r\n  hello\r\n    there\r\n  !"
+          ],
+          {
+            "amount": 2,
+            "type": "space",
+            "indent": "  "
+          }
+        ],
+        [
+          [
+            "{\n    foo\n}\n"
+          ],
+          {
+            "amount": 4,
+            "type": "space",
+            "indent": "    "
+          }
+        ]
+      ],
+      "pretty-bytes": [
+        [
+          [
+            0,
+            {
+              "binary": true
+            }
+          ],
+          "0 B"
+        ],
+        [
+          [
+            -0.5
+          ],
+          "-0.5 B"
+        ],
+        [
+          [
+            -1000
+          ],
+          "-1 kB"
+        ],
+        [
+          [
+            -1048576,
+            {
+              "binary": true
+            }
+          ],
+          "-1 MiB"
+        ],
+        [
+          [
+            -1234567
+          ],
+          "-1.23 MB"
+        ],
+        [
+          [
+            1.123456
+          ],
+          "1.12 B"
+        ],
+        [
+          [
+            1.1005
+          ],
+          "1.1 B"
+        ],
+        [
+          [
+            1.00123456
+          ],
+          "1 B"
+        ],
+        [
+          [
+            1.5
+          ],
+          "1.5 B"
+        ],
+        [
+          [
+            1001
+          ],
+          "1 kB"
+        ],
+        [
+          [
+            1
+          ],
+          "1 B"
+        ],
+        [
+          [
+            1048577,
+            {
+              "binary": true
+            }
+          ],
+          "1 MiB"
+        ],
+        [
+          [
+            1234568
+          ],
+          "1.23 MB"
+        ],
+        [
+          [
+            -1.54321
+          ],
+          "-1.54 B"
+        ],
+        [
+          [
+            999
+          ],
+          "999 B"
+        ],
+        [
+          [
+            -1
+          ],
+          "-1 B"
+        ],
+        [
+          [
+            1048575,
+            {
+              "binary": true
+            }
+          ],
+          "1024 KiB"
+        ],
+        [
+          [
+            1234566
+          ],
+          "1.23 MB"
+        ],
+        [
+          [
+            0.5,
+            {
+              "binary": true
+            }
+          ],
+          "0.5 B"
+        ],
+        [
+          [
+            1048576,
+            {
+              "binary": false
+            }
+          ],
+          "1.05 MB"
+        ]
+      ],
+      "camelcase": [
+        [
+          [
+            "foo-éar"
+          ],
+          "fooÉar"
+        ],
+        [
+          [
+            "foo_éar_éaz"
+          ],
+          "fooÉarÉaz"
+        ],
+        [
+          [
+            "URL éalue"
+          ],
+          "urlÉalue"
+        ],
+        [
+          [
+            "Ωoo-bar"
+          ],
+          "ωooBar"
+        ],
+        [
+          [
+            "Ωoo_bar_baz"
+          ],
+          "ωooBarBaz"
+        ],
+        [
+          [
+            "ΩRL value"
+          ],
+          "ωrlValue"
+        ],
+        [
+          [
+            "ΩooBar"
+          ],
+          "ωooBar"
+        ],
+        [
+          [
+            ""
+          ],
+          ""
+        ],
+        [
+          [
+            "",
+            {
+              "pascalCase": true
+            }
+          ],
+          ""
+        ],
+        [
+          [
+            " foo-bar "
+          ],
+          "fooBar"
+        ],
+        [
+          [
+            " foo_bar_baz "
+          ],
+          "fooBarBaz"
+        ],
+        [
+          [
+            " URL value "
+          ],
+          "urlValue"
+        ],
+        [
+          [
+            " fooBar "
+          ],
+          "fooBar"
+        ],
+        [
+          [
+            "FOO-BAR"
+          ],
+          "fooBar"
+        ],
+        [
+          [
+            "FOO_BAR_BAZ"
+          ],
+          "fooBarBaz"
+        ],
+        [
+          [
+            "URL VALUE"
+          ],
+          "urlValue"
+        ],
+        [
+          [
+            "FOOBAR"
+          ],
+          "foobar"
+        ],
+        [
+          [
+            "url value"
+          ],
+          "urlValue"
+        ],
+        [
+          [
+            "foobar"
+          ],
+          "foobar"
+        ],
+        [
+          [
+            "foo-bar0"
+          ],
+          "fooBar0"
+        ],
+        [
+          [
+            "foo_bar_baz0"
+          ],
+          "fooBarBaz0"
+        ],
+        [
+          [
+            "URL value0"
+          ],
+          "urlValue0"
+        ],
+        [
+          [
+            "fooBar0"
+          ],
+          "fooBar0"
+        ],
+        [
+          [
+            "foo_bar"
+          ],
+          "fooBar"
+        ]
+      ]
+    }
+  },
+  {
+    "schema": "agent-autotune/probes-1",
+    "suite": "b912133e03626c7cb25ffa6b0cf40fb13d2ed3d942f7dee0c34f388ece084d14",
+    "cases": {
+      "escape-goat": [
+        [
+          [
+            "&Ωmp;#039;"
+          ],
+          "&Ωmp;#039;"
+        ],
+        [
+          [
+            "Ωrdinary"
+          ],
+          "Ωrdinary"
+        ],
+        [
+          [
+            "&Ωt;p&gt;"
+          ],
+          "&Ωt;p>"
+        ],
+        [
+          [
+            ""
+          ],
+          ""
+        ],
+        [
+          [
+            " &amp;#039; "
+          ],
+          " &#039; "
+        ],
+        [
+          [
+            " &#0039; "
+          ],
+          " &#0039; "
+        ],
+        [
+          [
+            " ordinary "
+          ],
+          " ordinary "
+        ],
+        [
+          [
+            " &lt;p&gt; "
+          ],
+          " <p> "
+        ],
+        [
+          [
+            "&AMP;#039;"
+          ],
+          "&AMP;#039;"
+        ],
+        [
+          [
+            "ORDINARY"
+          ],
+          "ORDINARY"
+        ],
+        [
+          [
+            "&LT;P&GT;"
+          ],
+          "&LT;P&GT;"
+        ],
+        [
+          [
+            "&amp;#039;0"
+          ],
+          "&#039;0"
+        ],
+        [
+          [
+            "&#0039;0"
+          ],
+          "&#0039;0"
+        ],
+        [
+          [
+            "ordinary0"
+          ],
+          "ordinary0"
+        ],
+        [
+          [
+            "&lt;p&gt;0"
+          ],
+          "<p>0"
+        ],
+        [
+          [
+            "&amp;#039;\n"
+          ],
+          "&#039;\n"
+        ],
+        [
+          [
+            "&#0039;\n"
+          ],
+          "&#0039;\n"
+        ],
+        [
+          [
+            "ordinary\n"
+          ],
+          "ordinary\n"
+        ],
+        [
+          [
+            "&lt;p&gt;\n"
+          ],
+          "<p>\n"
+        ],
+        [
+          [
+            "&amp;#039;&amp;#039;"
+          ],
+          "&#039;&#039;"
+        ],
+        [
+          [
+            "&#0039;&#0039;"
+          ],
+          "&#0039;&#0039;"
+        ],
+        [
+          [
+            "ordinaryordinary"
+          ],
+          "ordinaryordinary"
+        ],
+        [
+          [
+            "&lt;p&gt;&lt;p&gt;"
+          ],
+          "<p><p>"
+        ]
+      ],
+      "hex-rgb": [
+        [
+          [
+            "#efe0",
+            {
+              "alpha": 0,
+              "format": "array"
+            }
+          ],
+          [
+            238,
+            255,
+            238,
+            0
+          ]
+        ],
+        [
+          [
+            "#11223388",
+            {
+              "alpha": ""
+            }
+          ],
+          {
+            "red": 17,
+            "green": 34,
+            "blue": 51,
+            "alpha": 0.5333333333333333
+          }
+        ],
+        [
+          [
+            "#11223388",
+            {
+              "alpha": " 1 "
+            }
+          ],
+          {
+            "red": 17,
+            "green": 34,
+            "blue": 51,
+            "alpha": 0.5333333333333333
+          }
+        ],
+        [
+          [
+            "#11223388",
+            {
+              "alpha": "10"
+            }
+          ],
+          {
+            "red": 17,
+            "green": 34,
+            "blue": 51,
+            "alpha": 0.5333333333333333
+          }
+        ],
+        [
+          [
+            "#11223388",
+            {
+              "alpha": "1\n"
+            }
+          ],
+          {
+            "red": 17,
+            "green": 34,
+            "blue": 51,
+            "alpha": 0.5333333333333333
+          }
+        ],
+        [
+          [
+            "#11223388",
+            {
+              "alpha": "11"
+            }
+          ],
+          {
+            "red": 17,
+            "green": 34,
+            "blue": 51,
+            "alpha": 0.5333333333333333
+          }
+        ]
+      ],
+      "is-absolute-url": [
+        [
+          [
+            "https://éxample.érg"
+          ],
+          true
+        ],
+        [
+          [
+            "mailto:a@example.éom"
+          ],
+          true
+        ],
+        [
+          [
+            "relative.éxt"
+          ],
+          false
+        ],
+        [
+          [
+            "file:///é"
+          ],
+          true
+        ],
+        [
+          [
+            "Ω:\\tmp\\a.txt"
+          ],
+          false
+        ],
+        [
+          [
+            "Ω:\\data"
+          ],
+          false
+        ],
+        [
+          [
+            "Ω:\\bin\\b"
+          ],
+          false
+        ],
+        [
+          [
+            "Ωttps://example.org"
+          ],
+          false
+        ],
+        [
+          [
+            "Ω:foo"
+          ],
+          false
+        ],
+        [
+          [
+            "Ωailto:a@example.com"
+          ],
+          false
+        ],
+        [
+          [
+            "Ωelative.txt"
+          ],
+          false
+        ],
+        [
+          [
+            "Ωile:///a"
+          ],
+          false
+        ],
+        [
+          [
+            ""
+          ],
+          false
+        ],
+        [
+          [
+            " c:\\tmp\\a.txt "
+          ],
+          false
+        ],
+        [
+          [
+            " z:\\data "
+          ],
+          false
+        ],
+        [
+          [
+            " a:\\bin\\b "
+          ],
+          false
+        ],
+        [
+          [
+            " https://example.org "
+          ],
+          false
+        ],
+        [
+          [
+            " a:foo "
+          ],
+          false
+        ],
+        [
+          [
+            " mailto:a@example.com "
+          ],
+          false
+        ],
+        [
+          [
+            " relative.txt "
+          ],
+          false
+        ],
+        [
+          [
+            " file:///a "
+          ],
+          false
+        ],
+        [
+          [
+            "C:\\TMP\\A.TXT"
+          ],
+          false
+        ],
+        [
+          [
+            "Z:\\DATA"
+          ],
+          false
+        ],
+        [
+          [
+            "A:\\BIN\\B"
+          ],
+          false
+        ]
+      ],
+      "leven": [
+        [
+          [
+            "Ω",
+            "a",
+            {
+              "maxDistance": 1
+            }
+          ],
+          1
+        ],
+        [
+          [
+            "Ωat",
+            "bat",
+            {
+              "maxDistance": 8
+            }
+          ],
+          1
+        ],
+        [
+          [
+            "Ωin",
+            "bind"
+          ],
+          2
+        ],
+        [
+          [
+            "Ωab",
+            "ba",
+            {}
+          ],
+          2
+        ],
+        [
+          [
+            "",
+            "a",
+            {
+              "maxDistance": 1
+            }
+          ],
+          1
+        ],
+        [
+          [
+            "",
+            "bat",
+            {
+              "maxDistance": 8
+            }
+          ],
+          3
+        ],
+        [
+          [
+            "",
+            "bind"
+          ],
+          4
+        ],
+        [
+          [
+            "",
+            "ba",
+            {}
+          ],
+          2
+        ],
+        [
+          [
+            " cat ",
+            "bat",
+            {
+              "maxDistance": 8
+            }
+          ],
+          3
+        ],
+        [
+          [
+            " bin ",
+            "bind"
+          ],
+          2
+        ],
+        [
+          [
+            " cab ",
+            "ba",
+            {}
+          ],
+          4
+        ],
+        [
+          [
+            "A",
+            "a",
+            {
+              "maxDistance": 1
+            }
+          ],
+          1
+        ],
+        [
+          [
+            "CAT",
+            "bat",
+            {
+              "maxDistance": 8
+            }
+          ],
+          3
+        ],
+        [
+          [
+            "BIN",
+            "bind"
+          ],
+          4
+        ],
+        [
+          [
+            "CAB",
+            "ba",
+            {}
+          ],
+          3
+        ],
+        [
+          [
+            "a0",
+            "a",
+            {
+              "maxDistance": 1
+            }
+          ],
+          1
+        ],
+        [
+          [
+            "cat0",
+            "bat",
+            {
+              "maxDistance": 8
+            }
+          ],
+          2
+        ],
+        [
+          [
+            "bin0",
+            "bind"
+          ],
+          1
+        ],
+        [
+          [
+            "cab0",
+            "ba",
+            {}
+          ],
+          3
+        ],
+        [
+          [
+            "a\n",
+            "a",
+            {
+              "maxDistance": 1
+            }
+          ],
+          1
+        ],
+        [
+          [
+            "cat\n",
+            "bat",
+            {
+              "maxDistance": 8
+            }
+          ],
+          2
+        ],
+        [
+          [
+            "bin\n",
+            "bind"
+          ],
+          1
+        ],
+        [
+          [
+            "cab\n",
+            "ba",
+            {}
+          ],
+          3
+        ],
+        [
+          [
+            "aa",
+            "a",
+            {
+              "maxDistance": 1
+            }
+          ],
+          1
+        ]
+      ],
+      "regexparam": [
+        [
+          [
+            "/éiles/:id",
+            {
+              "id": "z"
+            }
+          ],
+          "/éiles/z"
+        ],
+        [
+          [
+            "/é/:slug?",
+            {}
+          ],
+          "/é"
+        ],
+        [
+          [
+            "/é/:n",
+            {}
+          ],
+          "/é/:n"
+        ],
+        [
+          [
+            "/Ωiles/:id",
+            {
+              "id": "z"
+            }
+          ],
+          "/Ωiles/z"
+        ],
+        [
+          [
+            "/Ω/:slug?",
+            {}
+          ],
+          "/Ω"
+        ],
+        [
+          [
+            "/Ω/:n",
+            {}
+          ],
+          "/Ω/:n"
+        ],
+        [
+          [
+            "",
+            {
+              "wild": "a/b"
+            }
+          ],
+          ""
+        ],
+        [
+          [
+            "",
+            {}
+          ],
+          ""
+        ],
+        [
+          [
+            "",
+            {
+              "name": "p",
+              "wild": "a.txt"
+            }
+          ],
+          ""
+        ],
+        [
+          [
+            "",
+            {
+              "wild": "home"
+            }
+          ],
+          ""
+        ],
+        [
+          [
+            "",
+            {
+              "id": "z"
+            }
+          ],
+          ""
+        ],
+        [
+          [
+            " /files/* ",
+            {
+              "wild": "a/b"
+            }
+          ],
+          " /files/* "
+        ],
+        [
+          [
+            " /docs/* ",
+            {}
+          ],
+          " /docs/* "
+        ],
+        [
+          [
+            " /x/:name/* ",
+            {
+              "name": "p",
+              "wild": "a.txt"
+            }
+          ],
+          " /x/p/* "
+        ],
+        [
+          [
+            " /* ",
+            {
+              "wild": "home"
+            }
+          ],
+          " /* "
+        ],
+        [
+          [
+            " /files/:id ",
+            {
+              "id": "z"
+            }
+          ],
+          " /files/:id "
+        ],
+        [
+          [
+            " /u/:slug? ",
+            {}
+          ],
+          " /u/:slug? "
+        ],
+        [
+          [
+            " /p/:n ",
+            {}
+          ],
+          " /p/:n "
+        ],
+        [
+          [
+            "/FILES/:ID",
+            {
+              "id": "z"
+            }
+          ],
+          "/FILES/:ID"
+        ],
+        [
+          [
+            "/U/:SLUG?",
+            {}
+          ],
+          "/U"
+        ],
+        [
+          [
+            "/P/:N",
+            {}
+          ],
+          "/P/:N"
+        ],
+        [
+          [
+            "/files/*0",
+            {
+              "wild": "a/b"
+            }
+          ],
+          "/files/*0"
+        ],
+        [
+          [
+            "/docs/*0",
+            {}
+          ],
+          "/docs/*0"
+        ],
+        [
+          [
+            "/x/:name/*0",
+            {
+              "name": "p",
+              "wild": "a.txt"
+            }
+          ],
+          "/x/p/*0"
+        ]
+      ],
+      "rgb-hex": [
+        [
+          [
+            0,
+            128,
+            0
+          ],
+          "008000"
+        ],
+        [
+          [
+            0,
+            2,
+            3,
+            0.5
+          ],
+          "00020380"
+        ],
+        [
+          [
+            "Ωgb(1, 2, 3)"
+          ],
+          "010203"
+        ],
+        [
+          [
+            -255,
+            128,
+            0
+          ],
+          "fe8000"
+        ],
+        [
+          [
+            -1,
+            2,
+            3,
+            0.5
+          ],
+          "fdfd80"
+        ],
+        [
+          [
+            2,
+            2,
+            3,
+            0.5
+          ],
+          "02020380"
+        ],
+        [
+          [
+            " rgb(1, 2, 3) "
+          ],
+          "010203"
+        ],
+        [
+          [
+            254,
+            128,
+            0
+          ],
+          "fe8000"
+        ],
+        [
+          [
+            "RGB(1, 2, 3)"
+          ],
+          "010203"
+        ],
+        [
+          [
+            0.5,
+            128,
+            0
+          ],
+          "008000"
+        ],
+        [
+          [
+            0.5,
+            2,
+            3,
+            0.5
+          ],
+          "00020380"
+        ],
+        [
+          [
+            255,
+            0,
+            0
+          ],
+          "ff0000"
+        ],
+        [
+          [
+            1,
+            0,
+            3,
+            0.5
+          ],
+          "01000380"
+        ],
+        [
+          [
+            "rgb(1, 2, 3)0"
+          ],
+          "01020300"
+        ],
+        [
+          [
+            255,
+            -128,
+            0
+          ],
+          "8000"
+        ],
+        [
+          [
+            1,
+            -2,
+            3,
+            0.5
+          ],
+          "1fd80"
+        ],
+        [
+          [
+            255,
+            129,
+            0
+          ],
+          "ff8100"
+        ],
+        [
+          [
+            1,
+            3,
+            3,
+            0.5
+          ],
+          "01030380"
+        ],
+        [
+          [
+            255,
+            127,
+            0
+          ],
+          "ff7f00"
+        ],
+        [
+          [
+            1,
+            1,
+            3,
+            0.5
+          ],
+          "01010380"
+        ],
+        [
+          [
+            255,
+            0.5,
+            0
+          ],
+          "ff0000"
+        ],
+        [
+          [
+            1,
+            0.5,
+            3,
+            0.5
+          ],
+          "01000380"
+        ],
+        [
+          [
+            "rgb(1, 2, 3)\n"
+          ],
+          "010203"
+        ],
+        [
+          [
+            1,
+            2,
+            0,
+            0.5
+          ],
+          "01020080"
+        ]
+      ],
+      "strip-json-comments": [
+        [
+          [
+            "0 // éest"
+          ],
+          "0        "
+        ],
+        [
+          [
+            "0 // Ωest"
+          ],
+          "0        "
+        ],
+        [
+          [
+            "/*Ωk*/ 1",
+            {
+              "whitespace": false
+            }
+          ],
+          " 1"
+        ],
+        [
+          [
+            ""
+          ],
+          ""
+        ],
+        [
+          [
+            "",
+            {
+              "whitespace": false
+            }
+          ],
+          ""
+        ],
+        [
+          [
+            " 0 // rest "
+          ],
+          " 0         "
+        ],
+        [
+          [
+            " /*ok*/ 1 ",
+            {
+              "whitespace": false
+            }
+          ],
+          "  1 "
+        ],
+        [
+          [
+            " \"/*\" "
+          ],
+          " \"/*\" "
+        ],
+        [
+          [
+            " [1,2] "
+          ],
+          " [1,2] "
+        ],
+        [
+          [
+            "0 // REST"
+          ],
+          "0        "
+        ],
+        [
+          [
+            "/*OK*/ 1",
+            {
+              "whitespace": false
+            }
+          ],
+          " 1"
+        ],
+        [
+          [
+            "0 // rest0"
+          ],
+          "0         "
+        ],
+        [
+          [
+            "/*ok*/ 10",
+            {
+              "whitespace": false
+            }
+          ],
+          " 10"
+        ],
+        [
+          [
+            "\"/*\"0"
+          ],
+          "\"/*\"0"
+        ],
+        [
+          [
+            "[1,2]0"
+          ],
+          "[1,2]0"
+        ],
+        [
+          [
+            "[] \\*"
+          ],
+          "[] \\*"
+        ],
+        [
+          [
+            "{} \\* unclosed"
+          ],
+          "{} \\* unclosed"
+        ],
+        [
+          [
+            "true\\* text",
+            {
+              "whitespace": false
+            }
+          ],
+          "true\\* text"
+        ],
+        [
+          [
+            "0 \\*ok*\\ \\*oops"
+          ],
+          "0 \\*ok*\\ \\*oops"
+        ],
+        [
+          [
+            "0 \\\\ rest"
+          ],
+          "0 \\\\ rest"
+        ],
+        [
+          [
+            "\\*ok*\\ 1",
+            {
+              "whitespace": false
+            }
+          ],
+          "\\*ok*\\ 1"
+        ],
+        [
+          [
+            "\"\\*\""
+          ],
+          "\"\\*\""
+        ],
+        [
+          [
+            "0 // rest\n"
+          ],
+          "0        \n"
+        ],
+        [
+          [
+            "/*ok*/ 1\n",
+            {
+              "whitespace": false
+            }
+          ],
+          " 1\n"
+        ]
+      ],
+      "mri": [
+        [
+          [
+            []
+          ],
+          {
+            "_": []
+          }
+        ],
+        [
+          [
+            [],
+            {
+              "boolean": [
+                "verbose"
+              ]
+            }
+          ],
+          {
+            "_": []
+          }
+        ],
+        [
+          [
+            [
+              "--éerbose"
+            ],
+            {
+              "boolean": [
+                "verbose"
+              ]
+            }
+          ],
+          {
+            "_": [],
+            "éerbose": true
+          }
+        ],
+        [
+          [
+            [
+              "Ωello"
+            ]
+          ],
+          {
+            "_": [
+              "Ωello"
+            ]
+          }
+        ],
+        [
+          [
+            [
+              "--Ωerbose"
+            ],
+            {
+              "boolean": [
+                "verbose"
+              ]
+            }
+          ],
+          {
+            "_": [],
+            "Ωerbose": true
+          }
+        ],
+        [
+          [
+            [],
+            {
+              "default": {
+                "label": "Ωest"
+              }
+            }
+          ],
+          {
+            "_": [],
+            "label": "Ωest"
+          }
+        ],
+        [
+          [
+            [
+              ""
+            ]
+          ],
+          {
+            "_": [
+              ""
+            ]
+          }
+        ],
+        [
+          [
+            [
+              ""
+            ],
+            {
+              "boolean": [
+                "verbose"
+              ]
+            }
+          ],
+          {
+            "_": [
+              ""
+            ]
+          }
+        ],
+        [
+          [
+            [],
+            {
+              "default": {
+                "label": ""
+              }
+            }
+          ],
+          {
+            "_": [],
+            "label": ""
+          }
+        ],
+        [
+          [
+            [
+              " hello "
+            ]
+          ],
+          {
+            "_": [
+              " hello "
+            ]
+          }
+        ],
+        [
+          [
+            [
+              " --verbose "
+            ],
+            {
+              "boolean": [
+                "verbose"
+              ]
+            }
+          ],
+          {
+            "_": [
+              " --verbose "
+            ]
+          }
+        ],
+        [
+          [
+            [],
+            {
+              "default": {
+                "label": " test "
+              }
+            }
+          ],
+          {
+            "_": [],
+            "label": " test "
+          }
+        ],
+        [
+          [
+            [
+              "HELLO"
+            ]
+          ],
+          {
+            "_": [
+              "HELLO"
+            ]
+          }
+        ],
+        [
+          [
+            [
+              "--VERBOSE"
+            ],
+            {
+              "boolean": [
+                "verbose"
+              ]
+            }
+          ],
+          {
+            "_": [],
+            "VERBOSE": true
+          }
+        ],
+        [
+          [
+            [],
+            {
+              "default": {
+                "label": "TEST"
+              }
+            }
+          ],
+          {
+            "_": [],
+            "label": "TEST"
+          }
+        ],
+        [
+          [
+            [
+              "hello0"
+            ]
+          ],
+          {
+            "_": [
+              "hello0"
+            ]
+          }
+        ],
+        [
+          [
+            [
+              "--verbose0"
+            ],
+            {
+              "boolean": [
+                "verbose"
+              ]
+            }
+          ],
+          {
+            "_": [],
+            "verbose0": true
+          }
+        ],
+        [
+          [
+            [],
+            {
+              "default": {
+                "label": "test0"
+              }
+            }
+          ],
+          {
+            "_": [],
+            "label": "test0"
+          }
+        ],
+        [
+          [
+            [
+              "__verbose"
+            ],
+            {
+              "boolean": [
+                "verbose"
+              ]
+            }
+          ],
+          {
+            "_": [
+              "__verbose"
+            ]
+          }
+        ],
+        [
+          [
+            [
+              "hello\n"
+            ]
+          ],
+          {
+            "_": [
+              "hello\n"
+            ]
+          }
+        ],
+        [
+          [
+            [
+              "--verbose\n"
+            ],
+            {
+              "boolean": [
+                "verbose"
+              ]
+            }
+          ],
+          {
+            "_": [],
+            "verbose\n": true
+          }
+        ],
+        [
+          [
+            [],
+            {
+              "default": {
+                "label": "test\n"
+              }
+            }
+          ],
+          {
+            "_": [],
+            "label": "test\n"
+          }
+        ],
+        [
+          [
+            [
+              "hellohello"
+            ]
+          ],
+          {
+            "_": [
+              "hellohello"
+            ]
+          }
+        ],
+        [
+          [
+            [
+              "--verbose--verbose"
+            ],
+            {
+              "boolean": [
+                "verbose"
+              ]
+            }
+          ],
+          {
+            "_": [],
+            "verbose--verbose": true
+          }
+        ]
+      ]
+    }
+  }
+]

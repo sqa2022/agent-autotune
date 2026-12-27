@@ -1,0 +1,16 @@
+{
+  "issue": "Support a decimal amount in a duration, including minutes and hours. Keep the same units and return null on malformed input. Require digits on both sides of the decimal point.",
+  "entry": "default",
+  "visible": [
+    [["1.5s"], 1500]
+  ],
+  "hidden": [
+    [["2.25m"], 135000],
+    [["0.5h"], 1800000],
+    [["3s"], 3000],
+    [[".5m"], null],
+    [["1.s"], null],
+    [["12ms"], null],
+    [["1x5s"], null]
+  ]
+}

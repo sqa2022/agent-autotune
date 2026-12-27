@@ -16,7 +16,7 @@ const hints = {
 }
 export function validatePolicy(p) {
   if (!p || typeof p !== 'object') throw Error('Missing policy')
-  const modes = ['default', 'manual', 'file', 'exact', 'range','code','block']
+  const modes = ['default', 'manual', 'file', 'exact', 'range', 'code', 'block']
   if (p.mode === 'cascade') {
     if (
       Object.keys(p).length !== 2 ||

@@ -14,7 +14,7 @@ import {
   describe,
   cascades,
 } from './policy.js'
-import {isText,textProposals}from './text-edit.js'
+import { isText, textProposals } from './text-edit.js'
 import { executeJob } from './engines.js'
 import { version } from './opencode.js'
 import { inventory } from './wire.js'
@@ -47,7 +47,7 @@ export function identity(env, suite, opt) {
     suite: suite.hash,
     search: suite.search.map(digest),
     validation: suite.validation.map(digest),
-    ...(opt.text&&{text:true}),
+    ...(opt.text && { text: true }),
     generations: opt.generations,
     width: opt.width,
     steps: opt.steps,
@@ -83,7 +83,14 @@ export function* plan(manifest) {
     if (manifest.agent !== 'opencode' && generation >= 2) {
       const pool =
         manifest.agent === 'auto' ? entries.filter((c) => c.policy.mode !== 'default') : entries
-      const next = [...(manifest.text?textProposals(pool,tried):[]),...cascades(pool.filter(c=>!isText(c.policy.mode)),tried,width)].slice(0,width)
+      const next = [
+        ...(manifest.text ? textProposals(pool, tried) : []),
+        ...cascades(
+          pool.filter((c) => !isText(c.policy.mode)),
+          tried,
+          width,
+        ),
+      ].slice(0, width)
       candidates.splice(0, candidates.length, ...next, ...candidates.slice(0, width - next.length))
     }
     if (!candidates.length) break
@@ -117,7 +124,7 @@ export function* plan(manifest) {
 function checkManifest(m) {
   if (
     m?.schema !== 'agent-autotune/evolution-1' ||
-    (m.text!==undefined&&(m.text!==true||m.agent!=='auto'||m.generations<2))||
+    (m.text !== undefined && (m.text !== true || m.agent !== 'auto' || m.generations < 2)) ||
     !['opencode', 'ollama', 'auto'].includes(m.agent) ||
     !/^[\w.-]+(?:\/[\w.-]+)*(?::[\w.-]+)?$/.test(m.model?.name) ||
     !/^[a-f0-9]{64}$/.test(m.model?.digest) ||

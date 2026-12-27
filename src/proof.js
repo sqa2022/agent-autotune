@@ -6,9 +6,10 @@ import { readJson, loadSuite, builtinSuite } from './history.js'
 import { verifyEvolution } from './evolution.js'
 import { sha } from './pack.js'
 import { assessFile } from './judge.js'
+import { stress } from './stress.js'
 import { policyFor } from './policy.js'
 
-export const recordings = new Set(['history4', 'history7', 'direct4', 'runner4'])
+export const recordings = new Set(['history4', 'history7', 'direct4', 'direct7', 'runner4', 'text4'])
 export function evolutionFile(input) {
   if (recordings.has(input))
     return fileURLToPath(new URL('../recordings/' + input + '/report.json', import.meta.url))
@@ -87,5 +88,8 @@ export async function audit(data, dir, suitePath) {
     checks += task.visible.length + task.hidden.length
     graded++
   }
-  return { tasks, changes, totals: { graded, checks, edits, uniqueFiles: changes.size, passes } }
+  const proof = { tasks, changes, totals: { graded, checks, edits, uniqueFiles: changes.size, passes } }
+  if (d.complete && (!suitePath || ['history', 'runner'].includes(suitePath)))
+    proof.extra = await stress(d, proof)
+  return proof
 }

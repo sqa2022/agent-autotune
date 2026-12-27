@@ -66,6 +66,56 @@ const stats = (d) =>
     const r = d.rows.filter((t) => t.arm === arm)
     return { ...cost(r), n: r.length }
   })
+export function finding(d) {
+  if (!d.complete) return ''
+  const defaults = d.rows.filter((r) => r.arm === 'baseline')
+  const x = d.summary.experiment,
+    y = d.summary.reference
+  const allSilent =
+    defaults.length &&
+    defaults.every(
+      (r) =>
+        r.status === 'no-call' &&
+        r.turns.some((t) => t.tools.length) &&
+        !r.turns.some((t) => t.calls.length),
+    )
+  if (allSilent)
+    return (
+      'The default received tool definitions on every attempt but returned no calls. Check the model directly with agent-autotune probe --model ' +
+      d.manifest.model.name +
+      '.'
+    )
+  if (!retest(d) && x.wins > x.losses) {
+    if (y.wins === y.losses)
+      return 'The selected setup tied the manual control at ' + score(y.challenger) + '.'
+    const n = y.wins - y.losses
+    return (
+      'Against the manual control, the policy gained ' +
+      y.wins +
+      ' and lost ' +
+      y.losses +
+      ' attempts (' +
+      signed(n) +
+      ' net).'
+    )
+  }
+  const bad = defaults.filter((r) => failureStage(r) === 'Text mismatch')
+  if (bad.length >= defaults.length / 2 && bad.length)
+    return (
+      'In ' +
+      bad.length +
+      ' of ' +
+      defaults.length +
+      ' default attempts the editor could not match the requested text. Try numbered lines with --agent auto.'
+    )
+  const partial = d.rows.filter((r) => r.split === 'validation' && failureStage(r) === 'Hidden test')
+  if (partial.length)
+    return (
+      partial.length +
+      ' edits passed the public examples and missed hidden cases. Review those patches before changing the prompt.'
+    )
+  return ''
+}
 export function printRun(d) {
   const labels = armLabels(d)
   const s = d.summary
@@ -83,9 +133,11 @@ export function printRun(d) {
   if (s.complete) lines.push(lead(d))
   for (const [i, arm] of armNames.entries()) {
     const top = failures(d.rows.filter((r) => r.arm === arm))[0]
-    if (top) lines.push(labels[i].padEnd(14) + top.stage + ' · ' + top.n + ' misses')
+    if (top)
+      lines.push(labels[i].padEnd(14) + top.stage + ' · ' + top.n + (top.n === 1 ? ' miss' : ' misses'))
   }
   lines.push('', method(d), title(d), reason(d))
+  if (finding(d)) lines.push(finding(d))
   return lines.join('\n')
 }
 const mark = (r) =>
@@ -93,12 +145,34 @@ const mark = (r) =>
     ? '<span class="tile">·</span>'
     : `<span class="tile ${r.status === 'pass' ? 'ok' : r.status === 'timeout' ? 'late' : 'miss'}" aria-label="${esc(r.status)}" title="${esc(r.status)}">${r.status === 'pass' ? '✓' : r.status === 'timeout' ? 'T' : '×'}</span>`
 const formatP = (sign) => (sign.p == null ? '—' : sign.p.toPrecision(3))
+function extraTests(proof) {
+  const x = proof?.extra
+  if (!x?.trials.length) return ''
+  const regressions = [
+    ...new Map(x.trials.filter((t) => t.failed).map((t) => [t.id + '/' + t.sourceHash, t])).values(),
+  ]
+  return `<section><h2>Extra regression checks</h2>
+ <p>${x.flagged} of ${x.trials.length} passing attempts failed on new inputs where the old and fixed revisions agree. The original scores above are unchanged.</p>
+ <p>${x.checks} checks on ${x.uniqueEdits} distinct validation edits. Each repeated edit was checked once.</p>
+ ${regressions
+   .map((t) => {
+     const { args, expected, actual } = t.witness
+     return `<details class="step"><summary><span>${esc(t.id)}</span><b>${t.failed} of ${t.total} failed</b><span>${esc(t.sourceHash.slice(0, 10))}</span></summary>
+   <pre>Input     ${esc(JSON.stringify(args))}\nExpected  ${esc(JSON.stringify(expected))}\nReceived  ${esc(actual.failure ?? JSON.stringify(actual.value))}</pre></details>`
+   })
+   .join('')}</section>`
+}
 function diff(r, proof) {
   const source = proof?.changes.get(r.sourceHash)
   const task = proof?.tasks.get(r.id)
   if (!source || !task) return ''
+  const extra = proof.extra?.trials.find((t) => t.sourceHash === r.sourceHash && t.id === r.id)
+  const prefix =
+    r.status === 'pass' && extra?.failed
+      ? `<p><strong>Regression on ${extra.failed} extra inputs</strong></p>`
+      : ''
   const patch = unified(task.path, task.source, source)
-  return `<details class="patch"><summary>Show patch</summary><pre>${patch
+  return `${prefix}<details class="patch"><summary>Show patch</summary><pre>${patch
     .split('\n')
     .map(
       (s) =>
@@ -157,7 +231,7 @@ function breakdown(d) {
   const perArm = armNames.map((arm) => failures(rows.filter((r) => r.arm === arm)))
   if (!all.length) return ''
   return `<section><h2>Where attempts failed</h2>
- <p>Each miss counts once. Select a row to see the affected tasks across all three setups.</p>
+ ${finding(d) ? `<p>${esc(finding(d))}</p>` : ''}<p>Each miss counts once. Select a row to see the affected tasks across all three setups.</p>
  <table class="breakdown"><thead><tr><th>Result</th>${labels.map((label) => `<th>${label}</th>`).join('')}<th>Time</th></tr></thead>
  <tbody>${all.map(({ stage, ms }) => `<tr><th><button data-stage="${esc(stage)}">${esc(stage)}</button></th>${perArm.map((group, i) => `<td data-label="${labels[i]}">${group.find((g) => g.stage === stage)?.n ?? 0}</td>`).join('')}<td>${time(ms)}</td></tr>`).join('')}</tbody></table></section>`
 }
@@ -211,7 +285,7 @@ export function page(data, proof) {
  ${[...groups].map(([id, group]) => taskView(id, group, proof, labels)).join('')}
  <p id="empty" ${groups.size ? 'hidden' : ''}>No tasks match.</p><p class="note">✓ Passed &nbsp; × Failed &nbsp; T Timed out &nbsp; · Pending</p>
  </section>
- ${breakdown(d)}<section><h2>Paired results</h2>
+ ${extraTests(proof)}${breakdown(d)}<section><h2>Paired results</h2>
  <p>Each family gets one vote based on the net change across rounds. The two-sided sign test excludes ties.</p>
  <div class="overflow"><table class="paired"><thead><tr><th>${labels[2]} vs.</th><th>Pairs won / lost</th><th>Families up / down / tied</th><th>p</th></tr></thead><tbody>
  ${[x, s.reference].map((c, i) => `<tr><th>${labels[i]}</th><td>${c.wins} / ${c.losses}</td><td>${c.sign.positive} / ${c.sign.negative} / ${c.sign.tied}</td><td>${s.complete ? formatP(c.sign) : '—'}</td></tr>`).join('')}
@@ -231,6 +305,7 @@ export function page(data, proof) {
  })
    .map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`)
    .join('')}</dl></section>
+ ${proof && ['a02a5897f39652c1b6af177038db8dd6dae48cda3a5dbccbbc5f273c506c4869', 'b912133e03626c7cb25ffa6b0cf40fb13d2ed3d942f7dee0c34f388ece084d14'].includes(m.suite) ? `<details class="credits"><summary>Source licenses</summary><pre>${esc(asset('../examples/NOTICES.md'))}</pre></details>` : ''}
  <footer>Agent Autotune · ${d.rows.length} trials</footer></main><script>${asset('compare-filter.js')}</script></body></html>`
 }
 export function savePage(d, dir, proof, exclusive = false) {

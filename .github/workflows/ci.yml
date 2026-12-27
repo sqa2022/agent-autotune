@@ -39,3 +39,15 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./
+        with:
+          mode: audit
+          run: runner4
+      - name: Pin the native client
+        run: npm install --prefix "$RUNNER_TEMP/client" --ignore-scripts --no-audit --no-fund opencode-linux-x64@1.19.6
+      - uses: ./
+        with:
+          opencode-bin: ${{ runner.temp }}/client/node_modules/opencode-linux-x64/bin/opencode
+      - name: Check nested edits through the installed OpenCode client
+        env:
+          OPENCODE_BIN: ${{ runner.temp }}/client/node_modules/opencode-linux-x64/bin/opencode
+        run: node --test test/workspace.test.js

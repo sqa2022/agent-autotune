@@ -1,10 +1,12 @@
-import { readFileSync, readdirSync } from 'node:fs'
+import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { join } from 'node:path'
 import assert from 'node:assert/strict'
 import { loadPack } from '../src/pack.js'
 import { readRecord } from '../src/records.js'
 import { html } from '../src/report.js'
+import { audit, readEvolution, recordings } from '../src/proof.js'
+import { page } from '../src/compare-report.js'
 
 for (const dir of ['bin', 'src', 'scripts', 'test']) {
   for (const file of readdirSync(dir).filter((f) => f.endsWith('.js'))) {
@@ -47,4 +49,39 @@ for (const name of examples) {
     /(?:[A-Z]:\\\\|\/Users\/|\/home\/|@localhost|apiKey|tool_call_id|Bearer |127\.0\.0\.1)/i,
   )
   console.log(`${name} · ${rows.length} trials · ${summary.reason}`)
+}
+
+for (const id of recordings) {
+  const { data, dir } = readEvolution(id)
+  const raw = JSON.parse(readFileSync(join(dir, 'report.json')))
+  assert.equal(data.recording, true)
+  assert.equal(data.complete, true)
+  assert.deepEqual(raw, data)
+  const proof = await audit(data, dir)
+  assert.equal(proof.totals.graded, data.rows.length)
+  assert.equal(proof.totals.passes, data.rows.filter((r) => r.status === 'pass').length)
+  assert.deepEqual(
+    existsSync(join(dir, 'edits')) ? readdirSync(join(dir, 'edits')).sort() : [],
+    [...proof.changes.keys()].map((k) => k + '.txt').sort(),
+  )
+  assert.doesNotMatch(
+    JSON.stringify(data),
+    /(?:[A-Z]:\\\\|\/Users\/|\/home\/|@localhost|apiKey|tool_call_id|Bearer |127\.0\.0\.1|sessionID|private_key)/i,
+  )
+  const report = page(data, proof)
+  assert.match(report, /Recorded comparison/)
+  assert.doesNotMatch(report, /(?:src|href)="https?:/i)
+  assert.equal(data.manifest.repeats, 2)
+  assert.equal(data.manifest.validation.length, ['runner4', 'text4'].includes(id) ? 8 : 10)
+  assert.equal(data.manifest.timeout, ['runner4', 'text4'].includes(id) ? 45000 : 60000)
+  assert.equal(
+    data.manifest.steps,
+    ['runner4', 'text4'].includes(id) ? 4 : id.startsWith('direct') ? 3 : 6,
+  )
+  assert.equal(
+    data.manifest.agent,
+    ['runner4', 'text4'].includes(id) ? 'auto' : id.startsWith('direct') ? 'ollama' : 'opencode',
+  )
+  const { graded, checks } = proof.totals
+  console.log(`${id} · ${graded} files graded · ${checks} checks · ${data.summary.reason}`)
 }

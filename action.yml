@@ -1,6 +1,22 @@
 name: Agent Autotune
-description: Exercise OpenCode edits, parallel tool calls and context compaction without a model.
+description: Test OpenCode locally, regrade a repair comparison or block regressions between two saved runs.
 inputs:
+  mode:
+    description: Choose canary, audit, stress, gate or compare.
+    required: false
+    default: canary
+  run:
+    description: Run directory with saved edits, or a built-in recording for audit.
+    required: false
+    default: ''
+  before:
+    description: Earlier run for compare mode.
+    required: false
+    default: ''
+  suite:
+    description: Specify a captured task suite if using custom cases.
+    required: false
+    default: ''
   opencode-bin:
     description: Path to an installed OpenCode 1.x binary. Leave blank to use the pinned Linux x64 package.
     required: false
@@ -11,13 +27,38 @@ runs:
     - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version: 24
-    - name: Verify client behavior
+    - name: Run Agent Autotune
       shell: bash
       env:
         OPENCODE_BIN: ${{ inputs.opencode-bin }}
+        MODE: ${{ inputs.mode }}
+        RUN_PATH: ${{ inputs.run }}
+        PREVIOUS: ${{ inputs.before }}
+        SUITE: ${{ inputs.suite }}
       run: |
         set -euo pipefail
         npm ci --prefix "$GITHUB_ACTION_PATH" --ignore-scripts --no-audit --no-fund
+        cli="$GITHUB_ACTION_PATH/bin/agent-autotune.js"
+        suite=()
+        if [[ -n "$SUITE" ]]; then suite=(--suite "$SUITE"); fi
+        if [[ "$MODE" != canary && ( -z "$RUN_PATH" || "$RUN_PATH" == -* ) ]]; then
+          echo "Supply a run directory or recording." >&2
+          exit 1
+        fi
+        case "$MODE" in
+          audit) node "$cli" audit "$RUN_PATH" "${suite[@]}"; exit ;;
+          stress) node "$cli" stress "$RUN_PATH" "${suite[@]}"; exit ;;
+          gate) node "$cli" gate "$RUN_PATH" --verify "${suite[@]}"; exit ;;
+          compare)
+            if [[ -z "$PREVIOUS" || "$PREVIOUS" == -* ]]; then
+              echo "Supply the earlier run with before." >&2
+              exit 1
+            fi
+            node "$cli" compare "$PREVIOUS" "$RUN_PATH" --fail-on-loss "${suite[@]}"
+            exit ;;
+          canary) ;;
+          *) echo "Unsupported mode." >&2; exit 1 ;;
+        esac
         if [[ -z "$OPENCODE_BIN" ]]; then
           if [[ "$RUNNER_OS/$RUNNER_ARCH" != "Linux/X64" ]]; then
             echo "Supply opencode-bin for this runner." >&2
@@ -27,4 +68,4 @@ runs:
           npm install --prefix "$client" --ignore-scripts --no-audit --no-fund opencode-linux-x64@1.19.6
           export OPENCODE_BIN="$client/node_modules/opencode-linux-x64/bin/opencode"
         fi
-        node "$GITHUB_ACTION_PATH/bin/agent-autotune.js" canary
+        node "$cli" canary

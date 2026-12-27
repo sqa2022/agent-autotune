@@ -13,9 +13,13 @@ npm run check
 npm run smoke
 ```
 
-Set `OPENCODE_BIN` to an absolute executable path to include the three client integration tests. They use a scripted HTTP server bound to loopback and require no API keys or GPU. The CI job uses OpenCode 1.19.6.
+Set `OPENCODE_BIN` to an absolute executable path to include the four client integration tests. They use a scripted HTTP server bound to loopback and require no API keys or GPU. The CI job uses OpenCode 1.19.6.
 
 ## New cases
+
+See [Build a suite from Git history](docs/cases.md) for the historical editor benchmark. Use the original Git commit and verify the license before proposing a new snapshot. Keep personal paths, model messages and private source files out of submissions.
+
+For the older task packs and streaming tests, follow these conventions.
 
 - Give a coding task a reproducible failure, at least one edge case that fails a plausible partial repair, and a reference solution under `test/`. Validate the pack before running a model.
 - For a streaming bug, keep the smallest event sequence that reproduces it. Replace any real messages and arguments with synthetic values.

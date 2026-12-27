@@ -92,7 +92,7 @@ This [30-trial run](../recordings/qwen3-4b-instruct.json) used the original task
 ```sh
 ollama pull qwen3:4b-instruct
 agent-autotune tune --model qwen3:4b-instruct --profiles concise,rewrite --steps 5 --repeats 2 --timeout 30s --budget 20m --full --out runs/instruct
-agent-autotune demo --model qwen3:4b-instruct
+agent-autotune demo --recording instruct
 ```
 
 | Validation | Solved | Timed out | Total elapsed | Reported tokens |

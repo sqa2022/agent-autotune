@@ -14,6 +14,7 @@ import { apply, undo } from './apply.js'
 import { html, emit, terminal, seconds } from './report.js'
 import { evolve } from './evolution.js'
 import { commits, captureAll, verifySuite, readJson } from './history.js'
+import { stress, stressText } from './stress.js'
 import { diffRuns, diffText } from './compare-runs.js'
 import { readEvolution, audit, recordings } from './proof.js'
 import { printRun, savePage } from './compare-report.js'
@@ -27,6 +28,7 @@ Usage
   agent-autotune mine [--project DIR]                List recently changed JS modules
   agent-autotune capture SPEC --out SUITE.json       Turn past commits into a task suite
   agent-autotune audit RUN                           Regrade saved edits without a model
+  agent-autotune stress RUN                          Check passing edits for regressions
   agent-autotune compare OLD NEW                     List gains and regressions by task
   agent-autotune gate RUN                            Check the result for CI
   agent-autotune fix RUN --file JS --cases TESTS     Return a tested Git patch
@@ -56,7 +58,7 @@ Options
   --width N            Proposals per search round (1–4, default 2)
   --text               Try plain code on failed structured edits (--agent auto)
   --keep-edits         Save generated source for local regrading and report diffs
-  --recording NAME     Offline demo (runner4, direct4, direct7, history4, history7 or instruct)
+  --recording NAME     Offline demo (text4, runner4, direct4, direct7, history4, history7 or instruct)
   --from NAME          First arm for compare (baseline, manual or learned)
   --to NAME            Second arm for compare (both default to learned)
   --verify             Regrade both sides of compare or the input to gate
@@ -87,7 +89,8 @@ const switches = [
   'no-thinking',
   'help',
   'version',
-  'keep-edits','text',
+  'keep-edits',
+  'text',
   'verify',
   'fail-on-loss',
 ]
@@ -126,6 +129,7 @@ const valid = {
   mine: 'project',
   capture: 'project out',
   audit: 'suite out',
+  stress: 'suite project',
   gate: 'suite verify',
   compare: 'suite from to verify fail-on-loss',
   fix: 'project file cases host opencode out',
@@ -172,22 +176,26 @@ export function parse(args) {
     cmd === 'compare'
       ? !input || rest.length !== 1
       : rest.length ||
-        ['report', 'apply', 'cache', 'audit', 'gate', 'fix', 'mcp', 'capture'].includes(cmd) !==
-          Boolean(input)
+        ['report', 'apply', 'cache', 'audit', 'stress', 'gate', 'fix', 'mcp', 'capture'].includes(
+          cmd,
+        ) !== Boolean(input)
   )
     throw Error(`Check the arguments for ${cmd}. See --help.`)
   if (['probe', 'tune', 'check', 'evolve'].includes(cmd) && !v.model)
     throw Error('Choose an installed model with --model. Run doctor to list models.')
   if (['tune', 'evolve'].includes(cmd) && !v.budget)
     throw Error('Set a time limit, for example --budget 20m.')
-  if(v.text&&(v.agent!=='auto'||Number(v.generations??2)<2))throw Error('Use --text with --agent auto and at least two generations')
+  if (v.text && (v.agent !== 'auto' || Number(v.generations ?? 2) < 2))
+    throw Error('Use --text with --agent auto and at least two generations')
   if (v.agent && !['opencode', 'ollama', 'auto'].includes(v.agent))
     throw Error('Use --agent opencode, ollama or auto')
   if (
     v.recording !== undefined &&
     (v.profile || v.model || (!recordings.has(v.recording) && v.recording !== 'instruct'))
   )
-    throw Error('Use --recording runner4, direct4, direct7, history4, history7 or instruct on its own')
+    throw Error(
+      'Use --recording text4, runner4, direct4, direct7, history4, history7 or instruct on its own',
+    )
   if ((cmd === 'compare' || cmd === 'gate') && v.suite && !v.verify && !v['fail-on-loss'])
     throw Error('Use --verify to regrade a custom suite')
   if (cmd === 'capture' && !v.out) throw Error('Choose a suite file with --out')
@@ -215,7 +223,7 @@ export function parse(args) {
     settings: {
       mode: cmd,
       keepEdits: v['keep-edits'],
-      text:v.text,
+      text: v.text,
       agent: v.agent ?? 'opencode',
       suite: v.suite ?? 'history',
       generations: integer(v.generations ?? '2', 1, 8, 'generations'),
@@ -303,6 +311,13 @@ export async function main(args) {
     }
     print(diff, diffText(diff))
     return v['fail-on-loss'] && (diff.losses || diff.errors) ? 2 : 0
+  }
+  if (cmd === 'stress') {
+    const { data, dir } = readEvolution(input)
+    const proof = await audit(data, dir, v.suite)
+    const result = !v.project && proof.extra ? proof.extra : await stress(data, proof, v.project)
+    print(result, stressText(result))
+    return !result.trials.length ? 3 : result.flagged ? 2 : 0
   }
   if (cmd === 'gate' || cmd === 'audit') {
     const { data, dir } = readEvolution(input)

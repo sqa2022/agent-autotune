@@ -1,7 +1,7 @@
 {
   "name": "agent-autotune",
   "version": "0.2.0",
-  "description": "Test OpenCode on your local Ollama model. Compare settings on fresh coding tasks and keep a reversible patch.",
+  "description": "Learn which edit strategy works on your local model. Replay Git fixes, compare OpenCode with structured patches, and catch regressions.",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
   "author": "sqa2022",
@@ -37,7 +37,10 @@
     "agent-evaluation",
     "benchmark",
     "llm",
-    "tool-calling"
+    "tool-calling",
+    "mcp",
+    "coding-agents",
+    "regression-testing"
   ],
   "dependencies": {
     "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
