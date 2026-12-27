@@ -15,6 +15,14 @@ npm run smoke
 
 Set `OPENCODE_BIN` to an absolute executable path to include the four client integration tests. They use a scripted HTTP server bound to loopback and require no API keys or GPU. The CI job uses OpenCode 1.19.6.
 
+## Retry explorer
+
+Run `npm run page` to build a self-contained `retries.html` from the public sample. Choose another destination with `npm run page -- preview.html`. The builder requires a new file. The page and CLI share the parser and scoring functions in `src/retry-analysis.js`.
+
+Run `node --test test/retry.test.js` for the replay and guard checks. Python 3 enables parity checks for the standard-library example. For browser changes, install `playwright-core@1.66.1` with `--no-save --package-lock=false` and run `node scripts/check-page.js` with Chrome installed. Set `BROWSER_CHANNEL=msedge` for Edge. The script tests the page offline at four viewport widths. Set `RETRY_SCREENSHOT=docs/retries.png` to refresh the README image.
+
+Please use invented task IDs and synthetic feedback for bug reports. The share button copies aggregate counts for local logs.
+
 ## New cases
 
 See [Build a suite from Git history](docs/cases.md) for the historical editor benchmark. Use the original Git commit and verify the license before proposing a new snapshot. Keep personal paths, model messages and private source files out of submissions.

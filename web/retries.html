@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@@HASH@@'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Is one more retry worth it? · Agent Autotune</title>
+    <meta
+      name="description"
+      content="Change a coding agent’s retry limit. See the tokens you’d save and the exact fixes you’d lose. Try seven models or open your own log."
+    />
+    <link rel="icon" href="data:," />
+    <style>
+      @@CSS@@;
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg
+          width="32"
+          height="30"
+          viewBox="0 0 32 30"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.7"
+          aria-hidden="true"
+        >
+          <path d="M4 16A11 11 0 1 1 15 26H9m5-5-5 5 5 4M2 10h7v7" /></svg
+        >Agent Autotune
+      </div>
+      <nav>
+        <a href="https://github.com/sqa2022/agent-autotune">GitHub ↗</a
+        ><button id="open" class="solid">
+          <svg
+            viewBox="0 0 20 20"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <path d="M1 6h7l2 2h9v9H1zM1 7V3h7l2 2h7v3" /></svg
+          >Open log
+        </button>
+      </nav>
+    </header>
+    <main>
+      <div id="overview">
+        <h1>Is one more retry worth it?</h1>
+        <div class="sub">
+          <span id="dataset"></span><button hidden id="reset">Back to MBPP</button
+          ><select id="models" aria-label="Model"></select>
+        </div>
+        <section class="summary" aria-label="Impact of a shorter retry loop">
+          <div>
+            <label for="limit">Attempt limit</label>
+            <div id="options" role="group" aria-label="Attempt limit"></div>
+            <select id="limit" hidden></select
+            ><span id="calls"></span>
+          </div>
+          <div aria-live="polite">
+            <span>Tokens saved</span><strong id="saved"></strong><span id="rates"></span>
+          </div>
+          <div>
+            <span>Passes lost</span><strong><a id="lost" href="#cases"></a></strong
+            ><span id="kept"></span>
+          </div>
+        </section>
+        <div id="ledger">
+          <table aria-label="Marginal cost of each attempt">
+            <thead>
+              <tr>
+                <th scope="col">Try</th>
+                <th scope="col">Calls</th>
+                <th scope="col">Tokens used</th>
+                <th scope="col">New passes</th>
+                <th scope="col">Tokens / pass</th>
+              </tr>
+            </thead>
+            <tbody id="steps"></tbody>
+          </table>
+          <div class="legend">
+            <span><i></i>Kept</span><span><i class="stripe"></i>Skipped</span
+            ><span id="remaining"></span>
+          </div>
+        </div>
+      </div>
+      <div class="export">
+        <button id="share">Copy results as Markdown</button><span id="shareNote" role="status"></span>
+      </div>
+      <textarea hidden id="manual" rows="6" readonly aria-label="Markdown results"></textarea>
+      <section id="cases">
+        <div class="row">
+          <h2 id="cost"></h2>
+          <div class="paging" id="pager">
+            <button id="back" aria-label="Previous lost pass">←</button><span id="position"></span
+            ><button id="next" aria-label="Next lost pass">→</button>
+          </div>
+        </div>
+        <div id="case" aria-live="polite">
+          <div class="row"><b id="identity"></b><span id="extra"></span></div>
+          <ol id="timeline"></ol>
+        </div>
+      </section>
+      <section id="learn">
+        <h2>Picking a rule for seven models</h2>
+        <div id="training">
+          <p>
+            We tried four targets on HumanEval, then tested the selected rules on MBPP. A late pass means
+            the first try failed and a later one succeeded.
+          </p>
+          <div class="target">
+            <label for="goal">Keep at least this many late passes</label
+            ><select id="goal">
+              <option>90%</option>
+              <option selected>95%</option>
+              <option>98%</option>
+              <option>100%</option>
+            </select>
+          </div>
+          <p><b id="policy"></b></p>
+        </div>
+        <p id="comparison"></p>
+        <div class="code"><code id="command"></code><button id="copy">Copy</button></div>
+        <p>
+          <a href="https://github.com/sqa2022/agent-autotune/blob/main/docs/retries.md"
+            >Run it on your logs ↗</a
+          >
+        </p>
+      </section>
+      <details id="method">
+        <summary>How the replay works</summary>
+        <p>
+          Each run starts with one model call. After a failed test, the agent can try again. Set a limit
+          to drop later calls and sum their recorded token counts. A pass is lost if it first appeared
+          after the limit. Each model on each task counts once.
+        </p>
+        <p>
+          Each bar shows one attempt. The two columns use separate scales. Tokens per pass divides the
+          tokens used on that attempt, including failures, by its new passes.
+        </p>
+        <p>
+          The sample comes from
+          <a
+            href="https://github.com/Johin2/iterative-code-repair/tree/d290a6b78389cec4f45ef3d557d41d44a3494dd9/results"
+            >Johin Johny Arimbur’s repair experiments</a
+          >
+          on MBPP Sanitized. <button class="link" id="download">Download sample JSONL</button>
+        </p>
+      </details>
+      <noscript>Enable JavaScript to replay the sample or use the CLI from GitHub.</noscript>
+    </main>
+    <footer>
+      <a href="https://github.com/sqa2022/agent-autotune/releases/latest">Download CLI</a>
+      <details>
+        <summary>Licenses</summary>
+        <pre>@@LICENSE@@</pre>
+      </details>
+    </footer>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <div class="row">
+        <h2 id="dialog-title">Open a retry log</h2>
+        <button aria-label="Close" id="close">×</button>
+      </div>
+      <p>
+        Choose a JSONL file or drop it here. Everything runs in this tab. The file stays on your device.
+      </p>
+      <p>
+        Use one line per task and model. Give each call its total token count and test result. Here’s a
+        run that passed on the second try.
+      </p>
+      <pre>
+{"id":"job-7","model":"local","steps":[{"event":"fail","tokens":240},{"event":"pass","tokens":325}]}</pre>
+      <input id="file" type="file" accept=".jsonl,.ndjson,.json,.txt" hidden />
+      <p id="error" role="alert" hidden></p>
+      <div class="row">
+        <button class="solid" id="browse">Choose JSONL</button
+        ><a href="https://github.com/sqa2022/agent-autotune/blob/main/docs/retries.md#record-a-run"
+          >Record a run ↗</a
+        >
+      </div>
+    </dialog>
+    <script type="application/json" id="sample">
+      @@SAMPLE@@
+    </script>
+    <script type="application/json" id="plans">
+      @@PLANS@@
+    </script>
+    <script>
+      @@SCRIPT@@
+    </script>
+  </body>
+</html>

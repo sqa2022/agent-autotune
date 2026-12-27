@@ -32,6 +32,44 @@ try {
   const run = (...args) =>
     execFileSync(process.execPath, [bin, ...args], { cwd: temp, encoding: 'utf8' })
   assert.equal(JSON.parse(run('validate', '--json')).tasks, 8)
+  const cost = JSON.parse(run('retries', '--limit', '4', '--json'))
+  assert.equal(cost.evaluation.lost, 9)
+  assert.equal(cost.evaluation.saved, 384052)
+  assert.equal(JSON.parse(run('retries', '--retain', '95', '--json', '--check')).ok, true)
+  const sample = join(temp, 'node_modules', 'agent-autotune', 'examples', 'retries')
+  run(
+    'retries',
+    '--retain',
+    '95',
+    '--train',
+    join(sample, 'humaneval.jsonl'),
+    '--test',
+    join(sample, 'mbpp.jsonl'),
+    '--out',
+    'loop.json',
+  )
+  const sdk = `import {createRetryGuard,createRetryTrace} from 'agent-autotune/retry'
+  import {readFileSync} from 'node:fs'
+  import assert from 'node:assert/strict'
+  const model='Gemini-2.5-Pro'
+  const guard=createRetryGuard(JSON.parse(readFileSync('loop.json')),model)
+  const trace=createRetryTrace('job',model)
+  const actions=[]
+  for(let i=0;i<4;i++){
+    const step={event:'fail',error:'secret',tokens:12}
+    trace.record(step)
+    actions.push(guard(step))
+  }
+  assert.deepEqual(actions,['retry','retry','retry','stop'])
+  console.log(JSON.stringify(trace))`
+  writeFileSync(join(temp, 'client.mjs'), sdk)
+  const row = execFileSync(process.execPath, ['client.mjs'], { cwd: temp, encoding: 'utf8' })
+  assert.doesNotMatch(row, /secret/)
+  writeFileSync(join(temp, 'trial.jsonl'), row)
+  assert.equal(JSON.parse(run('retries', 'trial.jsonl', '--limit', '2', '--json')).evaluation.saved, 24)
+  assert.ok(existsSync(join(sample, '..', 'retry_guard.py')))
+  assert.ok(existsSync(join(sample, '..', '..', 'src', 'retry.d.ts')))
+  assert.ok(!pack.files.some((f) => /__pycache__|\.pyc$/.test(f.path)))
   const batch = JSON.parse(run('export', '--out', 'batch.jsonl', '--json'))
   assert.equal(batch.tasks, 10)
   const jobs = readFileSync(join(temp, 'batch.jsonl'), 'utf8').trim().split('\n').map(JSON.parse)
@@ -145,7 +183,7 @@ try {
   }
   assert.equal(JSON.parse(run('validate', '--pack', 'transfer', '--json')).tasks, 8)
   console.log(
-    `${pack.filename} · ${pack.size} bytes · offline install, thirteen demos, external answers, MCP, comparison and regrading passed`,
+    `${pack.filename} · ${pack.size} bytes · offline install, retry guard, thirteen demos, external answers, MCP, comparison and regrading passed`,
   )
 } finally {
   rmSync(temp, { recursive: true, force: true, maxRetries: 5 })

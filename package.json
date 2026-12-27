@@ -1,7 +1,14 @@
 {
   "name": "agent-autotune",
-  "version": "0.2.0",
-  "description": "Learn which edit strategy works on your local model. Replay Git fixes, compare OpenCode with structured patches, and catch regressions.",
+  "version": "0.3.0",
+  "description": "Measure the cost of agent retries, test stopping rules on held-out logs and compare code editors on real Git fixes.",
+  "exports": {
+    "./retry": {
+      "types": "./src/retry.d.ts",
+      "default": "./src/retry.js"
+    },
+    "./*": "./*"
+  },
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
   "author": "sqa2022",
@@ -20,6 +27,8 @@
     "bin",
     "src",
     "examples",
+    "!examples/**/__pycache__/**",
+    "!examples/**/*.pyc",
     "recordings",
     "docs",
     "CONTRIBUTING.md",
@@ -29,6 +38,7 @@
     "test": "node --test",
     "start": "node bin/agent-autotune.js",
     "check": "node scripts/check.js",
+    "page": "node scripts/retry-page.js",
     "smoke": "node scripts/smoke.js"
   },
   "keywords": [
@@ -40,7 +50,9 @@
     "tool-calling",
     "mcp",
     "coding-agents",
-    "regression-testing"
+    "regression-testing",
+    "token-usage",
+    "retry-policy"
   ],
   "dependencies": {
     "@jitl/quickjs-wasmfile-release-sync": "0.32.0",

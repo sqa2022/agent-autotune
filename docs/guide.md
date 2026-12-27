@@ -1,13 +1,13 @@
 # Using Agent Autotune
 
-[Using your own agent? Export the tasks as JSONL.](external.md)
+[Inspect retry costs](retries.md) · [Export jobs for your own agent](external.md)
 
 ## Start with an existing comparison
 
 Use Node.js 22.14 or newer. The release tarball includes both QuickJS packages.
 
 ```sh
-npm install -g https://github.com/sqa2022/agent-autotune/releases/download/v0.2.0/agent-autotune-0.2.0.tgz
+npm install -g https://github.com/sqa2022/agent-autotune/releases/download/v0.3.0/agent-autotune-0.3.0.tgz
 agent-autotune demo --recording credit4 --out example
 ```
 
@@ -128,7 +128,7 @@ This exposes `comparison`. Append `--project /work/app --file src/duration.js --
 Keep your two output directories and the task suite in a trusted build artifact. The comparison reads them locally and regrades both sides. It fails on a lost pass or execution error. Use `gate` instead if the decision is whether to adopt a policy.
 
 ```yaml
-- uses: sqa2022/agent-autotune@v0.2.0
+- uses: sqa2022/agent-autotune@v0.3.0
   with:
     mode: compare
     before: artifacts/stable

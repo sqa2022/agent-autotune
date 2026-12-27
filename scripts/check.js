@@ -9,6 +9,8 @@ import { audit, readEvolution, recordings } from '../src/proof.js'
 import { parse } from '../src/cli.js'
 import { scorecard } from './scorecard.js'
 import { page } from '../src/compare-report.js'
+import { budgetRun, inspectLog } from '../src/retry-budget.js'
+import { retryPage } from './retry-page.js'
 
 for (const dir of ['bin', 'src', 'scripts', 'test']) {
   for (const file of readdirSync(dir).filter((f) => f.endsWith('.js'))) {
@@ -128,3 +130,73 @@ for (const id of recordings) {
 }
 const report = readFileSync('docs/history.md', 'utf8').replaceAll('\r\n', '\n')
 assert.ok(report.includes(await scorecard()), 'Run node scripts/scorecard.js and update docs/history.md')
+
+const reference = readFileSync('docs/retries.md', 'utf8')
+const pct = (v) => v.toFixed(2) + '%'
+const fmt = (n) => n.toLocaleString('en-US')
+function checkRow(...cells) {
+  const row = '| ' + cells.join(' | ') + ' |'
+  assert.ok(reference.includes(row), 'Check retry results in docs/retries.md · ' + row)
+}
+const names = [
+  'Three identical errors in a row',
+  'Four attempts',
+  'Two identical errors from attempt four',
+  'Original loop',
+]
+for (const [i, target] of [90, 95, 98, 100].entries()) {
+  const { evaluation: x } = budgetRun({ retain: target })
+  checkRow(
+    target + '%',
+    names[i],
+    x.rescues - x.lost + '/' + x.rescues,
+    x.skipped,
+    fmt(x.saved),
+    pct(x.retrySavings),
+    pct(x.totalSavings),
+  )
+}
+const { limits, byModel, evaluation } = budgetRun({ retain: 95 })
+for (const m of limits)
+  checkRow(
+    m.cap ?? 5,
+    fmt(m.kept),
+    fmt(m.lost),
+    fmt(m.skipped),
+    fmt(m.saved),
+    pct(m.retrySavings),
+    pct(m.totalSavings),
+  )
+for (const m of byModel) {
+  const ids = evaluation.missed.filter((x) => x.model === m.model).map((x) => x.id.split('/')[1])
+  checkRow(
+    m.model,
+    m.rescues - m.lost + '/' + m.rescues,
+    fmt(m.saved),
+    pct(m.totalSavings),
+    ids.join(', ') || '—',
+  )
+}
+const { attempts } = inspectLog({ limit: 4 })
+assert.deepEqual(
+  attempts.slice(-2).map((a) => [a.tokens, a.passed]),
+  [
+    [392642, 36],
+    [384052, 9],
+  ],
+)
+const demo = retryPage()
+assert.doesNotMatch(demo, /@@[A-Z]+@@|<script [^>]*src=|[A-Z]:\\\\|\/Users\/|\/home\//)
+assert.ok(demo.includes("connect-src 'none'"))
+for (const split of ['humaneval', 'mbpp']) {
+  const rows = readFileSync('examples/retries/' + split + '.jsonl', 'utf8')
+    .trim()
+    .split('\n')
+    .map(JSON.parse)
+  for (const row of rows) {
+    assert.deepEqual(Object.keys(row), ['id', 'model', 'passed', 'steps'])
+    for (const step of row.steps)
+      assert.deepEqual(Object.keys(step), step.same ? ['event', 'tokens', 'same'] : ['event', 'tokens'])
+  }
+}
+console.log('Retry replay · 4 targets, 5 limits, 7 model rows and offline HTML checked')

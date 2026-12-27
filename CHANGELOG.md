@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- Replay one JSONL log in the [browser](https://sqa2022.github.io/agent-autotune/) or with `retries --limit 4`. Inspect lost passes and copy the results into a pull request.
+- Learn a stopping rule on one set of tasks and check each model on a second set. `--check` and the GitHub Action can block a change.
+- Record calls and apply a saved policy in JavaScript, TypeScript or Python. The recorders omit error text.
+- Include 1,148 HumanEval and 1,799 MBPP traces from [Johin Johny Arimbur’s experiments](https://github.com/Johin2/iterative-code-repair). The [results](docs/retries.md) cover four targets and five fixed limits.
+
 ## 0.2.0
 
 - Capture single-file JavaScript repairs from Git history. The three included suites cover 28 repositories.

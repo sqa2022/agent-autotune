@@ -21,10 +21,13 @@ import { readEvolution, audit, recordings, confirmTransfer, transferText } from 
 import { printRun, savePage } from './compare-report.js'
 import { suggest, savePatch } from './repair.js'
 import { serveMCP } from './mcp.js'
+import { budgetRun, budgetText, inspectLog, attemptText } from './retry-budget.js'
 
 const help = `Agent Autotune ${release}
 
 Usage
+  agent-autotune retries [LOG] --limit 4             Show what each attempt cost and solved
+  agent-autotune retries --retain 95                 Learn a stopping rule and test it on new tasks
   agent-autotune evolve --model NAME --budget 30m    Learn from failures on Git revisions
   agent-autotune mine [--project DIR]                List recently changed JS modules
   agent-autotune capture SPEC --out SUITE.json       Turn past commits into a task suite
@@ -52,7 +55,12 @@ Usage
 Options
   --host URL           Ollama on loopback (default $OLLAMA_HOST or 127.0.0.1:11434)
   --opencode PATH      OpenCode 1.x executable (default $OPENCODE_BIN or PATH)
-  --out DIR            Run directory (default .agent-autotune/<timestamp>)
+  --out PATH           Run directory or output file (see the command guide)
+  --train FILE         Training JSONL for retries (default HumanEval)
+  --test FILE          Held-out JSONL for retries (default MBPP)
+  --limit N            Inspect a fixed attempt limit (1–64, includes the first call)
+  --retain N           Keep at least N percent of retry successes in training (1–100)
+  --check              Exit 2 when any test model misses the target or saves no tokens
   --timeout 60s        Deadline per trial or direct probe
   --steps N            Model steps per task (2–12, default 6 for evolve, otherwise 5)
   --recipe NAME        Rerun the settings of a demo on a local model
@@ -106,6 +114,7 @@ const switches = [
   'verify',
   'fail-on-loss',
   'all',
+  'check',
 ]
 const options = Object.fromEntries(
   [
@@ -132,6 +141,10 @@ const options = Object.fromEntries(
     'file',
     'cases',
     'profiles',
+    'train',
+    'test',
+    'limit',
+    'retain',
     'pack',
     'project',
     'task',
@@ -144,6 +157,7 @@ options.version.short = 'v'
 const valid = {
   evolve:
     'agent model host opencode suite out timeout budget steps repeats generations width resume keep-edits text partial-credit reuse-search prior-suite recipe',
+  retries: 'train test retain out check limit model',
   mine: 'project',
   capture: 'project out',
   export: 'suite split task out',
@@ -196,18 +210,19 @@ export function parse(args) {
     cmd === 'compare'
       ? !input || rest.length !== 1
       : rest.length ||
-        [
-          'report',
-          'apply',
-          'cache',
-          'audit',
-          'stress',
-          'gate',
-          'fix',
-          'mcp',
-          'capture',
-          'grade',
-        ].includes(cmd) !== Boolean(input)
+        (cmd !== 'retries' &&
+          [
+            'report',
+            'apply',
+            'cache',
+            'audit',
+            'stress',
+            'gate',
+            'fix',
+            'mcp',
+            'capture',
+            'grade',
+          ].includes(cmd) !== Boolean(input))
   )
     throw Error(`Check the arguments for ${cmd}. See --help.`)
   if (v.all && (v.model || v.profile || v.recording))
@@ -322,6 +337,27 @@ export async function main(args) {
   if (cmd === 'help') {
     console.log(v.version ? release : help)
     return 0
+  }
+  if (cmd === 'retries') {
+    if (input !== undefined || v.limit !== undefined || v.model !== undefined) {
+      if (['train', 'test', 'check', 'retain', 'out'].some((k) => Object.hasOwn(v, k)))
+        throw Error('Inspect one log with --limit or fit a rule with --train and --test')
+      const result = inspectLog({
+        file: input,
+        limit: v.limit === undefined ? undefined : integer(v.limit, 1, 64, 'limit'),
+        model: v.model,
+      })
+      print(result, attemptText(result))
+      return 0
+    }
+    const result = budgetRun({
+      train: v.train,
+      test: v.test,
+      out: v.out,
+      retain: integer(v.retain ?? '90', 1, 100, 'retain'),
+    })
+    print(result, budgetText(result))
+    return (v.check || v.out) && !result.ok ? 2 : 0
   }
   if (cmd === 'mine') {
     const list = commits(v.project)

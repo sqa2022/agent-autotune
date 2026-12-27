@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: ['**']
+    branches-ignore: [gh-pages]
   pull_request:
   workflow_dispatch:
 
@@ -43,8 +43,20 @@ jobs:
         with:
           mode: audit
           run: runner4
-      - name: Pin the native client
-        run: npm install --prefix "$RUNNER_TEMP/client" --ignore-scripts --no-audit --no-fund opencode-linux-x64@1.19.6
+      - uses: ./
+        with:
+          mode: retries
+          before: examples/retries/humaneval.jsonl
+          run: examples/retries/mbpp.jsonl
+          retain: '95'
+      - name: Install test clients
+        run: npm install --prefix "$RUNNER_TEMP/client" --ignore-scripts --no-audit --no-fund opencode-linux-x64@1.19.6 playwright-core@1.66.1 typescript@5.9.3
+      - name: Exercise the offline page and check the SDK types
+        env:
+          NODE_PATH: ${{ runner.temp }}/client/node_modules
+        run: |
+          node scripts/check-page.js
+          node "$NODE_PATH/typescript/bin/tsc" --strict --noEmit --module nodenext --target es2022 scripts/retry-types.mts
       - uses: ./
         with:
           opencode-bin: ${{ runner.temp }}/client/node_modules/opencode-linux-x64/bin/opencode

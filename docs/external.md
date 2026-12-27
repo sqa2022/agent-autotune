@@ -63,7 +63,7 @@ agent-autotune grade candidate.jsonl --suite fresh --against baseline.jsonl
 A lost repair blocks the comparison even if another task improved. Both files must cover the entire requested split. The candidate must retain every previous pass, pass at least one task and have no flagged regressions. The comparison uses all available checks on each side. Without a baseline, the entire batch must pass. The command exits 0 on success, 2 on a failed check and 1 on invalid input.
 
 ```yaml
-- uses: sqa2022/agent-autotune@v0.2.0
+- uses: sqa2022/agent-autotune@v0.3.0
   with:
     mode: grade
     suite: fresh

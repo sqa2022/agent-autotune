@@ -1,18 +1,22 @@
 name: Agent Autotune
-description: Test OpenCode locally, regrade a repair comparison or block regressions between two saved runs.
+description: Test retry limits, check OpenCode or block regressions in a repair loop.
 inputs:
   mode:
-    description: Choose canary, audit, stress, grade, gate or compare.
+    description: Choose canary, retries, audit, stress, grade, gate or compare.
     required: false
     default: canary
   run:
-    description: Run directory, a built-in recording or a JSONL answer file for grade.
+    description: Run directory, recording, answer file, or held-out JSONL for retries.
     required: false
     default: ''
   before:
-    description: Earlier run for compare, the original run for a transfer gate or baseline answers for grade.
+    description: Earlier run, baseline answers, or training JSONL for retries.
     required: false
     default: ''
+  retain:
+    description: Minimum percentage of successes after a retry to keep.
+    required: false
+    default: '90'
   suite:
     description: Specify a captured task suite if using custom cases.
     required: false
@@ -38,6 +42,7 @@ runs:
         MODE: ${{ inputs.mode }}
         RUN_PATH: ${{ inputs.run }}
         PREVIOUS: ${{ inputs.before }}
+        RETAIN: ${{ inputs.retain }}
         SUITE: ${{ inputs.suite }}
         PRIOR_SUITE: ${{ inputs.prior-suite }}
       run: |
@@ -51,6 +56,13 @@ runs:
           exit 1
         fi
         case "$MODE" in
+          retries)
+            if [[ -z "$PREVIOUS" || "$PREVIOUS" == -* ]]; then
+              echo "Supply training traces with before." >&2
+              exit 1
+            fi
+            node "$cli" retries --train "$PREVIOUS" --test "$RUN_PATH" --retain "$RETAIN" --check
+            exit ;;
           grade|gate)
             baseline=()
             if [[ -n "$PREVIOUS" ]]; then baseline=(--against "$PREVIOUS"); fi
