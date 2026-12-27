@@ -3,7 +3,7 @@ import { engine } from './pack.js'
 
 // Take a reference to the serializer before evaluating the module. The grader
 // never sends expected values into QuickJS and starts a new heap for every call.
-export async function invokeExport(source, entry, args, files = {}) {
+export async function invokeExport(source, entry, args, files = {}, path = 'entry.js') {
   if (!source || Buffer.byteLength(source) > 64 * 1024) return { failure: 'missing-source' }
   const vm = (await engine).newContext()
   const deadline = performance.now() + 150
@@ -37,9 +37,7 @@ export async function invokeExport(source, entry, args, files = {}) {
     const code = common
       ? `(function(){const module={exports:{}}; const exports=module.exports;\n${source}\n;return module.exports})()`
       : source
-    const mod = keep(
-      vm.unwrapResult(vm.evalCode(code, 'entry.js', { type: common ? 'global' : 'module' })),
-    )
+    const mod = keep(vm.unwrapResult(vm.evalCode(code, path, { type: common ? 'global' : 'module' })))
     const fn = common ? mod : keep(vm.getProp(mod, entry))
     if (vm.typeof(fn) !== 'function') return { failure: 'missing-export' }
     const raw = keep(vm.newString(JSON.stringify(args)))
@@ -60,7 +58,7 @@ export async function assessFile(task, source, group) {
   const counts = [0, cases.length]
   let failure, message
   for (const [args, expected] of cases) {
-    const result = await invokeExport(source, task.entry, args, task.files)
+    const result = await invokeExport(source, task.entry, args, task.files, task.path)
     if (!result.failure && isDeepStrictEqual(result.value, expected)) {
       counts[0]++
     } else {

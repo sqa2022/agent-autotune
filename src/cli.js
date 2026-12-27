@@ -14,7 +14,8 @@ import { apply, undo } from './apply.js'
 import { html, emit, terminal, seconds } from './report.js'
 import { evolve } from './evolution.js'
 import { commits, captureAll, verifySuite, readJson } from './history.js'
-import { readEvolution, audit } from './proof.js'
+import { diffRuns, diffText } from './compare-runs.js'
+import { readEvolution, audit, recordings } from './proof.js'
 import { printRun, savePage } from './compare-report.js'
 import { suggest, savePatch } from './repair.js'
 import { serveMCP } from './mcp.js'
@@ -22,25 +23,26 @@ import { serveMCP } from './mcp.js'
 const help = `Agent Autotune ${release}
 
 Usage
-  agent-autotune evolve --model NAME --budget 30m   Learn from failures on Git revisions
-  agent-autotune mine [--project DIR]               List recently changed JS modules
-  agent-autotune capture SPEC --out SUITE.json      Turn past commits into a task suite
-  agent-autotune audit RUN                          Regrade saved edits without a model
-  agent-autotune gate RUN                           Check the result for CI
-  agent-autotune fix RUN --file JS --cases TESTS    Return a tested Git patch
-  agent-autotune mcp RUN                            Serve comparison tools over stdio
-  agent-autotune demo [--model NAME]             Replay a recorded run offline
-  agent-autotune canary                          Test the real client without a model
-  agent-autotune doctor                          Check OpenCode and list local models
-  agent-autotune check --model NAME              Verify a fresh file edit
-  agent-autotune check --model NAME --task ID    Reproduce one task
-  agent-autotune probe --model NAME              Test streamed tool calls directly
-  agent-autotune tune --model NAME --budget 20m  Search, then validate on fresh tasks
-  agent-autotune validate --pack FILE            Check a custom task pack
-  agent-autotune cache LOG                       Summarize Ollama prompt-cache timings
-  agent-autotune report RUN                      Rebuild an offline HTML report
-  agent-autotune apply RUN [--write]             Preview or add a local-tuned agent
-  agent-autotune undo [--write]                  Preview or remove an unchanged agent
+  agent-autotune evolve --model NAME --budget 30m    Learn from failures on Git revisions
+  agent-autotune mine [--project DIR]                List recently changed JS modules
+  agent-autotune capture SPEC --out SUITE.json       Turn past commits into a task suite
+  agent-autotune audit RUN                           Regrade saved edits without a model
+  agent-autotune compare OLD NEW                     List gains and regressions by task
+  agent-autotune gate RUN                            Check the result for CI
+  agent-autotune fix RUN --file JS --cases TESTS     Return a tested Git patch
+  agent-autotune mcp RUN                             Serve comparison tools over stdio
+  agent-autotune demo [--model NAME]                 Replay a recorded run offline
+  agent-autotune canary                              Test the real client without a model
+  agent-autotune doctor                              Check OpenCode and list local models
+  agent-autotune check --model NAME                  Verify a fresh file edit
+  agent-autotune check --model NAME --task ID        Reproduce one task
+  agent-autotune probe --model NAME                  Test streamed tool calls directly
+  agent-autotune tune --model NAME --budget 20m      Search, then validate on fresh tasks
+  agent-autotune validate --pack FILE                Check a custom task pack
+  agent-autotune cache LOG                           Summarize Ollama prompt-cache timings
+  agent-autotune report RUN                          Rebuild an offline HTML report
+  agent-autotune apply RUN [--write]                 Preview or add a local-tuned agent
+  agent-autotune undo [--write]                      Preview or remove an unchanged agent
 
 Options
   --host URL           Ollama on loopback (default $OLLAMA_HOST or 127.0.0.1:11434)
@@ -53,6 +55,11 @@ Options
   --generations N      Search rounds after the baseline (1–8, default 2)
   --width N            Proposals per search round (1–4, default 2)
   --keep-edits         Save generated source for local regrading and report diffs
+  --recording NAME     Offline demo (direct4, history4, history7 or instruct)
+  --from NAME          First arm for compare (baseline, manual or learned)
+  --to NAME            Second arm for compare (both default to learned)
+  --verify             Regrade both sides of compare or the input to gate
+  --fail-on-loss       Regrade before failing CI on a lost pass or execution error
   --file PATH          Project-relative module for fix or mcp
   --cases PATH         Local JSON file containing issue, entry, visible and hidden
   --repeats 2          Validation rounds per task (1–10)
@@ -60,9 +67,9 @@ Options
   --no-thinking        Request reasoning_effort=none for all arms
   --pack FILE          Set a JSON path, or use transfer for eight fresh tasks
   --profile NAME       Check one profile (default, concise, serial, rewrite or direct)
-  --resume             Continue an interrupted tune with the original --out
+  --resume             Continue an partial run with the original --out
   --full               Validate even if every search trial timed out
-  --project DIR        Project for apply and undo (default current directory)
+  --project DIR        Project or parent of Git checkouts (default current directory)
   --json               Print machine-readable output
   --help, --version
 
@@ -71,7 +78,18 @@ Try --model qwen3:1.7b or qwen3:4b for the original synthetic packs.
 Use demo --profile direct or rewrite for the other qwen3:1.7b runs.
 RUN is a run directory or its report.json. No settings change during a trial.`
 
-const switches = ['json', 'write', 'resume', 'full', 'no-thinking', 'help', 'version', 'keep-edits']
+const switches = [
+  'json',
+  'write',
+  'resume',
+  'full',
+  'no-thinking',
+  'help',
+  'version',
+  'keep-edits',
+  'verify',
+  'fail-on-loss',
+]
 const options = Object.fromEntries(
   [
     'host',
@@ -86,6 +104,9 @@ const options = Object.fromEntries(
     'suite',
     'generations',
     'width',
+    'recording',
+    'from',
+    'to',
     'file',
     'cases',
     'profiles',
@@ -104,12 +125,13 @@ const valid = {
   mine: 'project',
   capture: 'project out',
   audit: 'suite out',
-  gate: '',
+  gate: 'suite verify',
+  compare: 'suite from to verify fail-on-loss',
   fix: 'project file cases host opencode out',
   mcp: 'project file cases host opencode',
   doctor: 'host opencode',
   probe: 'model host timeout',
-  demo: 'out model profile',
+  demo: 'out model profile recording',
   canary: 'opencode timeout',
   check: 'model host opencode out timeout steps task pack profile no-thinking',
   tune: 'model host opencode out timeout steps profiles repeats budget pack resume full no-thinking',
@@ -146,9 +168,11 @@ export function parse(args) {
       throw Error(`--${k} does not apply to ${cmd}`)
   }
   if (
-    rest.length ||
-    ['report', 'apply', 'cache', 'audit', 'gate', 'fix', 'mcp', 'capture'].includes(cmd) !==
-      Boolean(input)
+    cmd === 'compare'
+      ? !input || rest.length !== 1
+      : rest.length ||
+        ['report', 'apply', 'cache', 'audit', 'gate', 'fix', 'mcp', 'capture'].includes(cmd) !==
+          Boolean(input)
   )
     throw Error(`Check the arguments for ${cmd}. See --help.`)
   if (['probe', 'tune', 'check', 'evolve'].includes(cmd) && !v.model)
@@ -156,6 +180,13 @@ export function parse(args) {
   if (['tune', 'evolve'].includes(cmd) && !v.budget)
     throw Error('Set a time limit, for example --budget 20m.')
   if (v.agent && !['opencode', 'ollama'].includes(v.agent)) throw Error('Use --agent opencode or ollama')
+  if (
+    v.recording !== undefined &&
+    (v.profile || v.model || (!recordings.has(v.recording) && v.recording !== 'instruct'))
+  )
+    throw Error('Use --recording direct4, history4, history7 or instruct on its own')
+  if ((cmd === 'compare' || cmd === 'gate') && v.suite && !v.verify && !v['fail-on-loss'])
+    throw Error('Use --verify to regrade a custom suite')
   if (cmd === 'capture' && !v.out) throw Error('Choose a suite file with --out')
   if (
     (cmd === 'fix' && (!v.file || !v.cases)) ||
@@ -176,6 +207,7 @@ export function parse(args) {
   return {
     cmd,
     input,
+    other: rest[0],
     v,
     settings: {
       mode: cmd,
@@ -203,7 +235,7 @@ export function parse(args) {
 }
 
 export async function main(args) {
-  const { cmd, v, input, settings: cfg } = parse(args)
+  const { cmd, v, input, other, settings: cfg } = parse(args)
   const print = (data, human) => console.log(v.json ? JSON.stringify(data) : human)
   const info = (line) => {
     if (!v.json) console.error(line)
@@ -257,13 +289,31 @@ export async function main(args) {
     )
     return result.patch ? 0 : 2
   }
+  if (cmd === 'compare') {
+    const left = readEvolution(input),
+      right = readEvolution(other)
+    const diff = diffRuns(left.data, right.data, v.from, v.to)
+    if (v.verify || v['fail-on-loss']) {
+      for (const run of [left, right]) await audit(run.data, run.dir, cfg.suite)
+      diff.verified = true
+    }
+    print(diff, diffText(diff))
+    return v['fail-on-loss'] && (diff.losses || diff.errors) ? 2 : 0
+  }
   if (cmd === 'gate' || cmd === 'audit') {
     const { data, dir } = readEvolution(input)
     if (cmd === 'gate') {
-      const ok = data.summary.qualified && !data.recording
+      if (v.verify) await audit(data, dir, cfg.suite)
+      const ok = data.summary.qualified && !data.recording && data.manifest.release === release
       print(
-        { ok, summary: data.summary },
-        (ok ? 'PASS' : 'HOLD') + ' · ' + (data.recording ? 'Recorded comparison' : data.summary.reason),
+        { ok, verified: !!v.verify, summary: data.summary },
+        (ok ? 'PASS' : 'HOLD') +
+          ' · ' +
+          (data.recording
+            ? 'Recorded comparison'
+            : data.manifest.release !== release
+              ? 'Run from a different release'
+              : data.summary.reason),
       )
       return ok ? 0 : 2
     }
@@ -295,15 +345,18 @@ export async function main(args) {
   if (cmd === 'report' || cmd === 'demo') {
     const demo = cmd === 'demo'
     const exampleHistory =
-      demo && !v.profile && [undefined, 'qwen3:4b-instruct', 'qwen2.5-coder:7b'].includes(v.model)
+      demo &&
+      v.recording !== 'instruct' &&
+      !v.profile &&
+      [undefined, 'qwen3:4b-instruct', 'qwen2.5-coder:7b'].includes(v.model)
     const modern =
       !demo &&
-      (['history4', 'history7'].includes(input) ||
+      (recordings.has(input) ||
         readJson(input.endsWith('.json') ? input : join(input, 'report.json')).manifest?.schema ===
           'agent-autotune/evolution-1')
     if (exampleHistory || modern) {
       const { data, dir } = readEvolution(
-        demo ? (v.model === 'qwen2.5-coder:7b' ? 'history7' : 'history4') : input,
+        demo ? (v.recording ?? (v.model === 'qwen2.5-coder:7b' ? 'history7' : 'history4')) : input,
       )
       const proof = demo || cfg.keepEdits ? await audit(data, dir, cfg.suite) : null
       const out = savePage(data, cfg.dir, proof, true)

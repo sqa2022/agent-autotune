@@ -19,7 +19,7 @@ jobs:
         include:
           - os: macos-15-intel
             node: 22
-          - os: macos-latest
+          - os: macos-15
             node: 24
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10

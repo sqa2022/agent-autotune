@@ -4,7 +4,16 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { bridge } from './wire.js'
 import { isolatedConfig, environment, runClient } from './opencode.js'
-import { brief, compile, instruction, policyFor, policyId, sizeOf } from './policy.js'
+import {
+  brief,
+  compile,
+  instruction,
+  policyFor,
+  policyId,
+  sizeOf,
+  attempt,
+  editFormat,
+} from './policy.js'
 import { edits, editSchema, numbered, patch, evaluatePublic } from './patch.js'
 import { assessFile } from './judge.js'
 import { sha } from './pack.js'
@@ -71,48 +80,58 @@ async function opencode({ task, host, binary, steps, model, policy, signal, debu
 // Direct structured generations provide a second runner and a control without
 // client dispatch. All strategies see the same issue, tests and source.
 async function direct({ task, host, steps, model, policy, signal, round }) {
-  const p = policyFor(policy, task)
-  const mode = p.mode === 'default' ? 'file' : p.mode === 'manual' ? 'exact' : p.mode
-  const format = editSchema(mode)
-  const problem =
-    brief(task) +
-    '\n' +
-    edits[mode].description +
-    '\n' +
-    instruction(p) +
-    '\nOriginal source:\n' +
-    (mode === 'range' ? numbered(task.source) : task.source)
+  const rule = policyFor(policy, task)
   const turns = [],
     tools = []
   let source = task.source,
     feedback = ''
   for (let step = 0; step < steps; step++) {
+    const p = attempt(rule, step)
+    const mode = editFormat(p)
+    const format = editSchema(mode)
+    const problem =
+      brief(task) +
+      '\n' +
+      edits[mode].description +
+      '\n' +
+      instruction(p) +
+      '\nOriginal source:\n' +
+      (mode === 'range' ? numbered(task.source) : task.source)
     const start = performance.now()
-    const response = await fetch(host + '/api/chat', {
-      signal,
-      redirect: 'error',
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        model,
-        stream: false,
-        format,
-        messages: [
-          {
-            role: 'system',
-            content:
-              'Repair the module. Return JSON matching the requested schema. Preserve unrelated behavior.',
-          },
-          { role: 'user', content: problem + feedback },
-        ],
-        options: { num_predict: 1536, temperature: 0.2, seed: round * 1009 + step },
-      }),
-    })
-    if (!response.ok) return { status: 'provider-error', turns, tools, source }
-    const reply = await response.json()
+    let reply
+    try {
+      const response = await fetch(host + '/api/chat', {
+        signal,
+        redirect: 'error',
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          model,
+          stream: false,
+          format,
+          messages: [
+            {
+              role: 'system',
+              content:
+                'Repair the module. Return JSON matching the requested schema. Preserve unrelated behavior.',
+            },
+            { role: 'user', content: problem + feedback },
+          ],
+          options: { num_predict: 1536, temperature: 0.2, seed: round * 1009 + step },
+        }),
+      })
+      if (!response.ok) return { status: 'provider-error', turns, tools, source }
+      reply = await response.json()
+    } catch (error) {
+      if (signal.aborted) return { source, turns, tools, status: 'timeout' }
+      if (error instanceof TypeError || error instanceof SyntaxError)
+        return { source, turns, tools, status: 'provider-error' }
+      throw error
+    }
     if (!reply.done || reply.error) return { status: 'provider-error', turns, tools, source }
     const tokens = reply.prompt_eval_count + reply.eval_count
     turns.push({
+      format: mode,
       tools: ['checks_change'],
       calls: ['checks_change'],
       received: step ? ['checks_change'] : [],
@@ -125,8 +144,13 @@ async function direct({ task, host, steps, model, policy, signal, round }) {
       source = patch(task.source, mode, JSON.parse(reply.message.content))
       tools.push({ tool: 'checks_change', ok: true })
       msg = await evaluatePublic(task, source)
-      if (!task.visible.length || msg.startsWith('All ')) break
+      if (!task.visible.length || msg.startsWith('All ')) {
+        turns.at(-1).outcome = 'public-pass'
+        break
+      }
+      turns.at(-1).outcome = 'public-failure'
     } catch (e) {
+      turns.at(-1).outcome = 'rejected'
       msg = e instanceof SyntaxError ? 'Invalid JSON. Use a shorter answer.' : e.message
       tools.push({ tool: 'checks_change', ok: false, cause: 'invalid-change' })
     }

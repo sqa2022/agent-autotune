@@ -174,8 +174,8 @@ export async function capture(spec, repo = '.') {
     for (const args of spec[group]) {
       if (!Array.isArray(args) || JSON.stringify(args).length > 4096)
         throw Error('Supply JSON arrays of arguments')
-      const a = await invokeExport(fixed, entry, args, files)
-      const b = await invokeExport(fixed, entry, args, files)
+      const a = await invokeExport(fixed, entry, args, files, path)
+      const b = await invokeExport(fixed, entry, args, files, path)
       if (a.failure || !isDeepStrictEqual(a, b))
         throw Error(
           'Fixed module failed or returned an unstable value: ' + (a.failure ?? 'nondeterministic'),

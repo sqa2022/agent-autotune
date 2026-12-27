@@ -1,8 +1,8 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { describe } from './policy.js'
+import { describe, cost } from './policy.js'
+import { failures, failureStage } from './comparison.js'
 import { verifyEvolution } from './evolution.js'
-import { cost } from './policy.js'
 import { unified } from './repair.js'
 import { save } from './experiment.js'
 
@@ -17,20 +17,54 @@ const count = (n) => (n == null ? '—' : n.toLocaleString('en-US'))
 const time = (n) => (n == null ? '—' : (n / 1000).toFixed(1) + ' s')
 const score = (s) => s.pass + ' / ' + s.n
 const signed = (n) => (n > 0 ? '+' : '') + n
-const title = ({ summary: s }) =>
-  !s.complete ? 'Run incomplete' : s.qualified ? 'Ready for a local trial' : 'Keep the default'
+const title = ({ summary: s, recording }) =>
+  !s.complete
+    ? 'Resume this run'
+    : s.qualified
+      ? recording
+        ? 'Passed the local gate'
+        : 'Ready for a local trial'
+      : 'Keep the default'
+const reason = (d) =>
+  !d.complete
+    ? 'Use the original command with --resume and the same output directory.'
+    : d.summary.reason
+const retest = (d) => d.selected?.mode === 'default'
+const client = (m) => (m.agent === 'opencode' ? 'OpenCode ' + m.client : 'Ollama ' + m.model.server)
+const lead = (d) => {
+  const x = d.summary.experiment
+  if (retest(d))
+    return 'Two runs of the default disagreed on ' + (x.wins + x.losses) + ' of ' + x.paired + ' pairs.'
+  return x.wins + ' gained, ' + x.losses + ' lost against the default in ' + x.paired + ' pairs.'
+}
+const armLabels = (d) => ['Default', 'Manual', retest(d) ? 'Retest' : 'Learned']
+const method = (d) => {
+  const desc =
+    d.manifest.agent === 'ollama'
+      ? 'The default rewrites the file. Manual replaces an exact substring.'
+      : 'The default uses the Build prompt. Manual asks for a minimal edit and a test run.'
+  return (
+    desc +
+    ' ' +
+    (retest(d)
+      ? 'Retest repeats the default.'
+      : d.selected
+        ? 'Search selected ' + describe(d.selected) + '.'
+        : 'Selection pending.')
+  )
+}
 const armNames = ['baseline', 'manual', 'learned']
-const labels = ['Default', 'Manual', 'Learned']
 const stats = (d) =>
   armNames.map((arm) => {
     const r = d.rows.filter((t) => t.arm === arm)
     return { ...cost(r), n: r.length }
   })
 export function printRun(d) {
+  const labels = armLabels(d)
   const s = d.summary
   const m = d.manifest
   const lines = [
-    (d.recording ? 'Recording  ' : '') + m.model.name + '   ' + m.agent + ' ' + m.client,
+    (d.recording ? 'Recording  ' : '') + m.model.name + '   ' + client(m),
     'Search     ' + s.search.n + ' trials, ' + time(s.search.ms) + '   ' + (s.choice ?? 'pending'),
     '',
     'Validation    Solved       Time         Tokens',
@@ -39,8 +73,12 @@ export function printRun(d) {
     lines.push(
       labels[i].padEnd(14) + score(row).padEnd(13) + time(row.ms).padEnd(13) + count(row.tokens),
     )
-  if (s.complete) lines.push(s.experiment.wins + ' gained   ' + s.experiment.losses + ' lost vs default')
-  lines.push('', title(d), s.reason)
+  if (s.complete) lines.push(lead(d))
+  for (const [i, arm] of armNames.entries()) {
+    const top = failures(d.rows.filter((r) => r.arm === arm))[0]
+    if (top) lines.push(labels[i].padEnd(14) + top.stage + ' · ' + top.n + ' misses')
+  }
+  lines.push('', method(d), title(d), reason(d))
   return lines.join('\n')
 }
 const mark = (r) =>
@@ -59,7 +97,7 @@ function diff(r, proof) {
       (s) =>
         `<span class="${s.startsWith('+') ? 'added' : s.startsWith('-') ? 'removed' : ''}">${esc(s)}</span>`,
     )
-    .join('\n')}</pre></details>`
+    .join('')}</pre></details>`
 }
 function trace(r, proof) {
   if (!r) return '<p>Pending</p>'
@@ -68,9 +106,9 @@ function trace(r, proof) {
  <p>${r.edited ? 'File changed' : 'File unchanged'}${r.failure ? ' · ' + esc(r.failure) : ''}</p>
  <p class="calls">${r.tools.map((t) => esc(t.tool) + (t.ok ? '' : ' (' + esc(t.cause ?? 'error') + ')')).join(' → ') || 'No tool executed'}</p>
  ${diff(r, proof)}
- <details class="turns"><summary>${r.turns.length} model turns</summary><ol>${r.turns.map((t) => `<li>${esc(t.received.join(', ') || '—')} → ${esc(t.calls.join(', ') || t.finish || '—')}<br>${count(t.tokens)} tokens · ${time(t.requestMs)}</li>`).join('')}</ol></details>`
+ <details class="turns"><summary>${r.turns.length} model turns</summary><ol>${r.turns.map((t) => `<li>${t.format ? esc(t.format) + ' → ' + esc(t.outcome ?? t.finish) : esc(t.received.join(', ') || '—') + ' → ' + esc(t.calls.join(', ') || t.finish || '—')}<br>${count(t.tokens)} tokens · ${time(t.requestMs)}</li>`).join('')}</ol></details>`
 }
-function taskView(id, group, proof) {
+function taskView(id, group, proof, labels) {
   const rounds = [...Map.groupBy(group, (r) => r.round).entries()].map(([round, rows]) => ({
     round,
     trials: armNames.map((k) => rows.find((r) => r.arm === k)),
@@ -87,14 +125,15 @@ function taskView(id, group, proof) {
     ({ trials: [a, , b] }) => a && b && a.status === 'pass' && b.status !== 'pass',
   )
   const task = proof?.tasks.get(id)
-  return `<details class="job" data-gained="${gained}" data-lost="${lost}" data-missed="${group.some((r) => r.arm === 'learned' && r.status !== 'pass')}">
+  return `<details class="job" data-failures="${esc([...new Set(group.map(failureStage).filter(Boolean))].join('|'))}" data-gained="${gained}" data-lost="${lost}" data-missed="${group.some((r) => r.arm === 'learned' && r.status !== 'pass')}">
  <summary class="grid row"><b>${esc(id)}</b>${armNames.map((_, i) => `<span>${rounds.map((r) => mark(r.trials[i])).join('')}</span>`).join('')}<b>${signed(delta)}</b></summary>
  ${task ? `<p class="issue">${esc(task.issue)}</p>` : ''}
- ${rounds.map(({ round, trials }) => `<section class="round"><h3>Round ${round}</h3><div class="triple">${trials.map((r, i) => `<article><h4>${labels[i]}${r ? ' / ' + esc(r.strategy) : ''}</h4>${trace(r, proof)}</article>`).join('')}</div></section>`).join('')}</details>`
+ ${rounds.map(({ round, trials }) => `<section class="round"><h3>Round ${round}</h3><div class="triple">${trials.map((r, i) => `<article><h4>${labels[i]}${r && i === 2 && r.strategy !== 'default' ? ' / ' + esc(r.strategy) : ''}</h4>${trace(r, proof)}</article>`).join('')}</div></section>`).join('')}</details>`
 }
 function outcome(d) {
   const x = d.summary.experiment
-  if (!d.complete) return 'Partial run'
+  if (!d.complete) return d.rows.length + ' trials saved'
+  if (retest(d)) return 'No policy change'
   if (x.wins === x.losses) return 'No net change'
   const diff = x.wins - x.losses
   return (
@@ -104,11 +143,23 @@ function outcome(d) {
     (Math.abs(diff) === 1 ? 'trial' : 'trials')
   )
 }
+function breakdown(d) {
+  const labels = armLabels(d)
+  const rows = d.rows.filter((r) => r.split === 'validation')
+  const all = failures(rows)
+  const perArm = armNames.map((arm) => failures(rows.filter((r) => r.arm === arm)))
+  if (!all.length) return ''
+  return `<section><h2>Where attempts failed</h2>
+ <p>Each miss counts once. Select a row to see the affected tasks across all three setups.</p>
+ <table class="breakdown"><thead><tr><th>Result</th>${labels.map((label) => `<th>${label}</th>`).join('')}<th>Time</th></tr></thead>
+ <tbody>${all.map(({ stage, ms }) => `<tr><th><button data-stage="${esc(stage)}">${esc(stage)}</button></th>${perArm.map((group, i) => `<td data-label="${labels[i]}">${group.find((g) => g.stage === stage)?.n ?? 0}</td>`).join('')}<td>${time(ms)}</td></tr>`).join('')}</tbody></table></section>`
+}
 function runCost(d) {
+  const labels = armLabels(d)
   const s = d.summary
   const display = stats(d)
-  return `<div class="scores">${display.map((r, i) => `<div class="measure"><b>${labels[i]}</b><div class="meter" aria-hidden="true"><i style="width:${(100 * r.pass) / (d.manifest.validation.length * d.manifest.repeats)}%"></i></div><strong>${score(r)}</strong></div>`).join('')}</div>
- <div class="overflow"><table><thead><tr><th>Setup</th><th>Timeouts</th><th>Time</th><th>Tokens</th><th>Time / pass</th><th>Tokens / pass</th></tr></thead>
+  return `<div class="scores">${display.map((r, i) => `<div class="measure"><b>${labels[i]}</b><div class="meter" aria-hidden="true"><i style="width:${(100 * r.pass) / Math.max(1, r.n)}%"></i></div><strong>${score(r)}</strong></div>`).join('')}</div>
+ <p class="setup">${esc(method(d))}</p><div class="overflow"><table class="usage"><thead><tr><th>Setup</th><th>Timeouts</th><th>Time</th><th>Tokens</th><th>Time / pass</th><th>Tokens / pass</th></tr></thead>
  <tbody>${display.map((r, i) => `<tr><th>${labels[i]}</th><td>${r.timeouts}</td><td>${time(r.ms)}</td><td>${count(r.tokens)}</td><td>${time(r.pass ? r.ms / r.pass : null)}</td><td>${count(r.pass && r.tokens ? Math.round(r.tokens / r.pass) : null)}</td></tr>`).join('')}</tbody></table></div>
  <p class="note">Cost per pass includes failed trials. Search took ${time(s.search.ms)} across ${s.search.n} attempts. A dash indicates incomplete usage or an undefined rate.</p>`
 }
@@ -132,6 +183,7 @@ function learner(d, proof) {
 export function page(data, proof) {
   const d = verifyEvolution(data)
   const { manifest: m, summary: s } = d
+  const labels = armLabels(d)
   const x = s.experiment
   const groups = Map.groupBy(
     d.rows.filter((r) => r.split === 'validation'),
@@ -143,18 +195,18 @@ export function page(data, proof) {
  <title>${esc(m.model.name)} · Agent Autotune</title><style>${asset('compare.css')}</style></head>
  <body><main>
  <header><b><svg width="32" height="30" viewBox="0 0 32 30" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M0 6H32M0 15H32M0 24H32M8 1V11M24 10V20M13 19V29"/></svg> Agent Autotune</b><span>${d.recording ? 'Recorded comparison' : 'Local comparison'} · v${esc(m.release)}</span></header>
- <div class="hero"><div><p>${esc(m.model.name)} · ${esc(m.model.quant)} · ${esc(m.agent)} ${esc(m.client)}</p><h1>${outcome(d)}</h1>
- <p>${x.wins} gained, ${x.losses} lost against the default in ${x.paired} pairs.</p></div><aside><h2>${title(d)}</h2><p>${esc(s.reason)}</p></aside></div>
+ <div class="hero"><div><p>${esc(m.model.name)} · ${esc(m.model.quant)} · ${esc(client(m))}</p><h1>${outcome(d)}</h1>
+ <p>${esc(lead(d))}</p></div><aside><h2>${title(d)}</h2><p>${esc(reason(d))}</p></aside></div>
  ${runCost(d)}
- <section><div class="bar"><h2>Validation</h2><div role="group" aria-label="Filter tasks">${['All', 'Gained', 'Lost', 'Missed'].map((label, i) => `<button type="button" aria-pressed="${!i}" data-filter="${label.toLowerCase()}">${label}</button>`).join('')}</div></div>
- <p>Open a task to compare each attempt. Net counts learned passes minus default passes.</p>
- <div class="grid key"><b>Task</b><b>Default</b><b>Manual</b><b>Learned</b><b>Net</b></div>
- ${[...groups].map(([id, group]) => taskView(id, group, proof)).join('')}
+ <section id="validation"><div class="bar"><h2>Validation</h2><div role="group" aria-label="Filter tasks">${['All', 'Gained', 'Lost', 'Missed'].map((label, i) => `<button type="button" aria-pressed="${!i}" data-filter="${label.toLowerCase()}">${label}</button>`).join('')}</div></div>
+ <p>Open a task to compare attempts. Net is the change from Default to ${labels[2]}.</p>
+ <p id="filter-result" role="status" hidden></p><div class="grid key"><b>Task</b><b>Default</b><b>Manual</b><b>${labels[2]}</b><b>Net</b></div>
+ ${[...groups].map(([id, group]) => taskView(id, group, proof, labels)).join('')}
  <p id="empty" ${groups.size ? 'hidden' : ''}>No tasks match.</p><p class="note">✓ Passed &nbsp; × Failed &nbsp; T Timed out &nbsp; · Pending</p>
  </section>
- <section><h2>Paired results</h2>
+ ${breakdown(d)}<section><h2>Paired results</h2>
  <p>Each family gets one vote based on the net change across rounds. The two-sided sign test excludes ties.</p>
- <div class="overflow"><table><thead><tr><th>Learned vs.</th><th>Pairs won / lost</th><th>Families up / down / tied</th><th>p</th></tr></thead><tbody>
+ <div class="overflow"><table class="paired"><thead><tr><th>${labels[2]} vs.</th><th>Pairs won / lost</th><th>Families up / down / tied</th><th>p</th></tr></thead><tbody>
  ${[x, s.reference].map((c, i) => `<tr><th>${labels[i]}</th><td>${c.wins} / ${c.losses}</td><td>${c.sign.positive} / ${c.sign.negative} / ${c.sign.tied}</td><td>${s.complete ? formatP(c.sign) : '—'}</td></tr>`).join('')}
  </tbody></table></div></section>
  ${learner(d, proof)}

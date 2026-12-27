@@ -8,8 +8,9 @@ import { sha } from './pack.js'
 import { assessFile } from './judge.js'
 import { policyFor } from './policy.js'
 
+export const recordings = new Set(['history4', 'history7', 'direct4'])
 export function evolutionFile(input) {
-  if (input === 'history4' || input === 'history7')
+  if (recordings.has(input))
     return fileURLToPath(new URL('../recordings/' + input + '/report.json', import.meta.url))
   return input.endsWith('.json') ? input : join(input, 'report.json')
 }
@@ -17,7 +18,7 @@ export function readEvolution(input) {
   const file = evolutionFile(input)
   const d = readJson(file)
   const data = verifyEvolution(d)
-  if ((input === 'history4' || input === 'history7') && !data.recording) throw Error('Invalid recording')
+  if (recordings.has(input) && !data.recording) throw Error('Invalid recording')
   return { data, dir: dirname(file) }
 }
 function checkSaved(dir, row) {

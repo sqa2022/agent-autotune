@@ -2,12 +2,39 @@ import { cost, describe, policyId, standard } from './policy.js'
 
 const passed = (r) => r.status === 'pass'
 const invalid = (r) => ['provider-error', 'client-error', 'unobserved', 'no-dispatch'].includes(r.status)
+// Report one terminal failure per attempt. Earlier rejected calls still appear
+// in the trace when a later edit reaches the grader.
+export function failureStage(r) {
+  if (r.status === 'pass') return null
+  if (r.status === 'timeout') return 'Timeout'
+  if (invalid(r)) return 'Execution error'
+  if (r.status === 'no-call') return 'No call'
+  if (!r.edited) {
+    if (r.tools?.some((t) => t.cause === 'text-mismatch')) return 'Text mismatch'
+    if (r.tools?.some((t) => t.cause === 'permission')) return 'Permission denied'
+    if (r.tools?.some((t) => !t.ok)) return 'Rejected call'
+    return 'No edit'
+  }
+  if (['load-error', 'missing-export', 'missing-source'].includes(r.failure)) return 'Broken module'
+  if (r.visible?.[0] !== r.visible?.[1]) return 'Public test'
+  return 'Hidden test'
+}
+export function failures(rows) {
+  const groups = Map.groupBy(
+    rows.filter((r) => !passed(r)),
+    failureStage,
+  )
+  return Array.from(groups, ([stage, items]) => ({ stage, n: items.length, ms: cost(items).ms })).sort(
+    (a, b) => b.n - a.n,
+  )
+}
 function stats(rows) {
   const values = cost(rows)
   const { pass, ms, tokens } = values
   return {
     n: rows.length,
     ...values,
+    failures: failures(rows),
     errors: rows.filter(invalid).length,
     edits: rows.filter((r) => r.edited).length,
     msPerPass: pass ? Math.round(ms / pass) : null,

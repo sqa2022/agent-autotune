@@ -17,6 +17,18 @@ const hints = {
 export function validatePolicy(p) {
   if (!p || typeof p !== 'object') throw Error('Missing policy')
   const modes = ['default', 'manual', 'file', 'exact', 'range']
+  if (p.mode === 'cascade') {
+    if (
+      Object.keys(p).length !== 2 ||
+      !Array.isArray(p.actions) ||
+      p.actions.length < 2 ||
+      p.actions.length > 3 ||
+      p.actions.some((a) => !['file', 'range', 'exact', 'default'].includes(a?.mode))
+    )
+      throw Error('Invalid fallback order')
+    for (const a of p.actions) validatePolicy(a)
+    return p
+  }
   if (p.mode === 'route') {
     if (
       !Number.isInteger(p.cut) ||
@@ -46,6 +58,8 @@ export function policyFor(policy, task) {
   return policy.mode === 'route' ? (sizeOf(task) <= policy.cut ? policy.small : policy.large) : policy
 }
 export function describe(p) {
+  if (p.mode === 'cascade')
+    return p.actions.map((a) => (a.mode === 'default' ? 'file' : a.mode)).join(' → ')
   if (p.mode === 'route')
     return '≤ ' + p.cut + ' bytes: ' + describe(p.small) + ' · larger: ' + describe(p.large)
   return [p.mode, ...(p.hints ?? [])].join(' + ')
@@ -57,6 +71,9 @@ export function brief(task) {
   return [
     task.issue,
     'Edit ' + task.path + '. Preserve its public API.',
+    ...Object.entries(task.files ?? {}).map(
+      ([name, contents]) => 'Read-only context ' + name + '\n' + contents + '\nEnd of context.',
+    ),
     ...task.visible.map(
       ([args, expected]) =>
         'Input ' + JSON.stringify(args) + ' should return ' + JSON.stringify(expected) + '.',
@@ -197,4 +214,42 @@ export function selectRule(entries) {
     if (score.pass > best.cost.pass) winner = rank([winner, combined])[0]
   }
   return winner.policy
+}
+
+// Prefer formats that solved cases the preceding stage could not complete.
+// Reaching the next stage depends only on failed public tests or invalid edits.
+export function cascades(entries, tried, width) {
+  const options = rank(entries.filter((e) => e.policy.mode !== 'cascade'))
+  if (options.length < 2) return []
+  const responses = []
+  for (const first of options) {
+    const actions = [first.policy]
+    let pending = first.rows.filter((r) => !r.edited || r.visible[0] < r.visible[1])
+    const used = new Set([editFormat(first.policy)])
+    while (pending.length && actions.length < 3) {
+      const ids = new Set(pending.map((r) => r.id))
+      const remaining = options.filter((c) => !used.has(editFormat(c.policy)))
+      if (!remaining.length) break
+      const [next] = rank(remaining.map((c) => ({ ...c, rows: c.rows.filter((r) => ids.has(r.id)) })))
+      actions.push(next.policy)
+      used.add(editFormat(next.policy))
+      pending = next.rows.filter((r) => !r.edited || r.visible[0] < r.visible[1])
+    }
+    if (actions.length < 2) continue
+    const policy = { mode: 'cascade', actions }
+    if (!tried.has(policyId(policy)))
+      responses.push({
+        policy,
+        derivedFrom: policyId(first.policy),
+        why: 'Retry public failures with a complementary format from search',
+        evidence: evidence(first.rows),
+      })
+  }
+  return responses.slice(0, width)
+}
+export function editFormat(p) {
+  return p.mode === 'default' ? 'file' : p.mode === 'manual' ? 'exact' : p.mode
+}
+export function attempt(policy, step) {
+  return policy.mode === 'cascade' ? policy.actions[Math.min(step, policy.actions.length - 1)] : policy
 }

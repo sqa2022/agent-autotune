@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 import { arch, platform } from 'node:os'
 import { release, save, readLedger, warmup, schedule } from './experiment.js'
-import { standard, manual, rank, propose, policyId, selectRule, describe } from './policy.js'
+import { standard, manual, rank, propose, policyId, selectRule, describe, cascades } from './policy.js'
 import { executeJob } from './engines.js'
 import { version } from './opencode.js'
 import { inventory } from './wire.js'
@@ -56,10 +56,14 @@ export function* plan(manifest) {
       generation === 0
         ? [{ policy: standard, why: 'Unmodified setup' }]
         : propose(parent.policy, parent.rows, tried, width)
+    if (manifest.agent === 'ollama' && generation >= 2) {
+      const next = cascades(entries, tried, width)
+      candidates.splice(0, candidates.length, ...next, ...candidates.slice(0, width - next.length))
+    }
     if (!candidates.length) break
     const batch = candidates.map((c) => ({
       ...c,
-      parent: generation ? policyId(parent.policy) : null,
+      parent: generation ? (c.derivedFrom ?? policyId(parent.policy)) : null,
       generation,
       rows: [],
     }))
@@ -164,6 +168,35 @@ function checkRow(job, r) {
     )
   )
     throw Error('Invalid trial data')
+  const chosen =
+    job.policy.mode === 'route'
+      ? t.bytes <= job.policy.cut
+        ? job.policy.small
+        : job.policy.large
+      : job.policy
+  const total =
+    r.turns.length && r.turns.every((turn) => Number.isSafeInteger(turn.tokens) && turn.tokens > 0)
+      ? r.turns.reduce((n, turn) => n + turn.tokens, 0)
+      : null
+  const failed = r.visible[0] !== t.visible || r.hidden[0] !== t.hidden
+  if (
+    r.tokens !== total ||
+    r.strategy !== chosen.mode ||
+    typeof r.edited !== 'boolean' ||
+    r.tools.some((x) => typeof x.ok !== 'boolean' || typeof x.tool !== 'string') ||
+    r.turns.some(
+      (x) =>
+        ![x.calls, x.received, x.tools].every(
+          (a) => Array.isArray(a) && a.every((k) => typeof k === 'string'),
+        ),
+    ) ||
+    r.edited !== (r.sourceHash !== t.source && r.sourceHash !== sha('')) ||
+    failed !== Boolean(r.failure) ||
+    (r.status === 'no-edit' && r.edited) ||
+    (r.status === 'failed-tests' && (!r.edited || !failed)) ||
+    (r.status === 'pass' && !r.turns.some((x) => x.calls.length))
+  )
+    throw Error('Inconsistent trial evidence')
   if (
     !/^[a-f0-9]{64}$/.test(r.sourceHash) ||
     (r.status === 'pass' &&

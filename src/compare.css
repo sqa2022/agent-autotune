@@ -412,3 +412,99 @@ footer {
     break-inside: avoid;
   }
 }
+.setup {
+  margin-top: 16px;
+}
+.breakdown button {
+  padding: 0;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  min-height: 28px;
+  text-align: left;
+  background: transparent;
+}
+.breakdown button:hover {
+  text-decoration-thickness: 2px;
+  box-shadow: none;
+}
+#filter-result {
+  font-weight: 650;
+}
+@media (max-width: 680px) {
+  table {
+    white-space: normal;
+  }
+  th,
+  td {
+    padding: 7px 4px;
+  }
+  .overflow {
+    overflow: visible;
+  }
+  .usage,
+  .paired,
+  .breakdown,
+  tbody,
+  tr {
+    display: block;
+  }
+  thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  tr {
+    margin-bottom: 12px;
+  }
+  tbody th {
+    background: #f5f5f2;
+    display: block;
+    padding: 7px 10px;
+  }
+  tbody td {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 5px 0;
+  }
+  td:before {
+    text-align: left;
+    color: var(--muted);
+  }
+  .usage td:nth-child(2):before {
+    content: 'Timeouts';
+  }
+  .usage td:nth-child(3):before {
+    content: 'Time';
+  }
+  .usage td:nth-child(4):before {
+    content: 'Tokens';
+  }
+  .usage td:nth-child(5):before {
+    content: 'Time / pass';
+  }
+  .usage td:nth-child(6):before {
+    content: 'Tokens / pass';
+  }
+  .paired td:nth-child(2):before {
+    content: 'Pairs won / lost';
+  }
+  .paired td:nth-child(3):before {
+    content: 'Families up / down / tied';
+  }
+  .paired td:nth-child(4):before {
+    content: 'p';
+  }
+  .breakdown td:before {
+    content: attr(data-label);
+  }
+  .breakdown td:last-child:before {
+    content: 'Time';
+  }
+  .breakdown button {
+    min-height: 38px;
+  }
+}

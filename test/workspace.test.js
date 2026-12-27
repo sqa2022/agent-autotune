@@ -85,3 +85,38 @@ test('structured runner retries an ambiguous patch without seeing the hidden inp
   assert.match(seen[1], /did not match/)
   assert.ok(!seen.join('').includes('958347'))
 })
+test('fallback changes mode after rejection, then stops at public success even for a private miss', async (t) => {
+  const seen = []
+  const app = createServer(async (req, res) => {
+    let body = ''
+    for await (const chunk of req) body += chunk
+    const json = JSON.parse(body)
+    seen.push(json)
+    const content = JSON.stringify(
+      seen.length === 1 ? { before: 'a+b', after: '3' } : { source: 'export default ()=>3' },
+    )
+    res.end(JSON.stringify({ done: true, prompt_eval_count: 8, eval_count: 5, message: { content } }))
+  })
+  t.after(() => app.close())
+  const { row } = await executeJob({
+    task,
+    host: await listen(app),
+    model: 'm',
+    agent: 'ollama',
+    steps: 3,
+    round: 1,
+    timeout: 10000,
+    policy: { mode: 'cascade', actions: [{ mode: 'exact' }, { mode: 'file' }] },
+  })
+  assert.deepEqual(
+    seen.map((r) => r.format.required),
+    [['before', 'after'], ['source']],
+  )
+  assert.equal(row.status, 'failed-tests')
+  assert.deepEqual(
+    row.turns.map((t) => t.outcome),
+    ['rejected', 'public-pass'],
+  )
+  assert.deepEqual(row.hidden, [0, 1])
+  assert.doesNotMatch(JSON.stringify(seen), /958347/)
+})
