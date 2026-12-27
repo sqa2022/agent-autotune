@@ -122,7 +122,7 @@ export async function listen(server) {
   return 'http://127.0.0.1:' + server.address().port
 }
 
-const known = new Set(['read', 'write', 'edit', 'checks_run', 'apply_patch', 'invalid'])
+const known = new Set(['read', 'write', 'edit', 'checks_run', 'checks_change', 'apply_patch', 'invalid'])
 export const safeTool = (s) => (known.has(s) ? s : 'other')
 
 // One reverse proxy per trial. Route only the pinned model and never forward

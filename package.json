@@ -1,6 +1,6 @@
 {
   "name": "agent-autotune",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Test OpenCode on your local Ollama model. Compare settings on fresh coding tasks and keep a reversible patch.",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",

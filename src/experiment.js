@@ -37,7 +37,7 @@ export function schedule(tasks, names, rounds) {
   return plan
 }
 
-async function warmup(host, model, signal) {
+export async function warmup(host, model, signal) {
   const start = performance.now()
   const response = await fetch(host + '/api/generate', {
     method: 'POST',

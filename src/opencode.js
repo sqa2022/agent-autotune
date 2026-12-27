@@ -52,7 +52,7 @@ export function version(binary) {
   }
 }
 
-function environment(root, config) {
+export function environment(root, config) {
   const env = {}
   for (const [key, value] of Object.entries(process.env)) {
     if (/^(path|systemroot|windir|pathext|comspec|programfiles(\(x86\))?|lang|lc_all|term)$/i.test(key))
@@ -85,7 +85,7 @@ function environment(root, config) {
   }
 }
 
-export function isolatedConfig(model, url, settings, steps, cwd) {
+export function isolatedConfig(model, url, settings, steps, cwd, workspace) {
   const only = (file) => {
     const suffix = join(basename(dirname(cwd)), 'work', file)
     return { ['*' + suffix]: 'allow', ['*' + suffix.replaceAll('\\', '/')]: 'allow' }
@@ -110,17 +110,23 @@ export function isolatedConfig(model, url, settings, steps, cwd) {
     compaction: { auto: false },
     permission: {
       '*': 'deny',
-      read: { '*': 'deny', ...only('source.js'), ...only('tests.json') },
-      edit: { '*': 'deny', ...only('source.js') },
+      read: {
+        '*': 'deny',
+        ...Object.assign({}, ...(workspace?.reads ?? ['source.js', 'tests.json']).map(only)),
+      },
+      edit: workspace?.managed ? 'deny' : { '*': 'deny', ...only(workspace?.target ?? 'source.js') },
+      ...(workspace?.managed && { checks_change: 'allow' }),
       checks_run: 'allow',
       external_directory: 'deny',
     },
-    mcp: { checks: { type: 'local', command: [process.execPath, mcp], enabled: true } },
+    mcp: {
+      checks: { type: 'local', command: [process.execPath, workspace?.server ?? mcp], enabled: true },
+    },
     agent: { title: { disable: true }, summary: { disable: true }, build: { steps, ...settings } },
   }
 }
 
-function runClient(binary, cwd, env, prompt, signal, debug) {
+export function runClient(binary, cwd, env, prompt, signal, debug) {
   const events = { tools: [], steps: 0, errors: 0, tokens: [], compactions: 0 }
   return new Promise((resolveRun, reject) => {
     const child = spawn(

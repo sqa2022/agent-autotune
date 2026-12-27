@@ -12,10 +12,23 @@ import { profile } from './profiles.js'
 import { readRecord } from './records.js'
 import { apply, undo } from './apply.js'
 import { html, emit, terminal, seconds } from './report.js'
+import { evolve } from './evolution.js'
+import { commits, captureAll, verifySuite, readJson } from './history.js'
+import { readEvolution, audit } from './proof.js'
+import { printRun, savePage } from './compare-report.js'
+import { suggest, savePatch } from './repair.js'
+import { serveMCP } from './mcp.js'
 
 const help = `Agent Autotune ${release}
 
 Usage
+  agent-autotune evolve --model NAME --budget 30m   Learn from failures on Git revisions
+  agent-autotune mine [--project DIR]               List recently changed JS modules
+  agent-autotune capture SPEC --out SUITE.json      Turn past commits into a task suite
+  agent-autotune audit RUN                          Regrade saved edits without a model
+  agent-autotune gate RUN                           Check the result for CI
+  agent-autotune fix RUN --file JS --cases TESTS    Return a tested Git patch
+  agent-autotune mcp RUN                            Serve comparison tools over stdio
   agent-autotune demo [--model NAME]             Replay a recorded run offline
   agent-autotune canary                          Test the real client without a model
   agent-autotune doctor                          Check OpenCode and list local models
@@ -34,7 +47,14 @@ Options
   --opencode PATH      OpenCode 1.x executable (default $OPENCODE_BIN or PATH)
   --out DIR            Run directory (default .agent-autotune/<timestamp>)
   --timeout 60s        Deadline per trial or direct probe
-  --steps 5            Maximum model steps per coding task (2–12)
+  --steps N            Model steps per task (2–12, default 6 for evolve, otherwise 5)
+  --agent NAME         opencode (default) or ollama for direct structured editing
+  --suite FILE         Captured JSON task suite (default history)
+  --generations N      Search rounds after the baseline (1–8, default 2)
+  --width N            Proposals per search round (1–4, default 2)
+  --keep-edits         Save generated source for local regrading and report diffs
+  --file PATH          Project-relative module for fix or mcp
+  --cases PATH         Local JSON file containing issue, entry, visible and hidden
   --repeats 2          Validation rounds per task (1–10)
   --profiles LIST      Choose concise, serial, rewrite or direct (default concise,serial)
   --no-thinking        Request reasoning_effort=none for all arms
@@ -46,11 +66,12 @@ Options
   --json               Print machine-readable output
   --help, --version
 
-For demo, pick qwen3:1.7b, qwen3:4b or qwen3:4b-instruct (default).
+Demo compares historical fixes with qwen3:4b-instruct or qwen2.5-coder:7b.
+Try --model qwen3:1.7b or qwen3:4b for the original synthetic packs.
 Use demo --profile direct or rewrite for the other qwen3:1.7b runs.
 RUN is a run directory or its report.json. No settings change during a trial.`
 
-const switches = ['json', 'write', 'resume', 'full', 'no-thinking', 'help', 'version']
+const switches = ['json', 'write', 'resume', 'full', 'no-thinking', 'help', 'version', 'keep-edits']
 const options = Object.fromEntries(
   [
     'host',
@@ -61,6 +82,12 @@ const options = Object.fromEntries(
     'budget',
     'steps',
     'repeats',
+    'agent',
+    'suite',
+    'generations',
+    'width',
+    'file',
+    'cases',
     'profiles',
     'pack',
     'project',
@@ -72,6 +99,14 @@ const options = Object.fromEntries(
 options.help.short = 'h'
 options.version.short = 'v'
 const valid = {
+  evolve:
+    'agent model host opencode suite out timeout budget steps repeats generations width resume keep-edits',
+  mine: 'project',
+  capture: 'project out',
+  audit: 'suite out',
+  gate: '',
+  fix: 'project file cases host opencode out',
+  mcp: 'project file cases host opencode',
   doctor: 'host opencode',
   probe: 'model host timeout',
   demo: 'out model profile',
@@ -80,7 +115,7 @@ const valid = {
   tune: 'model host opencode out timeout steps profiles repeats budget pack resume full no-thinking',
   apply: 'project write host opencode',
   undo: 'project write',
-  report: 'out',
+  report: 'out suite keep-edits',
   validate: 'pack',
   cache: '',
 }
@@ -110,11 +145,23 @@ export function parse(args) {
     if (k !== 'json' && !valid[cmd].split(' ').includes(k))
       throw Error(`--${k} does not apply to ${cmd}`)
   }
-  if (rest.length || ['report', 'apply', 'cache'].includes(cmd) !== Boolean(input))
+  if (
+    rest.length ||
+    ['report', 'apply', 'cache', 'audit', 'gate', 'fix', 'mcp', 'capture'].includes(cmd) !==
+      Boolean(input)
+  )
     throw Error(`Check the arguments for ${cmd}. See --help.`)
-  if (['probe', 'tune', 'check'].includes(cmd) && !v.model)
+  if (['probe', 'tune', 'check', 'evolve'].includes(cmd) && !v.model)
     throw Error('Choose an installed model with --model. Run doctor to list models.')
-  if (cmd === 'tune' && !v.budget) throw Error('Set a time limit, for example --budget 20m.')
+  if (['tune', 'evolve'].includes(cmd) && !v.budget)
+    throw Error('Set a time limit, for example --budget 20m.')
+  if (v.agent && !['opencode', 'ollama'].includes(v.agent)) throw Error('Use --agent opencode or ollama')
+  if (cmd === 'capture' && !v.out) throw Error('Choose a suite file with --out')
+  if (
+    (cmd === 'fix' && (!v.file || !v.cases)) ||
+    (cmd === 'mcp' && Boolean(v.file) !== Boolean(v.cases))
+  )
+    throw Error('Supply both --file and --cases')
   if (v.resume && !v.out) throw Error('Use --out with --resume.')
   const candidates = cmd === 'tune' ? (v.profiles ?? 'concise,serial').split(',') : []
   if (candidates.includes('default') || new Set(candidates).size !== candidates.length)
@@ -132,13 +179,18 @@ export function parse(args) {
     v,
     settings: {
       mode: cmd,
+      keepEdits: v['keep-edits'],
+      agent: v.agent ?? 'opencode',
+      suite: v.suite ?? 'history',
+      generations: integer(v.generations ?? '2', 1, 8, 'generations'),
+      width: integer(v.width ?? '2', 1, 4, 'width'),
       binary: resolveBinary(v.opencode),
       model: v.model,
       resume: v.resume,
       pack: v.pack,
       full: v.full,
       budget: v.budget ? duration(v.budget) : Math.min(86400000, timeout + 120000),
-      steps: integer(v.steps ?? '5', 2, 12, 'steps'),
+      steps: integer(v.steps ?? (cmd === 'evolve' ? '6' : '5'), 2, 12, 'steps'),
       repeats: integer(v.repeats ?? '2', 1, 10, 'repeats'),
       candidates,
       noThinking: v['no-thinking'],
@@ -160,6 +212,76 @@ export async function main(args) {
     console.log(v.version ? release : help)
     return 0
   }
+  if (cmd === 'mine') {
+    const list = commits(v.project)
+    print(
+      list,
+      list
+        .map((t) => t.fix.slice(0, 10) + '  ' + t.subject + '  [' + t.files.join(', ') + ']')
+        .join('\n') || 'No changed JavaScript modules in the last 40 matching commits.',
+    )
+    return 0
+  }
+  if (cmd === 'capture') {
+    const packet = await captureAll(readJson(input), v.project)
+    const suite = await verifySuite(packet)
+    writeFileSync(v.out, JSON.stringify(packet, null, 2) + '\n', { flag: 'wx', mode: 0o600 })
+    print(
+      { file: resolve(v.out), tasks: suite.tasks.length, hash: suite.hash },
+      suite.search.length + ' search · ' + suite.validation.length + ' validation · ' + resolve(v.out),
+    )
+    return 0
+  }
+  if (cmd === 'fix' || cmd === 'mcp') {
+    const opts = {
+      input,
+      file: v.file,
+      cases: v.cases,
+      project: v.project,
+      binary: cfg.binary,
+      host: localHost(v.host || process.env.OLLAMA_HOST || undefined),
+    }
+    if (cmd === 'mcp') {
+      await serveMCP(opts)
+      return 0
+    }
+    const result = await suggest(opts)
+    if (result.patch && v.out) savePatch(v.out, result.patch)
+    print(
+      result,
+      result.patch
+        ? v.out
+          ? 'Patch saved to ' + resolve(v.out)
+          : result.patch
+        : 'No verified patch · ' + result.row.status,
+    )
+    return result.patch ? 0 : 2
+  }
+  if (cmd === 'gate' || cmd === 'audit') {
+    const { data, dir } = readEvolution(input)
+    if (cmd === 'gate') {
+      const ok = data.summary.qualified && !data.recording
+      print(
+        { ok, summary: data.summary },
+        (ok ? 'PASS' : 'HOLD') + ' · ' + (data.recording ? 'Recorded comparison' : data.summary.reason),
+      )
+      return ok ? 0 : 2
+    }
+    const proof = await audit(data, dir, cfg.suite)
+    const report = v.out ? savePage(data, cfg.dir, proof, true) : null
+    const { graded, checks, edits } = proof.totals
+    print(
+      { ...proof.totals, complete: data.complete, report },
+      graded +
+        ' trials · ' +
+        edits +
+        ' edits · ' +
+        checks +
+        ' cases rechecked' +
+        (report ? '\nReport   ' + report : ''),
+    )
+    return data.complete ? 0 : 3
+  }
   if (cmd === 'cache') {
     const counters = await analyzeLog(input)
     print(counters, formatCache(counters))
@@ -172,6 +294,22 @@ export async function main(args) {
   }
   if (cmd === 'report' || cmd === 'demo') {
     const demo = cmd === 'demo'
+    const exampleHistory =
+      demo && !v.profile && [undefined, 'qwen3:4b-instruct', 'qwen2.5-coder:7b'].includes(v.model)
+    const modern =
+      !demo &&
+      (['history4', 'history7'].includes(input) ||
+        readJson(input.endsWith('.json') ? input : join(input, 'report.json')).manifest?.schema ===
+          'agent-autotune/evolution-1')
+    if (exampleHistory || modern) {
+      const { data, dir } = readEvolution(
+        demo ? (v.model === 'qwen2.5-coder:7b' ? 'history7' : 'history4') : input,
+      )
+      const proof = demo || cfg.keepEdits ? await audit(data, dir, cfg.suite) : null
+      const out = savePage(data, cfg.dir, proof, true)
+      print({ ...data, html: out }, printRun(data) + '\n\nReport   ' + out)
+      return 0
+    }
     const model = v.model ?? (v.profile ? 'qwen3:1.7b' : 'qwen3:4b-instruct')
     if (demo && !['qwen3:1.7b', 'qwen3:4b', 'qwen3:4b-instruct'].includes(model))
       throw Error('Recordings available for qwen3:1.7b, qwen3:4b and qwen3:4b-instruct.')
@@ -261,6 +399,13 @@ export async function main(args) {
   process.once('SIGINT', interrupt)
   process.once('SIGTERM', interrupt)
   try {
+    if (cmd === 'evolve') {
+      const data = await evolve({ ...cfg, host, signal: controller.signal, progress: info })
+      const proof = cfg.keepEdits ? await audit(data, cfg.dir, cfg.suite) : null
+      const out = savePage(data, cfg.dir, proof)
+      print({ ...data, html: out }, printRun(data) + '\n\nReport   ' + out)
+      return data.complete ? 0 : 3
+    }
     if (cmd === 'canary') {
       const opencode = version(cfg.binary)
       const checks = []
