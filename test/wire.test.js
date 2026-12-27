@@ -152,3 +152,25 @@ test('bridge pins the model, forwards the payload, strips headers and retains no
   assert.deepEqual(proxy.trace.turns[0].calls, ['read'])
   assert.ok(!JSON.stringify(proxy.trace).includes('private-payload'))
 })
+test('metadata reads reconnect after transport loss and never ignore a model or HTTP error', async (t) => {
+  let versions = 0,
+    tags = 0
+  const app = createServer((req, res) => {
+    if (req.url === '/api/version') {
+      versions++
+      if (versions === 1) return req.socket.destroy()
+      return res.end('{"version":"test"}')
+    }
+    tags++
+    if (tags === 1) return res.end('{"models":[{"name":"local","digest":"new"}]}')
+    res.writeHead(404)
+    res.end()
+  })
+  t.after(() => app.close())
+  const host = await listen(app)
+  assert.equal((await inventory(host, 'local')).digest, 'new')
+  assert.equal(versions, 2)
+  assert.equal(tags, 1)
+  await assert.rejects(inventory(host, 'local'), /HTTP 404/)
+  assert.equal(tags, 2)
+})

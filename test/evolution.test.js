@@ -14,6 +14,7 @@ import {
   attempt,
   policyId,
   selectRule,
+  partialScore,
   policyFor,
   evidence,
   propose,
@@ -307,4 +308,79 @@ test('interruption, immutable search selection, audit, gate, read-only MCP and t
   const hash = full.rows.find((r) => r.edited).sourceHash
   writeFileSync(join(opt.dir, 'edits', hash + '.txt'), 'edited after trial')
   await assert.rejects(audit(full, opt.dir, opt.suite), /digest/)
+})
+test('partial credit applies only with no solves and gives unchanged or unusable files zero', () => {
+  const changed = {
+    id: 'task',
+    bytes: 10,
+    edited: true,
+    status: 'failed-tests',
+    failure: 'unexpected-value',
+    split: 'search',
+    tools: [],
+    turns: [],
+    visible: [1, 1],
+    hidden: [1, 3],
+    tokens: 10,
+    ms: 7,
+  }
+  const noop = {
+    ...changed,
+    edited: false,
+    status: 'no-edit',
+    visible: [0, 1],
+    hidden: [3, 3],
+    tokens: 2,
+  }
+  assert.equal(partialScore([noop, changed]), 0.25)
+  assert.equal(
+    partialScore([
+      { ...changed, status: 'timeout' },
+      { ...changed, failure: 'load-error' },
+    ]),
+    0,
+  )
+  assert.throws(() => partialScore([{ ...changed, split: 'validation' }]), /search/)
+  const entries = [
+    { policy: standard, rows: [noop] },
+    { policy: { mode: 'code' }, rows: [changed] },
+  ]
+  assert.equal(selectRule(entries).mode, 'default')
+  assert.equal(selectRule(entries, true).mode, 'code')
+  entries[0].rows = [{ ...changed, status: 'pass', hidden: [3, 3], failure: null }]
+  assert.deepEqual(selectRule(entries, true), selectRule(entries))
+})
+test('reusing search verifies saved edits and runs every validation attempt afresh', async (t) => {
+  const { root, opt, calls } = await fixture(t)
+  const first = await evolve(opt)
+  const rows = first.rows.filter((r) => r.split === 'search')
+  const source = join(opt.dir, 'report.json')
+  first.rows.at(-1).status = 'unknown'
+  first.selected = { mode: 'bad' }
+  writeFileSync(source, JSON.stringify(first))
+  const next = { ...opt, dir: join(root, 'second'), reuseSearch: opt.dir, partialCredit: true }
+  const before = calls.length
+  const result = await evolve(next)
+  assert.equal(result.complete, true)
+  assert.match(result.manifest.reusedSearch, /^[0-9a-f]{64}$/)
+  assert.deepEqual(
+    result.rows.filter((r) => r.split === 'search'),
+    rows,
+  )
+  assert.equal(
+    calls.length - before,
+    result.rows.filter((r) => r.split === 'validation').reduce((n, r) => n + r.turns.length, 0),
+  )
+  assert.equal((await audit(result, next.dir, opt.suite)).totals.graded, result.rows.length)
+  assert.match(page(result), /regraded and reused/)
+  assert.deepEqual(await evolve({ ...next, reuseSearch: undefined, resume: true }), result)
+  const wrong = structuredClone(result)
+  wrong.rows[0].ms++
+  assert.throws(() => verifyEvolution(wrong), /Reused search/)
+  await assert.rejects(evolve({ ...next, dir: join(root, 'changed'), width: 1 }), /environment/)
+  writeFileSync(join(opt.dir, 'edits', rows.find((r) => r.edited).sourceHash + '.txt'), 'abc')
+  await assert.rejects(evolve({ ...next, dir: join(root, 'tampered') }), /digest/)
+  first.recording = true
+  writeFileSync(source, JSON.stringify(first))
+  await assert.rejects(evolve({ ...next, dir: join(root, 'recording') }), /local search/)
 })

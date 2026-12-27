@@ -122,7 +122,12 @@ export function printRun(d) {
   const m = d.manifest
   const lines = [
     (d.recording ? 'Recording  ' : '') + m.model.name + '   ' + client(m),
-    'Search     ' + s.search.n + ' trials, ' + time(s.search.ms) + '   ' + (s.choice ?? 'pending'),
+    (m.reusedSearch ? 'Reused     ' : 'Search     ') +
+      s.search.n +
+      ' trials, ' +
+      time(s.search.ms) +
+      '   ' +
+      (s.choice ?? 'pending'),
     '',
     'Validation    Solved       Time         Tokens',
   ]
@@ -242,17 +247,18 @@ function runCost(d) {
   return `<div class="scores">${display.map((r, i) => `<div class="measure"><b>${labels[i]}</b><div class="meter" aria-hidden="true"><i style="width:${(100 * r.pass) / Math.max(1, r.n)}%"></i></div><strong>${score(r)}</strong></div>`).join('')}</div>
  <p class="setup">${esc(method(d))}</p><div class="overflow"><table class="usage"><thead><tr><th>Setup</th><th>Timeouts</th><th>Time</th><th>Tokens</th><th>Time / pass</th><th>Tokens / pass</th></tr></thead>
  <tbody>${display.map((r, i) => `<tr><th>${labels[i]}</th><td>${r.timeouts}</td><td>${time(r.ms)}</td><td>${count(r.tokens)}</td><td>${time(r.pass ? r.ms / r.pass : null)}</td><td>${count(r.pass && r.tokens ? Math.round(r.tokens / r.pass) : null)}</td></tr>`).join('')}</tbody></table></div>
- <p class="note">Cost per pass includes failed trials. Search took ${time(s.search.ms)} across ${s.search.n} attempts. A dash indicates incomplete usage or an undefined rate.</p>`
+ <p class="note">Cost per pass includes failed trials. ${d.manifest.reusedSearch ? 'The original ' + s.search.n + ' search attempts were regraded and reused. Their original cost was ' + time(s.search.ms) + '.' : 'Search took ' + time(s.search.ms) + ' across ' + s.search.n + ' attempts.'} A dash indicates incomplete usage or an undefined rate.</p>`
 }
 function learner(d, proof) {
   const entries = d.lineage ?? []
   return `<section><h2>How the policy was selected</h2>
  <p>${esc(d.summary.choice ?? 'Search in progress')} · ${d.manifest.search.length} search tasks</p>
+ ${entries[0]?.partial != null ? '<p>No policy solved a search task. Each changed file earned the fraction of tests it passed. Unchanged files, broken modules and timed out attempts earned zero. Validation still requires every test.</p>' : ''}
  ${entries
    .map((entry) => {
      const rows = d.rows.filter((r) => r.arm === 'search' && r.policy === entry.id)
      const e = entry.evidence
-     return `<details class="step"><summary><span>Round ${entry.generation}</span><b>${esc(describe(entry.policy))}</b><span>${entry.cost.pass}/${rows.length} passed · ${time(entry.cost.ms)}</span></summary>
+     return `<details class="step"><summary><span>Round ${entry.generation}</span><b>${esc(describe(entry.policy))}</b><span>${entry.partial != null ? (100 * entry.partial).toFixed(1) + '% credit' : entry.cost.pass + '/' + rows.length + ' passed'} · ${time(entry.cost.ms)}</span></summary>
  <p>${esc(entry.why)}.</p>
  ${e ? `<p>Parent · ${esc(describe(entries.find((t) => t.id === entry.parent).policy))}. Across ${e.n} trials, ${e.denied} had denied reads, ${e.mismatch} failed edits, ${e.broken} broken modules and ${e.regression} hidden failures after public passes. Counts can overlap.</p>` : ''}
  ${rows.map((r) => `<details class="trial"><summary>${esc(r.id)} · ${esc(r.status)}</summary>${trace(r, proof)}</details>`).join('')}</details>`
@@ -299,6 +305,7 @@ export function page(data, proof) {
    Runtime: m.platform + ' · Node ' + m.node + ' · Ollama ' + m.model.server,
    'Model digest': m.model.digest,
    Suite: m.suite,
+   ...(m.reusedSearch && { 'Reused search': m.reusedSearch }),
    'Offline grading': proof
      ? proof.totals.checks + ' cases rechecked across ' + proof.totals.graded + ' trials'
      : 'Recorded counts only',

@@ -13,7 +13,7 @@ import { readRecord } from './records.js'
 import { apply, undo } from './apply.js'
 import { html, emit, terminal, seconds } from './report.js'
 import { evolve } from './evolution.js'
-import { commits, captureAll, verifySuite, readJson } from './history.js'
+import { commits, captureAll, verifySuite, readJson, builtinSuite } from './history.js'
 import { stress, stressText } from './stress.js'
 import { diffRuns, diffText } from './compare-runs.js'
 import { readEvolution, audit, recordings } from './proof.js'
@@ -52,13 +52,16 @@ Options
   --out DIR            Run directory (default .agent-autotune/<timestamp>)
   --timeout 60s        Deadline per trial or direct probe
   --steps N            Model steps per task (2–12, default 6 for evolve, otherwise 5)
+  --recipe NAME        Rerun the settings of a demo on a local model
   --agent NAME         opencode (default), ollama or auto to search both
   --suite FILE         history (default), runner or a captured JSON suite
   --generations N      Search rounds after the baseline (1–8, default 2)
   --width N            Proposals per search round (1–4, default 2)
+  --partial-credit     Rank changed files by checks passed if search has no solves
+  --reuse-search DIR   Regrade a prior local search and rerun validation
   --text               Try plain code on failed structured edits (--agent auto)
   --keep-edits         Save generated source for local regrading and report diffs
-  --recording NAME     Offline demo (text4, runner4, direct4, direct7, history4, history7 or instruct)
+  --recording NAME     Offline demo (credit4, text4, runner4, direct4, direct7, history4, history7 or instruct)
   --from NAME          First arm for compare (baseline, manual or learned)
   --to NAME            Second arm for compare (both default to learned)
   --verify             Regrade both sides of compare or the input to gate
@@ -91,6 +94,7 @@ const switches = [
   'version',
   'keep-edits',
   'text',
+  'partial-credit',
   'verify',
   'fail-on-loss',
 ]
@@ -109,6 +113,8 @@ const options = Object.fromEntries(
     'generations',
     'width',
     'recording',
+    'recipe',
+    'reuse-search',
     'from',
     'to',
     'file',
@@ -125,7 +131,7 @@ options.help.short = 'h'
 options.version.short = 'v'
 const valid = {
   evolve:
-    'agent model host opencode suite out timeout budget steps repeats generations width resume keep-edits text',
+    'agent model host opencode suite out timeout budget steps repeats generations width resume keep-edits text partial-credit reuse-search recipe',
   mine: 'project',
   capture: 'project out',
   audit: 'suite out',
@@ -181,6 +187,28 @@ export function parse(args) {
         ) !== Boolean(input)
   )
     throw Error(`Check the arguments for ${cmd}. See --help.`)
+  if (v.recipe !== undefined) {
+    if (!recordings.has(v.recipe)) throw Error('Choose a built-in historical recording for --recipe')
+    const { manifest: m } = readEvolution(v.recipe).data
+    // A recipe supplies parameters only. No saved scores, selected policy or
+    // source files from the original run are carried over.
+    const preset = {
+      agent: m.agent,
+      width: String(m.width),
+      generations: String(m.generations),
+      steps: String(m.steps),
+      timeout: m.timeout / 1000 + 's',
+      repeats: String(m.repeats),
+      text: m.text,
+      'partial-credit': m.partialCredit,
+    }
+    for (const [key, value] of Object.entries(preset)) {
+      if (Object.hasOwn(v, key)) throw Error('Use either --recipe or --' + key)
+      v[key] = value
+    }
+    v.suite ??= builtinSuite(m.suite)
+    v.model ??= m.model.name
+  }
   if (['probe', 'tune', 'check', 'evolve'].includes(cmd) && !v.model)
     throw Error('Choose an installed model with --model. Run doctor to list models.')
   if (['tune', 'evolve'].includes(cmd) && !v.budget)
@@ -194,7 +222,7 @@ export function parse(args) {
     (v.profile || v.model || (!recordings.has(v.recording) && v.recording !== 'instruct'))
   )
     throw Error(
-      'Use --recording text4, runner4, direct4, direct7, history4, history7 or instruct on its own',
+      'Use --recording credit4, text4, runner4, direct4, direct7, history4, history7 or instruct on its own',
     )
   if ((cmd === 'compare' || cmd === 'gate') && v.suite && !v.verify && !v['fail-on-loss'])
     throw Error('Use --verify to regrade a custom suite')
@@ -204,6 +232,7 @@ export function parse(args) {
     (cmd === 'mcp' && Boolean(v.file) !== Boolean(v.cases))
   )
     throw Error('Supply both --file and --cases')
+  if (v.resume && v['reuse-search']) throw Error('Resume without --reuse-search')
   if (v.resume && !v.out) throw Error('Use --out with --resume.')
   const candidates = cmd === 'tune' ? (v.profiles ?? 'concise,serial').split(',') : []
   if (candidates.includes('default') || new Set(candidates).size !== candidates.length)
@@ -224,6 +253,8 @@ export function parse(args) {
       mode: cmd,
       keepEdits: v['keep-edits'],
       text: v.text,
+      partialCredit: v['partial-credit'],
+      reuseSearch: v['reuse-search'],
       agent: v.agent ?? 'opencode',
       suite: v.suite ?? 'history',
       generations: integer(v.generations ?? '2', 1, 8, 'generations'),

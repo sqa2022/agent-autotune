@@ -11,6 +11,7 @@ import {
   propose,
   policyId,
   selectRule,
+  partialScore,
   describe,
   cascades,
 } from './policy.js'
@@ -48,6 +49,7 @@ export function identity(env, suite, opt) {
     search: suite.search.map(digest),
     validation: suite.validation.map(digest),
     ...(opt.text && { text: true }),
+    ...(opt.partialCredit && { partialCredit: true }),
     generations: opt.generations,
     width: opt.width,
     steps: opt.steps,
@@ -108,12 +110,15 @@ export function* plan(manifest) {
     entries.push(...batch)
     parent = rank(entries)[0]
   }
-  const selected = selectRule(entries)
+  const selected = selectRule(entries, manifest.partialCredit)
+  const fallback =
+    manifest.partialCredit && !entries.some((e) => e.rows.some((r) => r.status === 'pass'))
   const arms = { baseline: standard, manual, learned: selected }
   const lineage = entries.map(({ rows, ...rest }) => ({
     ...rest,
     id: policyId(rest.policy),
     cost: rank([{ rows }])[0].cost,
+    ...(fallback && { partial: partialScore(rows) }),
   }))
   yield { freeze: true, selected, lineage }
   for (const { task, name, round } of schedule(validation, Object.keys(arms), repeats)) {
@@ -124,6 +129,8 @@ export function* plan(manifest) {
 function checkManifest(m) {
   if (
     m?.schema !== 'agent-autotune/evolution-1' ||
+    (m.partialCredit !== undefined && m.partialCredit !== true) ||
+    (m.reusedSearch !== undefined && !/^[a-f0-9]{64}$/.test(m.reusedSearch)) ||
     (m.text !== undefined && (m.text !== true || m.agent !== 'auto' || m.generations < 2)) ||
     !['opencode', 'ollama', 'auto'].includes(m.agent) ||
     !/^[\w.-]+(?:\/[\w.-]+)*(?::[\w.-]+)?$/.test(m.model?.name) ||
@@ -245,6 +252,11 @@ function checkRow(job, r) {
 }
 function replay(manifest, rows, onFreeze = () => {}) {
   checkManifest(manifest)
+  if (
+    manifest.reusedSearch &&
+    sha(JSON.stringify(rows.filter((row) => row.split === 'search'))) !== manifest.reusedSearch
+  )
+    throw Error('Reused search digest mismatch')
   const iterator = plan(manifest)
   let current = iterator.next()
   let frozen = {}
@@ -259,6 +271,7 @@ function replay(manifest, rows, onFreeze = () => {}) {
     }
   }
   for (const row of rows) advance(row)
+  if (manifest.reusedSearch && !frozen.selected) throw Error('Reused search is incomplete')
   return {
     advance,
     get next() {
@@ -286,6 +299,37 @@ export function verifyEvolution(input) {
   return { ...result, summary: summary(result) }
 }
 
+// Only the frozen search prefix can cross into a new experiment. Regrade
+// all its final files, including failures, before choosing a new policy.
+async function reuseSearch(opt, manifest) {
+  const { audit } = await import('./proof.js')
+  const source = readJson(join(opt.reuseSearch, 'report.json'))
+  if (source.recording || !Array.isArray(source.rows))
+    throw Error('Reuse requires a local search with saved edits')
+  const settings = (m) => {
+    const env = { ...m }
+    delete env.partialCredit
+    delete env.reusedSearch
+    return env
+  }
+  if (!isDeepStrictEqual(settings(source.manifest), settings(manifest)))
+    throw Error('Source environment, task suite or budget settings changed')
+  const stop = source.rows.findIndex((r) => r.split !== 'search')
+  const rows = source.rows.slice(0, stop < 0 ? source.rows.length : stop)
+  const original = verifyEvolution({ manifest: source.manifest, rows })
+  if (!original.selected) throw Error('Source search is incomplete')
+  const { changes } = await audit(original, opt.reuseSearch, opt.suite)
+  const hash = sha(JSON.stringify(rows))
+  verifyEvolution({ manifest: { ...manifest, reusedSearch: hash }, rows })
+  if (opt.keepEdits && changes.size) {
+    const dest = join(opt.dir, 'edits')
+    mkdirSync(dest, { recursive: true, mode: 0o700 })
+    for (const [key, src] of changes)
+      writeFileSync(join(dest, key + '.txt'), src, { flag: 'wx', mode: 0o600 })
+  }
+  return { hash, rows }
+}
+
 export async function evolve(opt) {
   const { dir, host, signal, budget, progress = () => {} } = opt
   const suite = await loadSuite(opt.suite)
@@ -302,11 +346,23 @@ export async function evolve(opt) {
       ledger = join(dir, 'trials.jsonl'),
       freeze = join(dir, 'selection.json')
     if (opt.resume) {
-      if (!isDeepStrictEqual(manifest, readJson(meta)))
-        throw Error('Environment, task pack or settings changed')
+      if (opt.reuseSearch) throw Error('Resume the new run without --reuse-search')
+      const saved = readJson(meta)
+      if (saved.reusedSearch) manifest.reusedSearch = saved.reusedSearch
+      if (!isDeepStrictEqual(manifest, saved)) throw Error('Environment, task pack or settings changed')
     } else {
       if ([meta, ledger, freeze, join(dir, 'report.json')].some(existsSync))
         throw Error('Run already exists. Use --resume or a new directory.')
+      if (opt.reuseSearch) {
+        const prefix = await reuseSearch(opt, manifest)
+        manifest.reusedSearch = prefix.hash
+        save(ledger, prefix.rows.map((r) => JSON.stringify(r)).join('\n') + '\n')
+        progress(
+          'Regraded ' +
+            prefix.rows.length +
+            ' prior search trials. All validation trials will run again.',
+        )
+      }
       save(meta, JSON.stringify(manifest, null, 2) + '\n')
     }
     const rows = readLedger(ledger)

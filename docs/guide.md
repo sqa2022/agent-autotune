@@ -26,10 +26,10 @@ Install [Ollama](https://ollama.com/) and [OpenCode](https://opencode.ai/). Star
 ollama pull qwen3:4b-instruct
 agent-autotune doctor
 agent-autotune canary
-agent-autotune evolve --model qwen3:4b-instruct --agent auto --suite runner --steps 4 --timeout 45s --width 3 --repeats 2 --budget 60m --keep-edits --out trial-a
+agent-autotune evolve --recipe credit4 --budget 60m --keep-edits --out trial-a
 ```
 
-`doctor` checks both programs. `canary` tests the installed OpenCode client against a scripted local provider. The model is only needed for `evolve`. Use `--opencode` for a binary outside PATH or `--host` for another loopback Ollama port.
+`doctor` checks both programs. `canary` tests the installed OpenCode client against a scripted local provider. The model is only needed for `evolve`. A recipe copies the runner, task suite, model name and limits from a recording. Search and validation start from scratch. Use `--model` to substitute another installed model or `--suite` for your own tasks. Use `--opencode` for a binary outside PATH or `--host` for another loopback Ollama port.
 
 | Runner | Default | Manual | Search space |
 | --- | --- | --- | --- |
@@ -40,6 +40,20 @@ agent-autotune evolve --model qwen3:4b-instruct --agent auto --suite runner --st
 With `--text`, the `auto` runner can try fenced JavaScript or a literal block when a JSON edit is rejected or breaks the module on search. `auto` may choose different editors for small and large files. The cut point must improve the search pass count. [How search works](search.md)
 
 The time budget applies to this invocation. If the process reaches it mid-trial, that attempt is discarded. A per-trial timeout is a recorded miss. To continue, repeat your command with `--resume` and the same output directory. Keep `--keep-edits` on every invocation if you want a complete audit. If the machine loses power, check that the PID in `run.lock` has stopped before moving the stale lock aside.
+
+## Revisit a search
+
+If all policies score zero, the ordinary ranking prefers fewer timeouts and lower cost. That can favor an editor which never changed the file. `--partial-credit` gives a changed file the fraction of tests it passed. A no-op scores zero. The fallback applies only when no policy solved any search task. Validation still requires all tests to pass.
+
+To compare selection rules on exactly the same search attempts, keep the first directory and supply it to a new run.
+
+```sh
+agent-autotune evolve --recipe text4 --budget 60m --out ordinary --keep-edits
+agent-autotune evolve --recipe credit4 --budget 60m --out credit --reuse-search ordinary --keep-edits
+agent-autotune compare ordinary credit --verify
+```
+
+Reuse requires matching versions, model digest, platform, suite and trial settings. The runner grades the first run’s saved search edits again and stores the digest of those rows. It discards the old selection and runs all three validation arms again. If you need to resume the second command, replace `--reuse-search ordinary` with `--resume`.
 
 ## Read a local run
 

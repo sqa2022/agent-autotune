@@ -12,6 +12,8 @@ The decision has two parts. Search proposes edit formats, instructions and retry
 
 `auto` starts the first generation with a literal edit, numbered lines and a full file, up to the width limit. The native OpenCode default remains eligible. In `opencode` mode, proposed edit tools use the same public checker through MCP. In `ollama` mode, the model returns a JSON edit to the runner directly. Each generated change is applied to the original file.
 
+The optional [partial-credit rule](sparse-protocol.md) changes the final choice if every candidate has zero full solves. It leaves the proposal sequence unchanged. The [text experiment](format-protocol.md) adds a fenced code block and a plain search-and-replace edit after a formatting failure.
+
 The [planner](../src/evolution.js) writes `selection.json` before starting validation. Resuming reconstructs the schedule and policy from the existing rows. A mismatch stops the run. Replaying a report also recomputes the selection and ignores a stored summary.
 
 ## Validation

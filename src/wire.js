@@ -1,6 +1,7 @@
 import { createServer } from 'node:http'
 import { randomBytes } from 'node:crypto'
 import { once } from 'node:events'
+import { setTimeout as delay } from 'node:timers/promises'
 
 export function localHost(value = 'http://127.0.0.1:11434') {
   const url = new URL(value.includes('://') ? value : 'http://' + value)
@@ -20,14 +21,21 @@ export function localHost(value = 'http://127.0.0.1:11434') {
 
 export async function inventory(host, model) {
   const get = async (path) => {
-    let response
-    try {
-      response = await fetch(host + path, { redirect: 'error', signal: AbortSignal.timeout(5000) })
-    } catch {
-      throw Error(`Cannot reach Ollama at ${host}. Start ollama serve or set --host.`)
+    // An aborted generation can close a pooled connection just as we check
+    // the model digest. Only retry these read-only metadata requests.
+    for (let attempt = 0; ; attempt++) {
+      let response
+      try {
+        response = await fetch(host + path, { redirect: 'error', signal: AbortSignal.timeout(5000) })
+      } catch {
+        if (attempt >= 2)
+          throw Error(`Cannot reach Ollama at ${host}. Start ollama serve or set --host.`)
+        await delay(150 * (attempt + 1))
+        continue
+      }
+      if (!response.ok) throw Error(`Ollama ${path} returned HTTP ${response.status}`)
+      return response.json()
     }
-    if (!response.ok) throw Error(`Ollama ${path} returned HTTP ${response.status}`)
-    return response.json()
   }
   const [server, tags] = await Promise.all([get('/api/version'), get('/api/tags')])
   const models = tags.models

@@ -108,3 +108,30 @@ test('CLI validates new runner, recording and verification arguments', () => {
   assert.equal(opts.settings.timeout, 45000)
   assert.equal(parse(['compare', 'a', 'b', '--fail-on-loss']).other, 'b')
 })
+test('recipes start a fresh search with explicit limits and local model choice', () => {
+  const o = parse(['evolve', '--recipe', 'runner4', '--budget', '45m', '--model', 'other']).settings
+  assert.equal(o.agent, 'auto')
+  assert.equal(o.model, 'other')
+  assert.equal(o.suite, 'runner')
+  assert.equal(o.width, 3)
+  assert.equal(o.steps, 4)
+  assert.equal(o.timeout, 45000)
+  assert.equal(o.reuseSearch, undefined)
+  const q = parse([
+    'evolve',
+    '--recipe',
+    'history7',
+    '--suite',
+    'private.json',
+    '--budget',
+    '5m',
+  ]).settings
+  assert.equal(q.model, 'qwen2.5-coder:7b')
+  assert.equal(q.suite, 'private.json')
+  assert.throws(
+    () => parse(['evolve', '--recipe', 'history7', '--timeout', '30s', '--budget', '50m']),
+    /either/,
+  )
+  assert.throws(() => parse(['evolve', '--recipe', 'other', '--budget', '50m']), /recording/)
+  assert.throws(() => parse(['evolve', '--recipe', 'direct4']), /time limit/)
+})

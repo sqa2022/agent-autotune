@@ -9,7 +9,15 @@ import { assessFile } from './judge.js'
 import { stress } from './stress.js'
 import { policyFor } from './policy.js'
 
-export const recordings = new Set(['history4', 'history7', 'direct4', 'direct7', 'runner4', 'text4'])
+export const recordings = new Set([
+  'history4',
+  'history7',
+  'direct4',
+  'direct7',
+  'runner4',
+  'text4',
+  'credit4',
+])
 export function evolutionFile(input) {
   if (recordings.has(input))
     return fileURLToPath(new URL('../recordings/' + input + '/report.json', import.meta.url))

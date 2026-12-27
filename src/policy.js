@@ -193,9 +193,33 @@ export function rank(entries) {
       b.pass - a.pass || a.timeouts - b.timeouts || (tokens ? a.tokens - b.tokens : 0) || a.ms - b.ms,
   )
 }
-export function selectRule(entries) {
+// A no-op can pass most regression cases. It contributes no repair signal.
+// Leave the proposal sequence and all nonzero-solve comparisons unchanged.
+export function partialScore(rows) {
+  evidence(rows)
+  if (!rows.length) return 0
+  let total = 0
+  for (const r of rows) {
+    if (
+      !r.edited ||
+      !['pass', 'failed-tests'].includes(r.status) ||
+      ['missing-source', 'missing-export', 'load-error'].includes(r.failure)
+    )
+      continue
+    total += (r.visible[0] + r.hidden[0]) / (r.visible[1] + r.hidden[1])
+  }
+  return total / rows.length
+}
+export function selectRule(entries, partialCredit = false) {
   for (const e of entries) evidence(e.rows)
-  const best = rank(entries)[0]
+  const ranked = rank(entries)
+  const best = ranked[0]
+  if (partialCredit && !best.cost.pass) {
+    // Stable sort preserves the ordinary ranking for ties.
+    return ranked
+      .map((e) => ({ policy: e.policy, credit: partialScore(e.rows) }))
+      .sort((x, y) => y.credit - x.credit)[0].policy
+  }
   let winner = best
   const sorted = best.rows.map((r) => r.bytes).sort((a, b) => a - b)
   for (let i = 2; i <= sorted.length - 2; i++) {
