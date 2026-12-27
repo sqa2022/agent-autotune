@@ -1,0 +1,1271 @@
+{
+  "schema": "agent-autotune/suite-1",
+  "tasks": [
+    {
+      "id": "has-flag",
+      "family": "has-flag",
+      "split": "search",
+      "path": "index.js",
+      "entry": "commonjs",
+      "issue": "Resolve a bare single-letter flag as a short option only and a bare long name as a double-dash option only. Preserve explicit prefixes and the end-of-options marker.",
+      "source": "'use strict';\nmodule.exports = (flag, argv) => {\n\targv = argv || process.argv;\n\n\tconst terminatorPos = argv.indexOf('--');\n\tconst prefix = /^-{1,2}/.test(flag) ? '' : '--';\n\tlet pos = argv.indexOf(prefix + flag);\n\tpos = pos === -1 && prefix === '--' ? argv.indexOf('-' + flag) : pos;\n\n\treturn pos !== -1 && (terminatorPos === -1 ? true : pos < terminatorPos);\n};\n",
+      "files": {},
+      "origin": {
+        "parent": "94ca43d961868aedbe8181a65eb4e3b631315b6f",
+        "fix": "7e8ea8fbf135336ef174e658a9676e8e3ab467be",
+        "fixedHash": "dc0f89bdb136779f9ec062e0a2963a3ec89f45731eec9e8028907ae9f9e9034d",
+        "repository": "sindresorhus/has-flag"
+      },
+      "visible": [
+        [
+          [
+            "v",
+            [
+              "--v"
+            ]
+          ],
+          false
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "color",
+            [
+              "-color"
+            ]
+          ],
+          false
+        ],
+        [
+          [
+            "-all",
+            [
+              "-all"
+            ]
+          ],
+          true
+        ],
+        [
+          [
+            "x",
+            [
+              "-x"
+            ]
+          ],
+          true
+        ],
+        [
+          [
+            "verbose",
+            [
+              "--verbose"
+            ]
+          ],
+          true
+        ],
+        [
+          [
+            "help",
+            [
+              "--",
+              "--help"
+            ]
+          ],
+          false
+        ],
+        [
+          [
+            "--test",
+            [
+              "--test"
+            ]
+          ],
+          true
+        ],
+        [
+          [
+            "u",
+            [
+              "-u",
+              "--",
+              "-k"
+            ]
+          ],
+          true
+        ]
+      ]
+    },
+    {
+      "id": "array-move",
+      "family": "array-move",
+      "split": "search",
+      "path": "index.js",
+      "entry": "commonjs",
+      "issue": "Validate the source index before moving an item. Ignore out-of-range sources. A destination past the end appends the item. Preserve negative offsets.",
+      "source": "'use strict';\n\nconst arrayMoveMutate = (array, from, to) => {\n\tconst startIndex = to < 0 ? array.length + to : to;\n\n\tif (startIndex >= 0 && startIndex < array.length) {\n\t\tconst item = array.splice(from, 1)[0];\n\t\tarray.splice(startIndex, 0, item);\n\t}\n};\n\nconst arrayMove = (array, from, to) => {\n\tarray = [...array];\n\tarrayMoveMutate(array, from, to);\n\treturn array;\n};\n\nmodule.exports = arrayMove;\nmodule.exports.mutate = arrayMoveMutate;\n",
+      "files": {},
+      "origin": {
+        "parent": "ad75af1fb6dc1e74958bfbba3a85677050282a59",
+        "fix": "690f7d9e2c1e556fea44cf37c5f24113387e0590",
+        "fixedHash": "445b0059e37bebfcf441a12e5d119ee44338ec47b39638954df04dfc4a9a1147",
+        "repository": "sindresorhus/array-move"
+      },
+      "visible": [
+        [
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            5,
+            1
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            [
+              "a",
+              "b",
+              "c"
+            ],
+            0,
+            20
+          ],
+          [
+            "b",
+            "c",
+            "a"
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            -5,
+            0
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            -1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            0,
+            -2
+          ],
+          [
+            2,
+            3,
+            1,
+            4
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              2
+            ],
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            [],
+            1,
+            0
+          ],
+          []
+        ],
+        [
+          [
+            [
+              1,
+              2
+            ],
+            -2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "balanced-match",
+      "family": "balanced-match",
+      "split": "search",
+      "path": "index.js",
+      "entry": "commonjs",
+      "issue": "When the opening and closing delimiters are identical, return the first pair and the text between them. Keep nested parsing for distinct delimiters.",
+      "source": "'use strict';\nmodule.exports = balanced;\nfunction balanced(a, b, str) {\n  if (a instanceof RegExp) a = maybeMatch(a, str);\n  if (b instanceof RegExp) b = maybeMatch(b, str);\n\n  var r = range(a, b, str);\n\n  return r && {\n    start: r[0],\n    end: r[1],\n    pre: str.slice(0, r[0]),\n    body: str.slice(r[0] + a.length, r[1]),\n    post: str.slice(r[1] + b.length)\n  };\n}\n\nfunction maybeMatch(reg, str) {\n  var m = str.match(reg);\n  return m ? m[0] : null;\n}\n\nbalanced.range = range;\nfunction range(a, b, str) {\n  var begs, beg, left, right, result;\n  var ai = str.indexOf(a);\n  var bi = str.indexOf(b, ai + 1);\n  var i = ai;\n\n  if (ai >= 0 && bi > 0) {\n    begs = [];\n    left = str.length;\n\n    while (i >= 0 && !result) {\n      if (i == ai) {\n        begs.push(i);\n        ai = str.indexOf(a, i + 1);\n      } else if (begs.length == 1) {\n        result = [ begs.pop(), bi ];\n      } else {\n        beg = begs.pop();\n        if (beg < left) {\n          left = beg;\n          right = bi;\n        }\n\n        bi = str.indexOf(b, i + 1);\n      }\n\n      i = ai < bi && ai >= 0 ? ai : bi;\n    }\n\n    if (begs.length) {\n      result = [ left, right ];\n    }\n  }\n\n  return result;\n}\n",
+      "files": {},
+      "origin": {
+        "parent": "6b08b36beba0c7b1225900a282506bde8ac4d52e",
+        "fix": "a508f2cb510d0848684caba628355852384d85be",
+        "fixedHash": "06e4d0037715251cb3be2b2db063662f555b3538d9e30a9c517a54374d941cbc",
+        "repository": "juliangruber/balanced-match"
+      },
+      "visible": [
+        [
+          [
+            "\"",
+            "\"",
+            "left \"item\" right"
+          ],
+          {
+            "start": 5,
+            "end": 10,
+            "pre": "left ",
+            "body": "item",
+            "post": " right"
+          }
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "*",
+            "*",
+            "*word*"
+          ],
+          {
+            "start": 0,
+            "end": 5,
+            "pre": "",
+            "body": "word",
+            "post": ""
+          }
+        ],
+        [
+          [
+            "#",
+            "#",
+            "a#b#c#d#"
+          ],
+          {
+            "start": 1,
+            "end": 3,
+            "pre": "a",
+            "body": "b",
+            "post": "c#d#"
+          }
+        ],
+        [
+          [
+            "[",
+            "]",
+            "x[a[b]c]z"
+          ],
+          {
+            "start": 1,
+            "end": 7,
+            "pre": "x",
+            "body": "a[b]c",
+            "post": "z"
+          }
+        ],
+        [
+          [
+            "|",
+            "|",
+            "a||b"
+          ],
+          {
+            "start": 1,
+            "end": 2,
+            "pre": "a",
+            "body": "",
+            "post": "b"
+          }
+        ],
+        [
+          [
+            "(",
+            ")",
+            "(ok)"
+          ],
+          {
+            "start": 0,
+            "end": 3,
+            "pre": "",
+            "body": "ok",
+            "post": ""
+          }
+        ],
+        [
+          [
+            "{",
+            "}",
+            "a{b}c"
+          ],
+          {
+            "start": 1,
+            "end": 3,
+            "pre": "a",
+            "body": "b",
+            "post": "c"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "split-lines",
+      "family": "split-lines",
+      "split": "search",
+      "path": "index.js",
+      "entry": "commonjs",
+      "issue": "Add an optional preserveNewlines boolean. When true keep LF or CRLF on the preceding line. Preserve empty and trailing lines and leave the default behavior unchanged.",
+      "source": "'use strict';\nmodule.exports = function (str) {\n\tif (typeof str !== 'string') {\n\t\tthrow new TypeError('Expected a string');\n\t}\n\n\treturn str.split(/\\r?\\n/);\n};\n",
+      "files": {},
+      "origin": {
+        "parent": "553c1d2308c83eaa4cd1cf4c331513ffa4479beb",
+        "fix": "23ff0488986b117aed060e6392c7c0bc1d06c325",
+        "fixedHash": "9d2b3601f77645478dcecd929114956758d95012b10efaafef53547b0db5cc81",
+        "repository": "sindresorhus/split-lines"
+      },
+      "visible": [
+        [
+          [
+            "one\ntwo",
+            {
+              "preserveNewlines": true
+            }
+          ],
+          [
+            "one\n",
+            "two"
+          ]
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "A\r\nB\nC",
+            {
+              "preserveNewlines": true
+            }
+          ],
+          [
+            "A\r\n",
+            "B\n",
+            "C"
+          ]
+        ],
+        [
+          [
+            "\r\n",
+            {
+              "preserveNewlines": true
+            }
+          ],
+          [
+            "\r\n",
+            ""
+          ]
+        ],
+        [
+          [
+            "",
+            {
+              "preserveNewlines": true
+            }
+          ],
+          [
+            ""
+          ]
+        ],
+        [
+          [
+            "a\n\nb",
+            {
+              "preserveNewlines": true
+            }
+          ],
+          [
+            "a\n",
+            "\n",
+            "b"
+          ]
+        ],
+        [
+          [
+            "hi\r\n"
+          ],
+          [
+            "hi",
+            ""
+          ]
+        ],
+        [
+          [
+            "xy\nz",
+            {
+              "preserveNewlines": false
+            }
+          ],
+          [
+            "xy",
+            "z"
+          ]
+        ],
+        [
+          [
+            "a\n",
+            {
+              "preserveNewlines": true
+            }
+          ],
+          [
+            "a\n",
+            ""
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ms",
+      "family": "ms",
+      "split": "validation",
+      "path": "index.js",
+      "entry": "commonjs",
+      "issue": "Parsing a negative duration with two or more digits before the decimal point returns no result. Support the same fractional notation as positive durations. Keep existing formatting.",
+      "source": "/**\n * Helpers.\n */\n\nvar s = 1000;\nvar m = s * 60;\nvar h = m * 60;\nvar d = h * 24;\nvar w = d * 7;\nvar y = d * 365.25;\n\n/**\n * Parse or format the given `val`.\n *\n * Options:\n *\n *  - `long` verbose formatting [false]\n *\n * @param {String|Number} val\n * @param {Object} [options]\n * @throws {Error} throw an error if val is not a non-empty string or a number\n * @return {String|Number}\n * @api public\n */\n\nmodule.exports = function(val, options) {\n  options = options || {};\n  var type = typeof val;\n  if (type === 'string' && val.length > 0) {\n    return parse(val);\n  } else if (type === 'number' && isNaN(val) === false) {\n    return options.long ? fmtLong(val) : fmtShort(val);\n  }\n  throw new Error(\n    'val is not a non-empty string or a valid number. val=' +\n      JSON.stringify(val)\n  );\n};\n\n/**\n * Parse the given `str` and return milliseconds.\n *\n * @param {String} str\n * @return {Number}\n * @api private\n */\n\nfunction parse(str) {\n  str = String(str);\n  if (str.length > 100) {\n    return;\n  }\n  var match = /^((?:\\d+)?\\-?\\d?\\.?\\d+) *(milliseconds?|msecs?|ms|seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|weeks?|w|years?|yrs?|y)?$/i.exec(\n    str\n  );\n  if (!match) {\n    return;\n  }\n  var n = parseFloat(match[1]);\n  var type = (match[2] || 'ms').toLowerCase();\n  switch (type) {\n    case 'years':\n    case 'year':\n    case 'yrs':\n    case 'yr':\n    case 'y':\n      return n * y;\n    case 'weeks':\n    case 'week':\n    case 'w':\n      return n * w;\n    case 'days':\n    case 'day':\n    case 'd':\n      return n * d;\n    case 'hours':\n    case 'hour':\n    case 'hrs':\n    case 'hr':\n    case 'h':\n      return n * h;\n    case 'minutes':\n    case 'minute':\n    case 'mins':\n    case 'min':\n    case 'm':\n      return n * m;\n    case 'seconds':\n    case 'second':\n    case 'secs':\n    case 'sec':\n    case 's':\n      return n * s;\n    case 'milliseconds':\n    case 'millisecond':\n    case 'msecs':\n    case 'msec':\n    case 'ms':\n      return n;\n    default:\n      return undefined;\n  }\n}\n\n/**\n * Short format for `ms`.\n *\n * @param {Number} ms\n * @return {String}\n * @api private\n */\n\nfunction fmtShort(ms) {\n  var msAbs = Math.abs(ms);\n  if (msAbs >= d) {\n    return Math.round(ms / d) + 'd';\n  }\n  if (msAbs >= h) {\n    return Math.round(ms / h) + 'h';\n  }\n  if (msAbs >= m) {\n    return Math.round(ms / m) + 'm';\n  }\n  if (msAbs >= s) {\n    return Math.round(ms / s) + 's';\n  }\n  return ms + 'ms';\n}\n\n/**\n * Long format for `ms`.\n *\n * @param {Number} ms\n * @return {String}\n * @api private\n */\n\nfunction fmtLong(ms) {\n  var msAbs = Math.abs(ms);\n  if (msAbs >= d) {\n    return plural(ms, msAbs, d, 'day');\n  }\n  if (msAbs >= h) {\n    return plural(ms, msAbs, h, 'hour');\n  }\n  if (msAbs >= m) {\n    return plural(ms, msAbs, m, 'minute');\n  }\n  if (msAbs >= s) {\n    return plural(ms, msAbs, s, 'second');\n  }\n  return ms + ' ms';\n}\n\n/**\n * Pluralization helper.\n */\n\nfunction plural(ms, msAbs, n, name) {\n  var isPlural = msAbs >= n * 1.5;\n  return Math.round(ms / n) + ' ' + name + (isPlural ? 's' : '');\n}\n",
+      "files": {},
+      "origin": {
+        "parent": "fe0bae301a6c41f68a01595658a4f4f0dcba0e84",
+        "fix": "2669f23e99be0bb6b65d365151884de52434301c",
+        "fixedHash": "c7f636a83e981d670b06bc11dfd28d1524cea95473571f2ea2b4d2083717413b",
+        "repository": "vercel/ms"
+      },
+      "visible": [
+        [
+          [
+            "-12.5s"
+          ],
+          -12500
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "-123.25ms"
+          ],
+          -123.25
+        ],
+        [
+          [
+            "-30.5 min"
+          ],
+          -1830000
+        ],
+        [
+          [
+            "-100.75 hours"
+          ],
+          -362700000
+        ],
+        [
+          [
+            "-.5d"
+          ],
+          -43200000
+        ],
+        [
+          [
+            "7.5s"
+          ],
+          7500
+        ],
+        [
+          [
+            "1 week"
+          ],
+          604800000
+        ],
+        [
+          [
+            2000
+          ],
+          "2s"
+        ],
+        [
+          [
+            60000,
+            {
+              "long": true
+            }
+          ],
+          "1 minute"
+        ]
+      ]
+    },
+    {
+      "id": "escape-string-regexp",
+      "family": "escape-string-regexp",
+      "split": "validation",
+      "path": "index.js",
+      "entry": "commonjs",
+      "issue": "Return a literal hexadecimal escape with two digits for hyphen so the output also works in PCRE. Keep all other escaping rules.",
+      "source": "'use strict';\n\nmodule.exports = string => {\n\tif (typeof string !== 'string') {\n\t\tthrow new TypeError('Expected a string');\n\t}\n\n\t// Escape characters with special meaning either inside or outside character sets.\n\t// Use a simple backslash escape when it’s always valid, and a \\unnnn escape when the simpler form would be disallowed by Unicode patterns’ stricter grammar.\n\treturn string\n\t\t.replace(/[|\\\\{}()[\\]^$+*?.]/g, '\\\\$&')\n\t\t.replace(/-/g, '\\\\u002d');\n};\n",
+      "files": {},
+      "origin": {
+        "parent": "d248d827a72f75d7bafbe58097b9a5971c560df7",
+        "fix": "ec45c70e23ca2e4395498737dfe9c91d6d2d9a35",
+        "fixedHash": "d7170b45e3faf26da2fcb2b4a2fac19af142b44d2ec5ae7760700896749a5886",
+        "repository": "sindresorhus/escape-string-regexp"
+      },
+      "visible": [
+        [
+          [
+            "a-b"
+          ],
+          "a\\x2db"
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "x--z"
+          ],
+          "x\\x2d\\x2dz"
+        ],
+        [
+          [
+            "[a-z]"
+          ],
+          "\\[a\\x2dz\\]"
+        ],
+        [
+          [
+            "\\-"
+          ],
+          "\\\\\\x2d"
+        ],
+        [
+          [
+            ".^$+*?"
+          ],
+          "\\.\\^\\$\\+\\*\\?"
+        ],
+        [
+          [
+            "plain"
+          ],
+          "plain"
+        ],
+        [
+          [
+            ""
+          ],
+          ""
+        ],
+        [
+          [
+            "()|{}-"
+          ],
+          "\\(\\)\\|\\{\\}\\x2d"
+        ]
+      ]
+    },
+    {
+      "id": "slash",
+      "family": "slash",
+      "split": "validation",
+      "path": "index.js",
+      "entry": "default",
+      "issue": "Convert backslashes in non-ASCII paths too. Keep Windows extended-length paths untouched.",
+      "source": "export default function slash(path) {\n\tconst isExtendedLengthPath = /^\\\\\\\\\\?\\\\/.test(path);\n\tconst hasNonAscii = /[^\\u0000-\\u0080]+/.test(path); // eslint-disable-line no-control-regex\n\n\tif (isExtendedLengthPath || hasNonAscii) {\n\t\treturn path;\n\t}\n\n\treturn path.replace(/\\\\/g, '/');\n}\n",
+      "files": {},
+      "origin": {
+        "parent": "b5cdd12272f94cfc37c01ac9c2b4e22973e258e5",
+        "fix": "b83ed2a93fdeb869e603be76dc7fe8593554502c",
+        "fixedHash": "8b749b34e43dbb627908471eeaa4239f0a8fffec31465faaf1b0934ad4a20c77",
+        "repository": "sindresorhus/slash"
+      },
+      "visible": [
+        [
+          [
+            "D:\\café\\a"
+          ],
+          "D:/café/a"
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "日本語\\dir"
+          ],
+          "日本語/dir"
+        ],
+        [
+          [
+            "🚲\\bike\\"
+          ],
+          "🚲/bike/"
+        ],
+        [
+          [
+            "c:\\a\\b"
+          ],
+          "c:/a/b"
+        ],
+        [
+          [
+            "\\\\?\\C:\\foo\\bar"
+          ],
+          "\\\\?\\C:\\foo\\bar"
+        ],
+        [
+          [
+            "/no/change"
+          ],
+          "/no/change"
+        ],
+        [
+          [
+            "\\\\?\\disk\\ä"
+          ],
+          "\\\\?\\disk\\ä"
+        ],
+        [
+          [
+            "\\\\host\\資料\\v"
+          ],
+          "//host/資料/v"
+        ]
+      ]
+    },
+    {
+      "id": "normalize-path",
+      "family": "normalize-path",
+      "split": "validation",
+      "path": "index.js",
+      "entry": "commonjs",
+      "issue": "Keep a leading ./ when normalizing a relative import. Preserve slash conversion and the stripTrailing option.",
+      "source": "/*!\n * normalize-path <https://github.com/jonschlinkert/normalize-path>\n *\n * Copyright (c) 2014-2015, Jon Schlinkert.\n * Licensed under the MIT License\n */\n\nmodule.exports = function normalizePath(str, stripTrailing) {\n  if (typeof str !== 'string') {\n    throw new TypeError('expected a string');\n  }\n  str = str.replace(/[\\\\\\/]+/g, '/');\n  str = str.replace(/^\\.\\//, '');\n  if (stripTrailing !== false) {\n    str = str.replace(/\\/$/, '');\n  }\n  return str;\n};\n",
+      "files": {},
+      "origin": {
+        "parent": "5563c9c3a0dabf5648d7ec9c3cfbcca405a04276",
+        "fix": "e6e5d7dafcadd816df87a14021dab065a7d987fc",
+        "fixedHash": "d305d15d8dae3b887b39b417d6fe64d261d58cf42b04bcb7de03d67a359432fd",
+        "repository": "jonschlinkert/normalize-path"
+      },
+      "visible": [
+        [
+          [
+            "./src/main.js"
+          ],
+          "./src/main.js"
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            ".\\lib\\foo"
+          ],
+          "./lib/foo"
+        ],
+        [
+          [
+            ".//foo/"
+          ],
+          "./foo"
+        ],
+        [
+          [
+            "./foo/",
+            false
+          ],
+          "./foo/"
+        ],
+        [
+          [
+            "../lib/foo"
+          ],
+          "../lib/foo"
+        ],
+        [
+          [
+            "a\\\\b\\c/"
+          ],
+          "a/b/c"
+        ],
+        [
+          [
+            "a/b/",
+            false
+          ],
+          "a/b/"
+        ],
+        [
+          [
+            "/a/b/c"
+          ],
+          "/a/b/c"
+        ]
+      ]
+    },
+    {
+      "id": "decamelize",
+      "family": "decamelize",
+      "split": "validation",
+      "path": "index.js",
+      "entry": "default",
+      "issue": "The separator is data. Insert it literally even when it contains JavaScript replacement sequences, for both ordinary words and adjacent acronyms.",
+      "source": "const handlePreserveConsecutiveUppercase = (decamelized, separator) => {\n\t// Lowercase all single uppercase characters. As we\n\t// want to preserve uppercase sequences, we cannot\n\t// simply lowercase the separated string at the end.\n\t// `data_For_USACounties` → `data_for_USACounties`\n\tdecamelized = decamelized.replace(\n\t\t/((?<![\\p{Uppercase_Letter}\\d])[\\p{Uppercase_Letter}\\d](?![\\p{Uppercase_Letter}\\d]))/gu,\n\t\t$0 => $0.toLowerCase(),\n\t);\n\n\t// Remaining uppercase sequences will be separated from lowercase sequences.\n\t// `data_For_USACounties` → `data_for_USA_counties`\n\t// We anchor at the start of an uppercase run to avoid excessive backtracking on\n\t// long all-uppercase substrings followed by a non-lowercase character.\n\treturn decamelized.replace(\n\t\t/(?<!\\p{Uppercase_Letter})(\\p{Uppercase_Letter}+)(\\p{Uppercase_Letter}\\p{Lowercase_Letter}+)/gu,\n\t\t(_, $1, $2) => $1 + separator + $2.toLowerCase(),\n\t);\n};\n\nexport default function decamelize(\n\ttext,\n\t{\n\t\tseparator = '_',\n\t\tpreserveConsecutiveUppercase = false,\n\t} = {},\n) {\n\tif (!(typeof text === 'string' && typeof separator === 'string')) {\n\t\tthrow new TypeError(\n\t\t\t'The `text` and `separator` arguments should be of type `string`',\n\t\t);\n\t}\n\n\t// Checking the second character is done later on. Therefore process shorter strings here.\n\tif (text.length < 2) {\n\t\treturn preserveConsecutiveUppercase ? text : text.toLowerCase();\n\t}\n\n\tconst replacement = `$1${separator}$2`;\n\n\t// Split lowercase sequences followed by uppercase character.\n\t// `dataForUSACounties` → `data_For_USACounties`\n\t// `myURLstring → `my_URLstring`\n\tconst decamelized = text.replace(\n\t\t/([\\p{Lowercase_Letter}\\d])(\\p{Uppercase_Letter})/gu,\n\t\treplacement,\n\t);\n\n\tif (preserveConsecutiveUppercase) {\n\t\treturn handlePreserveConsecutiveUppercase(decamelized, separator);\n\t}\n\n\t// Split multiple uppercase characters followed by one or more lowercase characters.\n\t// `my_URLstring` → `my_ur_lstring`\n\treturn decamelized\n\t\t.replace(\n\t\t\t/(\\p{Uppercase_Letter})(\\p{Uppercase_Letter}\\p{Lowercase_Letter}+)/gu,\n\t\t\treplacement,\n\t\t)\n\t\t.toLowerCase();\n}\n",
+      "files": {},
+      "origin": {
+        "parent": "365e2e909c93c8a5e7c9398523290ba0b35a3a93",
+        "fix": "d8f982ac85d1313ce1b350e1f6c6d3a138f5d9ac",
+        "fixedHash": "41e813a4674690420f1b22af9b72ae43442e3dbcb27994d91a3a75be0d975319",
+        "repository": "sindresorhus/decamelize"
+      },
+      "visible": [
+        [
+          [
+            "redBlue",
+            {
+              "separator": "$&"
+            }
+          ],
+          "red$&blue"
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "helloWorld",
+            {
+              "separator": "$1"
+            }
+          ],
+          "hello$1world"
+        ],
+        [
+          [
+            "XMLReader",
+            {
+              "separator": "$$"
+            }
+          ],
+          "xml$$reader"
+        ],
+        [
+          [
+            "newTaskRunner",
+            {
+              "separator": "$2"
+            }
+          ],
+          "new$2task$2runner"
+        ],
+        [
+          [
+            "httpRequest"
+          ],
+          "http_request"
+        ],
+        [
+          [
+            "HTMLParser",
+            {
+              "separator": "::"
+            }
+          ],
+          "html::parser"
+        ],
+        [
+          [
+            "myURLPath",
+            {
+              "separator": "$&"
+            }
+          ],
+          "my$&url$&path"
+        ],
+        [
+          [
+            "abc"
+          ],
+          "abc"
+        ]
+      ]
+    },
+    {
+      "id": "replace-string",
+      "family": "replace-string",
+      "split": "validation",
+      "path": "index.js",
+      "entry": "commonjs",
+      "issue": "Support options.caseInsensitive in the search for matches. Preserve the original case of unmatched text, respect fromIndex and keep case-sensitive replacement as the default.",
+      "source": "'use strict';\n\nmodule.exports = (string, needle, replacement, options = {}) => {\n\tif (typeof string !== 'string') {\n\t\tthrow new TypeError(`Expected input to be a string, got ${typeof string}`);\n\t}\n\n\tif (!(typeof needle === 'string' && needle.length > 0) ||\n\t\t!(typeof replacement === 'string' || typeof replacement === 'function')) {\n\t\treturn string;\n\t}\n\n\tlet result = '';\n\tlet matchCount = 0;\n\tlet prevIndex = options.fromIndex > 0 ? options.fromIndex : 0;\n\n\tif (prevIndex > string.length) {\n\t\treturn string;\n\t}\n\n\twhile (true) { // eslint-disable-line no-constant-condition\n\t\tconst index = string.indexOf(needle, prevIndex);\n\n\t\tif (index === -1) {\n\t\t\tbreak;\n\t\t}\n\n\t\tmatchCount++;\n\n\t\tconst replaceStr = typeof replacement === 'string' ? replacement : replacement(needle, matchCount, string, index);\n\n\t\t// Get the initial part of the string on the first iteration\n\t\tconst beginSlice = matchCount === 1 ? 0 : prevIndex;\n\n\t\tresult += string.slice(beginSlice, index) + replaceStr;\n\n\t\tprevIndex = index + needle.length;\n\t}\n\n\tif (matchCount === 0) {\n\t\treturn string;\n\t}\n\n\treturn result + string.slice(prevIndex);\n};\n",
+      "files": {},
+      "origin": {
+        "parent": "7d1f1231def3a9a4ab5e3732351a48b0666719f5",
+        "fix": "4dd4f0b34ef06574439b33be90d3012ca8114532",
+        "fixedHash": "044362cc3147b6a35ec276b149e529d04b8332aac3535927bd54e6a42a0c612f",
+        "repository": "sindresorhus/replace-string"
+      },
+      "visible": [
+        [
+          [
+            "One TWO one",
+            "one",
+            "X",
+            {
+              "caseInsensitive": true
+            }
+          ],
+          "X TWO X"
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "ab AB Ab",
+            "AB",
+            "Q",
+            {
+              "caseInsensitive": true,
+              "fromIndex": 2
+            }
+          ],
+          "ab Q Q"
+        ],
+        [
+          [
+            "MiXeD",
+            "mixed",
+            "ok",
+            {
+              "caseInsensitive": true
+            }
+          ],
+          "ok"
+        ],
+        [
+          [
+            "Foo",
+            "f",
+            "x"
+          ],
+          "Foo"
+        ],
+        [
+          [
+            "AAaa",
+            "aa",
+            "!",
+            {
+              "caseInsensitive": true
+            }
+          ],
+          "!!"
+        ],
+        [
+          [
+            "red red",
+            "red",
+            "blue"
+          ],
+          "blue blue"
+        ],
+        [
+          [
+            "aa",
+            "bb",
+            "c"
+          ],
+          "aa"
+        ],
+        [
+          [
+            "FOO",
+            "foo",
+            "bar",
+            {
+              "caseInsensitive": false
+            }
+          ],
+          "FOO"
+        ]
+      ]
+    },
+    {
+      "id": "indent-string",
+      "family": "indent-string",
+      "split": "validation",
+      "path": "index.js",
+      "entry": "default",
+      "issue": "With includeEmptyLines enabled, keep each CRLF pair intact. Indent empty lines including a trailing empty line. Continue to treat a lone CR as a line separator.",
+      "source": "export default function indentString(string, count = 1, options = {}) {\n\tconst {\n\t\tindent = ' ',\n\t\tincludeEmptyLines = false,\n\t} = options;\n\n\tif (typeof string !== 'string') {\n\t\tthrow new TypeError(\n\t\t\t`Expected \\`input\\` to be a \\`string\\`, got \\`${typeof string}\\``,\n\t\t);\n\t}\n\n\tif (typeof count !== 'number') {\n\t\tthrow new TypeError(\n\t\t\t`Expected \\`count\\` to be a \\`number\\`, got \\`${typeof count}\\``,\n\t\t);\n\t}\n\n\tif (count < 0) {\n\t\tthrow new RangeError(\n\t\t\t`Expected \\`count\\` to be at least 0, got \\`${count}\\``,\n\t\t);\n\t}\n\n\tif (typeof indent !== 'string') {\n\t\tthrow new TypeError(\n\t\t\t`Expected \\`options.indent\\` to be a \\`string\\`, got \\`${typeof indent}\\``,\n\t\t);\n\t}\n\n\tif (count === 0) {\n\t\treturn string;\n\t}\n\n\tconst regex = includeEmptyLines ? /^/gmv : /^(?!\\s*$)/gmv;\n\n\t// The indent is a replacement string, so a `$` sequence in it expands as a pattern instead\n\t// of being inserted literally. That is the published behavior, so it stays.\n\t// eslint-disable-next-line unicorn/no-unsafe-string-replacement\n\treturn string.replace(regex, indent.repeat(count));\n}\n",
+      "files": {},
+      "origin": {
+        "parent": "5a32e48a3e9ec58866abb61767bd7dd39a42e8e8",
+        "fix": "55fb1b1da3a8f5d2cabf5de01f75a3e8f983fcb3",
+        "fixedHash": "68bfcdc2ff0a5741df3094064b726f5e35cf3cb55fc6b46500131501bc89d24e",
+        "repository": "sindresorhus/indent-string"
+      },
+      "visible": [
+        [
+          [
+            "left\r\nright",
+            1,
+            {
+              "includeEmptyLines": true
+            }
+          ],
+          " left\r\n right"
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "x\r\n\r\ny\r\n",
+            2,
+            {
+              "includeEmptyLines": true
+            }
+          ],
+          "  x\r\n  \r\n  y\r\n  "
+        ],
+        [
+          [
+            "\r\n",
+            1,
+            {
+              "includeEmptyLines": true
+            }
+          ],
+          " \r\n "
+        ],
+        [
+          [
+            "x\ry",
+            1,
+            {
+              "includeEmptyLines": true
+            }
+          ],
+          " x\r y"
+        ],
+        [
+          [
+            "x\ny\n",
+            1,
+            {
+              "includeEmptyLines": true
+            }
+          ],
+          " x\n y\n "
+        ],
+        [
+          [
+            "a\n\nb"
+          ],
+          " a\n\n b"
+        ],
+        [
+          [
+            "ab",
+            3
+          ],
+          "   ab"
+        ],
+        [
+          [
+            "q\r\nz",
+            1,
+            {
+              "includeEmptyLines": true,
+              "indent": "-"
+            }
+          ],
+          "-q\r\n-z"
+        ]
+      ]
+    },
+    {
+      "id": "detect-indent",
+      "family": "detect-indent",
+      "split": "validation",
+      "path": "index.js",
+      "entry": "default",
+      "issue": "Blank lines in a CRLF file distort the detected indentation. Return the same indent information as for the equivalent LF file.",
+      "source": "// Detect either spaces or tabs but not both to properly handle tabs for indentation and spaces for alignment\nconst INDENT_REGEX = /^(?:(?<space> )+|\\t+)/v;\n\nconst INDENT_TYPE_SPACE = 'space';\nconst INDENT_TYPE_TAB = 'tab';\n\n// Helper function to check if we should ignore single space patterns\nfunction shouldIgnoreSingleSpace(ignoreSingleSpaces, indentType, value) {\n\treturn ignoreSingleSpaces && indentType === INDENT_TYPE_SPACE && value === 1;\n}\n\n/**\nMake a Map that counts how many indents/unindents have occurred for a given size and how many lines follow a given indentation.\n\nThe key is a concatenation of the indentation type (s = space and t = tab) and the size of the indents/unindents.\n\n```\nindents = {\n\tt3: [1, 0],\n\tt4: [1, 5],\n\ts5: [1, 0],\n\ts12: [1, 0],\n}\n```\n\n@param {string} string - The text to scan for indents.\n@param {boolean} ignoreSingleSpaces - Whether to skip single-space indents and single-space changes, to avoid false positives from comment and value alignment.\n*/\nfunction makeIndentsMap(string, ignoreSingleSpaces) {\n\tconst indents = new Map();\n\n\t// Remember the size of previous line's indentation\n\tlet previousSize = 0;\n\tlet previousIndentType;\n\n\t// Indents key (indent type + size of the indents/unindents)\n\tlet key;\n\n\tfor (const line of string.split(/\\n/v)) {\n\t\tif (!line) {\n\t\t\t// Ignore empty lines\n\t\t\tcontinue;\n\t\t}\n\n\t\tconst matches = INDENT_REGEX.exec(line);\n\n\t\tif (matches === null) {\n\t\t\tpreviousSize = 0;\n\t\t\tpreviousIndentType = '';\n\t\t} else {\n\t\t\tconst indent = matches[0].length;\n\t\t\tconst indentType = matches.groups.space ? INDENT_TYPE_SPACE : INDENT_TYPE_TAB;\n\n\t\t\t// Ignore single space unless it's the only indent detected to prevent common false positives\n\t\t\tif (shouldIgnoreSingleSpace(ignoreSingleSpaces, indentType, indent)) {\n\t\t\t\tcontinue;\n\t\t\t}\n\n\t\t\tif (indentType !== previousIndentType) {\n\t\t\t\tpreviousSize = 0;\n\t\t\t}\n\n\t\t\tpreviousIndentType = indentType;\n\n\t\t\tlet use = 1;\n\t\t\tlet weight = 0;\n\n\t\t\tconst indentDifference = indent - previousSize;\n\t\t\tpreviousSize = indent;\n\n\t\t\t// Previous line has same indent?\n\t\t\tif (indentDifference === 0) {\n\t\t\t\t// Not a new \"use\" of the current indent:\n\t\t\t\tuse = 0;\n\t\t\t\t// But do add a bit to it for breaking ties:\n\t\t\t\tweight = 1;\n\t\t\t\t// We use the key from the previous loop\n\t\t\t} else {\n\t\t\t\tconst absoluteIndentDifference = Math.abs(indentDifference);\n\n\t\t\t\t// Ignore single space changes when ignoreSingleSpaces is true\n\t\t\t\t// This prevents common false positives from things like aligned comments\n\t\t\t\tif (shouldIgnoreSingleSpace(ignoreSingleSpaces, indentType, absoluteIndentDifference)) {\n\t\t\t\t\tcontinue;\n\t\t\t\t}\n\n\t\t\t\tkey = encodeIndentsKey(indentType, absoluteIndentDifference);\n\t\t\t}\n\n\t\t\t// Update the stats\n\t\t\tconst entry = indents.get(key);\n\t\t\tindents.set(key, entry === undefined ? [1, 0] : [entry[0] + use, entry[1] + weight]);\n\t\t}\n\t}\n\n\treturn indents;\n}\n\n// Encode the indent type and amount as a string (e.g. 's4') for use as a compound key in the indents Map.\nfunction encodeIndentsKey(indentType, indentAmount) {\n\tconst typeCharacter = indentType === INDENT_TYPE_SPACE ? 's' : 't';\n\treturn typeCharacter + String(indentAmount);\n}\n\n// Extract the indent type and amount from a key of the indents Map.\nfunction decodeIndentsKey(indentsKey) {\n\tconst type = indentsKey[0] === 's' ? INDENT_TYPE_SPACE : INDENT_TYPE_TAB;\n\n\tconst amount = Number(indentsKey.slice(1));\n\n\treturn {type, amount};\n}\n\n// Return the key (e.g. 's4') from the indents Map that represents the most common indent,\n// or return undefined if there are no indents.\nfunction getMostUsedKey(indents) {\n\tlet result;\n\tlet maxUsed = 0;\n\tlet maxWeight = 0;\n\n\tfor (const [key, [usedCount, weight]] of indents) {\n\t\tconst isBetterFit = usedCount > maxUsed || (usedCount === maxUsed && weight > maxWeight);\n\n\t\tif (!isBetterFit) {\n\t\t\tcontinue;\n\t\t}\n\n\t\tmaxUsed = usedCount;\n\t\tmaxWeight = weight;\n\t\tresult = key;\n\t}\n\n\treturn result;\n}\n\nfunction makeIndentString(type, amount) {\n\tconst indentCharacter = type === INDENT_TYPE_SPACE ? ' ' : '\\t';\n\treturn indentCharacter.repeat(amount);\n}\n\nexport default function detectIndent(string) {\n\tif (typeof string !== 'string') {\n\t\tthrow new TypeError('Expected a string');\n\t}\n\n\t// Identify indents while skipping single space indents to avoid common edge cases (e.g. code comments)\n\t// If no indents are identified, run again and include all indents for comprehensive detection\n\tlet indents = makeIndentsMap(string, true);\n\tif (indents.size === 0) {\n\t\tindents = makeIndentsMap(string, false);\n\t}\n\n\tconst keyOfMostUsedIndent = getMostUsedKey(indents);\n\n\tlet type;\n\tlet amount = 0;\n\tlet indent = '';\n\n\tif (keyOfMostUsedIndent !== undefined) {\n\t\t({type, amount} = decodeIndentsKey(keyOfMostUsedIndent));\n\t\tindent = makeIndentString(type, amount);\n\t}\n\n\treturn {\n\t\tamount,\n\t\ttype,\n\t\tindent,\n\t};\n}\n",
+      "files": {},
+      "origin": {
+        "parent": "75aebf28a4e19b9d444d684276cc71583b280e8e",
+        "fix": "9457327ac441e82732039451a894d453b316820d",
+        "fixedHash": "dd5b0aa288a38736b9691894844c827186164d3922165f467a695ab286cff5e6",
+        "repository": "sindresorhus/detect-indent"
+      },
+      "visible": [
+        [
+          [
+            "x {\r\n  if (\r\n    a\r\n\r\n    b\r\n\r\n    c\r\n\r\n    d\r\n\r\n    e\r\n  }\r\n}"
+          ],
+          {
+            "amount": 2,
+            "type": "space",
+            "indent": "  "
+          }
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "a\r\n  b\r\n    c\r\n\r\n    d\r\n\r\n    e\r\n\r\n    f\r\n\r\n    g\r\n  h\r\nz"
+          ],
+          {
+            "amount": 2,
+            "type": "space",
+            "indent": "  "
+          }
+        ],
+        [
+          [
+            "{\n    foo\n}"
+          ],
+          {
+            "amount": 4,
+            "type": "space",
+            "indent": "    "
+          }
+        ],
+        [
+          [
+            "main\r\n\tone\r\n\ttwo\r\n"
+          ],
+          {
+            "amount": 1,
+            "type": "tab",
+            "indent": "\t"
+          }
+        ],
+        [
+          [
+            "foo\n  bar\n    baz"
+          ],
+          {
+            "amount": 2,
+            "type": "space",
+            "indent": "  "
+          }
+        ],
+        [
+          [
+            "\n  hello\n    there\n  !"
+          ],
+          {
+            "amount": 2,
+            "type": "space",
+            "indent": "  "
+          }
+        ],
+        [
+          [
+            "if()\r\n  next\r\n    f\r\n\r\n    h\r\n\r\n    i\r\n\r\n    j\r\n\r\n    k\r\n  end"
+          ],
+          {
+            "amount": 2,
+            "type": "space",
+            "indent": "  "
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pretty-bytes",
+      "family": "pretty-bytes",
+      "split": "validation",
+      "path": "index.js",
+      "entry": "default",
+      "issue": "Apply the normal three-significant-digit rounding to byte amounts between zero and one, including negative values. Preserve explicit options and larger units.",
+      "source": "const BYTE_UNITS = [\n\t'B',\n\t'kB',\n\t'MB',\n\t'GB',\n\t'TB',\n\t'PB',\n\t'EB',\n\t'ZB',\n\t'YB',\n];\n\nconst BIBYTE_UNITS = [\n\t'B',\n\t'KiB',\n\t'MiB',\n\t'GiB',\n\t'TiB',\n\t'PiB',\n\t'EiB',\n\t'ZiB',\n\t'YiB',\n];\n\nconst BIT_UNITS = [\n\t'b',\n\t'kbit',\n\t'Mbit',\n\t'Gbit',\n\t'Tbit',\n\t'Pbit',\n\t'Ebit',\n\t'Zbit',\n\t'Ybit',\n];\n\nconst BIBIT_UNITS = [\n\t'b',\n\t'kibit',\n\t'Mibit',\n\t'Gibit',\n\t'Tibit',\n\t'Pibit',\n\t'Eibit',\n\t'Zibit',\n\t'Yibit',\n];\n\n/*\nFormats the given number using `Number#toLocaleString`.\n- If locale is a string, the value is expected to be a locale-key (for example: `de`).\n- If locale is true, the system default locale is used for translation.\n- If no value for locale is specified, the number is returned unmodified.\n*/\nconst toLocaleString = (number, locale, options) => {\n\tlet result = number;\n\tif (typeof locale === 'string' || Array.isArray(locale)) {\n\t\tresult = number.toLocaleString(locale, options);\n\t} else if (locale === true || options !== undefined) {\n\t\tresult = number.toLocaleString(undefined, options);\n\t}\n\n\treturn result;\n};\n\nconst log10 = numberOrBigInt => {\n\tif (typeof numberOrBigInt === 'number') {\n\t\treturn Math.log10(numberOrBigInt);\n\t}\n\n\tconst string = numberOrBigInt.toString(10);\n\n\treturn string.length + Math.log10(`0.${string.slice(0, 15)}`);\n};\n\nconst log = numberOrBigInt => {\n\tif (typeof numberOrBigInt === 'number') {\n\t\treturn Math.log(numberOrBigInt);\n\t}\n\n\treturn log10(numberOrBigInt) * Math.log(10);\n};\n\nconst divide = (numberOrBigInt, divisor) => {\n\tif (typeof numberOrBigInt === 'number') {\n\t\treturn numberOrBigInt / divisor;\n\t}\n\n\tconst integerPart = numberOrBigInt / BigInt(divisor);\n\tconst remainder = numberOrBigInt % BigInt(divisor);\n\treturn Number(integerPart) + (Number(remainder) / divisor);\n};\n\nconst applyFixedWidth = (result, fixedWidth) => {\n\tif (fixedWidth === undefined) {\n\t\treturn result;\n\t}\n\n\tif (typeof fixedWidth !== 'number' || !Number.isSafeInteger(fixedWidth) || fixedWidth < 0) {\n\t\tthrow new TypeError(`Expected fixedWidth to be a non-negative integer, got ${typeof fixedWidth}: ${fixedWidth}`);\n\t}\n\n\tif (fixedWidth === 0) {\n\t\treturn result;\n\t}\n\n\treturn result.length < fixedWidth ? result.padStart(fixedWidth, ' ') : result;\n};\n\nconst buildLocaleOptions = options => {\n\tconst {minimumFractionDigits, maximumFractionDigits} = options;\n\n\tif (minimumFractionDigits === undefined && maximumFractionDigits === undefined) {\n\t\treturn undefined;\n\t}\n\n\treturn {\n\t\t...(minimumFractionDigits !== undefined && {minimumFractionDigits}),\n\t\t...(maximumFractionDigits !== undefined && {maximumFractionDigits}),\n\t\troundingMode: 'trunc',\n\t};\n};\n\nexport default function prettyBytes(number, options) {\n\tif (typeof number !== 'bigint' && !Number.isFinite(number)) {\n\t\tthrow new TypeError(`Expected a finite number, got ${typeof number}: ${number}`);\n\t}\n\n\toptions = {\n\t\tbits: false,\n\t\tbinary: false,\n\t\tspace: true,\n\t\tnonBreakingSpace: false,\n\t\t...options,\n\t};\n\n\tconst UNITS = options.bits\n\t\t? (options.binary ? BIBIT_UNITS : BIT_UNITS)\n\t\t: (options.binary ? BIBYTE_UNITS : BYTE_UNITS);\n\n\tconst separator = options.space ? (options.nonBreakingSpace ? '\\u00A0' : ' ') : '';\n\n\t// Handle signed zero case\n\tconst isZero = typeof number === 'number' ? number === 0 : number === 0n;\n\tif (options.signed && isZero) {\n\t\tconst result = ` 0${separator}${UNITS[0]}`;\n\t\treturn applyFixedWidth(result, options.fixedWidth);\n\t}\n\n\tconst isNegative = number < 0;\n\tconst prefix = isNegative ? '-' : (options.signed ? '+' : '');\n\n\tif (isNegative) {\n\t\tnumber = -number;\n\t}\n\n\tconst localeOptions = buildLocaleOptions(options);\n\tlet result;\n\n\tif (number < 1) {\n\t\tconst numberString = toLocaleString(number, options.locale, localeOptions);\n\t\tresult = prefix + numberString + separator + UNITS[0];\n\t} else {\n\t\tconst exponent = Math.min(Math.floor(options.binary ? log(number) / Math.log(1024) : log10(number) / 3), UNITS.length - 1);\n\t\tnumber = divide(number, (options.binary ? 1024 : 1000) ** exponent);\n\n\t\tif (!localeOptions) {\n\t\t\tconst minPrecision = Math.max(3, Math.floor(number).toString().length);\n\t\t\tnumber = number.toPrecision(minPrecision);\n\t\t}\n\n\t\tconst numberString = toLocaleString(Number(number), options.locale, localeOptions);\n\t\tconst unit = UNITS[exponent];\n\t\tresult = prefix + numberString + separator + unit;\n\t}\n\n\treturn applyFixedWidth(result, options.fixedWidth);\n}\n",
+      "files": {},
+      "origin": {
+        "parent": "b7849f7632461fe2b08a81a3a0e1eae3113dbe36",
+        "fix": "af55eb9728246bd279719f4c103c4fe320b0430f",
+        "fixedHash": "3a53b5a17500c751a9a9f8c44ad758aa4518eee79f506ad50fd517b770a6ba51",
+        "repository": "sindresorhus/pretty-bytes"
+      },
+      "visible": [
+        [
+          [
+            0.123456
+          ],
+          "0.123 B"
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            0.1005
+          ],
+          "0.101 B"
+        ],
+        [
+          [
+            0.00123456
+          ],
+          "0.00123 B"
+        ],
+        [
+          [
+            -0.54321
+          ],
+          "-0.543 B"
+        ],
+        [
+          [
+            0.5
+          ],
+          "0.5 B"
+        ],
+        [
+          [
+            1000
+          ],
+          "1 kB"
+        ],
+        [
+          [
+            0
+          ],
+          "0 B"
+        ],
+        [
+          [
+            1048576,
+            {
+              "binary": true
+            }
+          ],
+          "1 MiB"
+        ],
+        [
+          [
+            1234567
+          ],
+          "1.23 MB"
+        ]
+      ]
+    },
+    {
+      "id": "camelcase",
+      "family": "camelcase",
+      "split": "validation",
+      "path": "index.js",
+      "entry": "default",
+      "issue": "In identifiers starting with a letter, digit and letter, capitalize the first word after a separator. Keep the digit before the final letter and preserve the PascalCase option.",
+      "source": "const UPPERCASE = /[\\p{Lu}]/u;\nconst LOWERCASE = /[\\p{Ll}]/u;\nconst LEADING_CAPITAL = /^[\\p{Lu}](?![\\p{Lu}])/gu;\nconst IDENTIFIER = /([\\p{Alpha}\\p{N}_]|$)/u;\nconst SEPARATORS = /[_.\\- ]+/;\n\nconst LEADING_SEPARATORS = new RegExp('^' + SEPARATORS.source);\nconst SEPARATORS_AND_IDENTIFIER = new RegExp(SEPARATORS.source + IDENTIFIER.source, 'gu');\nconst NUMBERS_AND_IDENTIFIER = new RegExp('\\\\d+' + IDENTIFIER.source, 'gu');\n\nconst preserveCamelCase = (string, toLowerCase, toUpperCase, preserveConsecutiveUppercase) => {\n\tlet isLastCharLower = false;\n\tlet isLastCharUpper = false;\n\tlet isLastLastCharUpper = false;\n\tlet isLastLastCharPreserved = false;\n\n\tfor (let index = 0; index < string.length; index++) {\n\t\tconst character = string[index];\n\t\tisLastLastCharPreserved = index > 2 ? string[index - 3] === '-' : true;\n\n\t\tif (isLastCharLower && UPPERCASE.test(character)) {\n\t\t\tstring = string.slice(0, index) + '-' + string.slice(index);\n\t\t\tisLastCharLower = false;\n\t\t\tisLastLastCharUpper = isLastCharUpper;\n\t\t\tisLastCharUpper = true;\n\t\t\tindex++;\n\t\t} else if (isLastCharUpper && isLastLastCharUpper && LOWERCASE.test(character) && (!isLastLastCharPreserved || preserveConsecutiveUppercase)) {\n\t\t\tstring = string.slice(0, index - 1) + '-' + string.slice(index - 1);\n\t\t\tisLastLastCharUpper = isLastCharUpper;\n\t\t\tisLastCharUpper = false;\n\t\t\tisLastCharLower = true;\n\t\t} else {\n\t\t\tisLastCharLower = toLowerCase(character) === character && toUpperCase(character) !== character;\n\t\t\tisLastLastCharUpper = isLastCharUpper;\n\t\t\tisLastCharUpper = toUpperCase(character) === character && toLowerCase(character) !== character;\n\t\t}\n\t}\n\n\treturn string;\n};\n\nconst preserveConsecutiveUppercase = (input, toLowerCase) => {\n\tLEADING_CAPITAL.lastIndex = 0;\n\n\treturn input.replace(LEADING_CAPITAL, m1 => toLowerCase(m1));\n};\n\nconst postProcess = (input, toUpperCase) => {\n\tSEPARATORS_AND_IDENTIFIER.lastIndex = 0;\n\tNUMBERS_AND_IDENTIFIER.lastIndex = 0;\n\n\treturn input.replace(SEPARATORS_AND_IDENTIFIER, (_, identifier) => toUpperCase(identifier))\n\t\t.replace(NUMBERS_AND_IDENTIFIER, m => toUpperCase(m));\n};\n\nexport default function camelCase(input, options) {\n\tif (!(typeof input === 'string' || Array.isArray(input))) {\n\t\tthrow new TypeError('Expected the input to be `string | string[]`');\n\t}\n\n\toptions = {\n\t\tpascalCase: false,\n\t\tpreserveConsecutiveUppercase: false,\n\t\t...options,\n\t};\n\n\tif (Array.isArray(input)) {\n\t\tinput = input.map(x => x.trim())\n\t\t\t.filter(x => x.length)\n\t\t\t.join('-');\n\t} else {\n\t\tinput = input.trim();\n\t}\n\n\tif (input.length === 0) {\n\t\treturn '';\n\t}\n\n\tconst toLowerCase = options.locale === false\n\t\t? string => string.toLowerCase()\n\t\t: string => string.toLocaleLowerCase(options.locale);\n\n\tconst toUpperCase = options.locale === false\n\t\t? string => string.toUpperCase()\n\t\t: string => string.toLocaleUpperCase(options.locale);\n\n\tif (input.length === 1) {\n\t\tif (SEPARATORS.test(input)) {\n\t\t\treturn '';\n\t\t}\n\n\t\treturn options.pascalCase ? toUpperCase(input) : toLowerCase(input);\n\t}\n\n\tconst hasUpperCase = input !== toLowerCase(input);\n\n\tif (hasUpperCase) {\n\t\tinput = preserveCamelCase(input, toLowerCase, toUpperCase, options.preserveConsecutiveUppercase);\n\t}\n\n\tinput = input.replace(LEADING_SEPARATORS, '');\n\tinput = options.preserveConsecutiveUppercase ? preserveConsecutiveUppercase(input, toLowerCase) : toLowerCase(input);\n\n\tif (options.pascalCase) {\n\t\tinput = toUpperCase(input.charAt(0)) + input.slice(1);\n\t}\n\n\treturn postProcess(input, toUpperCase);\n}\n",
+      "files": {},
+      "origin": {
+        "parent": "c9fa59df2e32611c5c71d0f219f661fa8e1dfdf8",
+        "fix": "e7dccc901ce645138a52dd5945e245773b4684c5",
+        "fixedHash": "97ff596a70c157d72456883e5fc271d3bece89396a497448bbbb2cb41a4901d1",
+        "repository": "sindresorhus/camelcase"
+      },
+      "visible": [
+        [
+          [
+            "b2b_registration_request"
+          ],
+          "b2bRegistrationRequest"
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "b2b-registration-request"
+          ],
+          "b2bRegistrationRequest"
+        ],
+        [
+          [
+            "b2b_registration_b2b_request"
+          ],
+          "b2bRegistrationB2bRequest"
+        ],
+        [
+          [
+            "b2b_registration_request",
+            {
+              "pascalCase": true
+            }
+          ],
+          "B2bRegistrationRequest"
+        ],
+        [
+          [
+            "foo-bar"
+          ],
+          "fooBar"
+        ],
+        [
+          [
+            "foo_bar_baz"
+          ],
+          "fooBarBaz"
+        ],
+        [
+          [
+            "URL value"
+          ],
+          "urlValue"
+        ],
+        [
+          [
+            "fooBar"
+          ],
+          "fooBar"
+        ]
+      ]
+    }
+  ]
+}

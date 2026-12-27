@@ -1,0 +1,740 @@
+[
+  {
+    "id": "has-flag",
+    "repo": "has-flag",
+    "family": "has-flag",
+    "repository": "sindresorhus/has-flag",
+    "fix": "7e8ea8fbf135336ef174e658a9676e8e3ab467be",
+    "path": "index.js",
+    "entry": "commonjs",
+    "split": "search",
+    "issue": "Resolve a bare single-letter flag as a short option only and a bare long name as a double-dash option only. Preserve explicit prefixes and the end-of-options marker.",
+    "visible": [
+      [
+        "v",
+        [
+          "--v"
+        ]
+      ]
+    ],
+    "hidden": [
+      [
+        "color",
+        [
+          "-color"
+        ]
+      ],
+      [
+        "-all",
+        [
+          "-all"
+        ]
+      ],
+      [
+        "x",
+        [
+          "-x"
+        ]
+      ],
+      [
+        "verbose",
+        [
+          "--verbose"
+        ]
+      ],
+      [
+        "help",
+        [
+          "--",
+          "--help"
+        ]
+      ],
+      [
+        "--test",
+        [
+          "--test"
+        ]
+      ],
+      [
+        "u",
+        [
+          "-u",
+          "--",
+          "-k"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "array-move",
+    "repo": "array-move",
+    "family": "array-move",
+    "repository": "sindresorhus/array-move",
+    "fix": "690f7d9e2c1e556fea44cf37c5f24113387e0590",
+    "path": "index.js",
+    "entry": "commonjs",
+    "split": "search",
+    "issue": "Validate the source index before moving an item. Ignore out-of-range sources. A destination past the end appends the item. Preserve negative offsets.",
+    "visible": [
+      [
+        [
+          1,
+          2,
+          3
+        ],
+        5,
+        1
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        0,
+        20
+      ],
+      [
+        [
+          1,
+          2,
+          3
+        ],
+        -5,
+        0
+      ],
+      [
+        [
+          1,
+          2,
+          3
+        ],
+        -1,
+        0
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        0,
+        -2
+      ],
+      [
+        [
+          1,
+          2
+        ],
+        0,
+        1
+      ],
+      [
+        [],
+        1,
+        0
+      ],
+      [
+        [
+          1,
+          2
+        ],
+        -2,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "balanced-match",
+    "repo": "balanced-match",
+    "family": "balanced-match",
+    "repository": "juliangruber/balanced-match",
+    "fix": "a508f2cb510d0848684caba628355852384d85be",
+    "path": "index.js",
+    "entry": "commonjs",
+    "split": "search",
+    "issue": "When the opening and closing delimiters are identical, return the first pair and the text between them. Keep nested parsing for distinct delimiters.",
+    "visible": [
+      [
+        "\"",
+        "\"",
+        "left \"item\" right"
+      ]
+    ],
+    "hidden": [
+      [
+        "*",
+        "*",
+        "*word*"
+      ],
+      [
+        "#",
+        "#",
+        "a#b#c#d#"
+      ],
+      [
+        "[",
+        "]",
+        "x[a[b]c]z"
+      ],
+      [
+        "|",
+        "|",
+        "a||b"
+      ],
+      [
+        "(",
+        ")",
+        "(ok)"
+      ],
+      [
+        "{",
+        "}",
+        "a{b}c"
+      ]
+    ]
+  },
+  {
+    "id": "split-lines",
+    "repo": "split-lines",
+    "family": "split-lines",
+    "repository": "sindresorhus/split-lines",
+    "fix": "23ff0488986b117aed060e6392c7c0bc1d06c325",
+    "path": "index.js",
+    "entry": "commonjs",
+    "split": "search",
+    "issue": "Add an optional preserveNewlines boolean. When true keep LF or CRLF on the preceding line. Preserve empty and trailing lines and leave the default behavior unchanged.",
+    "visible": [
+      [
+        "one\ntwo",
+        {
+          "preserveNewlines": true
+        }
+      ]
+    ],
+    "hidden": [
+      [
+        "A\r\nB\nC",
+        {
+          "preserveNewlines": true
+        }
+      ],
+      [
+        "\r\n",
+        {
+          "preserveNewlines": true
+        }
+      ],
+      [
+        "",
+        {
+          "preserveNewlines": true
+        }
+      ],
+      [
+        "a\n\nb",
+        {
+          "preserveNewlines": true
+        }
+      ],
+      [
+        "hi\r\n"
+      ],
+      [
+        "xy\nz",
+        {
+          "preserveNewlines": false
+        }
+      ],
+      [
+        "a\n",
+        {
+          "preserveNewlines": true
+        }
+      ]
+    ]
+  },
+  {
+    "id": "ms",
+    "repo": "ms",
+    "family": "ms",
+    "repository": "vercel/ms",
+    "fix": "2669f23e99be0bb6b65d365151884de52434301c",
+    "path": "index.js",
+    "entry": "commonjs",
+    "split": "validation",
+    "issue": "Parsing a negative duration with two or more digits before the decimal point returns no result. Support the same fractional notation as positive durations. Keep existing formatting.",
+    "visible": [
+      [
+        "-12.5s"
+      ]
+    ],
+    "hidden": [
+      [
+        "-123.25ms"
+      ],
+      [
+        "-30.5 min"
+      ],
+      [
+        "-100.75 hours"
+      ],
+      [
+        "-.5d"
+      ],
+      [
+        "7.5s"
+      ],
+      [
+        "1 week"
+      ],
+      [
+        2000
+      ],
+      [
+        60000,
+        {
+          "long": true
+        }
+      ]
+    ]
+  },
+  {
+    "id": "escape-string-regexp",
+    "repo": "escape-string-regexp",
+    "family": "escape-string-regexp",
+    "repository": "sindresorhus/escape-string-regexp",
+    "fix": "ec45c70e23ca2e4395498737dfe9c91d6d2d9a35",
+    "path": "index.js",
+    "entry": "commonjs",
+    "split": "validation",
+    "issue": "Return a literal hexadecimal escape with two digits for hyphen so the output also works in PCRE. Keep all other escaping rules.",
+    "visible": [
+      [
+        "a-b"
+      ]
+    ],
+    "hidden": [
+      [
+        "x--z"
+      ],
+      [
+        "[a-z]"
+      ],
+      [
+        "\\-"
+      ],
+      [
+        ".^$+*?"
+      ],
+      [
+        "plain"
+      ],
+      [
+        ""
+      ],
+      [
+        "()|{}-"
+      ]
+    ]
+  },
+  {
+    "id": "slash",
+    "repo": "slash",
+    "family": "slash",
+    "repository": "sindresorhus/slash",
+    "fix": "b83ed2a93fdeb869e603be76dc7fe8593554502c",
+    "path": "index.js",
+    "entry": "default",
+    "split": "validation",
+    "issue": "Convert backslashes in non-ASCII paths too. Keep Windows extended-length paths untouched.",
+    "visible": [
+      [
+        "D:\\caf\u00e9\\a"
+      ]
+    ],
+    "hidden": [
+      [
+        "\u65e5\u672c\u8a9e\\dir"
+      ],
+      [
+        "\ud83d\udeb2\\bike\\"
+      ],
+      [
+        "c:\\a\\b"
+      ],
+      [
+        "\\\\?\\C:\\foo\\bar"
+      ],
+      [
+        "/no/change"
+      ],
+      [
+        "\\\\?\\disk\\\u00e4"
+      ],
+      [
+        "\\\\host\\\u8cc7\u6599\\v"
+      ]
+    ]
+  },
+  {
+    "id": "normalize-path",
+    "repo": "normalize-path",
+    "family": "normalize-path",
+    "repository": "jonschlinkert/normalize-path",
+    "fix": "e6e5d7dafcadd816df87a14021dab065a7d987fc",
+    "path": "index.js",
+    "entry": "commonjs",
+    "split": "validation",
+    "issue": "Keep a leading ./ when normalizing a relative import. Preserve slash conversion and the stripTrailing option.",
+    "visible": [
+      [
+        "./src/main.js"
+      ]
+    ],
+    "hidden": [
+      [
+        ".\\lib\\foo"
+      ],
+      [
+        ".//foo/"
+      ],
+      [
+        "./foo/",
+        false
+      ],
+      [
+        "../lib/foo"
+      ],
+      [
+        "a\\\\b\\c/"
+      ],
+      [
+        "a/b/",
+        false
+      ],
+      [
+        "/a/b/c"
+      ]
+    ]
+  },
+  {
+    "id": "decamelize",
+    "repo": "decamelize",
+    "family": "decamelize",
+    "repository": "sindresorhus/decamelize",
+    "fix": "d8f982ac85d1313ce1b350e1f6c6d3a138f5d9ac",
+    "path": "index.js",
+    "entry": "default",
+    "split": "validation",
+    "issue": "The separator is data. Insert it literally even when it contains JavaScript replacement sequences, for both ordinary words and adjacent acronyms.",
+    "visible": [
+      [
+        "redBlue",
+        {
+          "separator": "$&"
+        }
+      ]
+    ],
+    "hidden": [
+      [
+        "helloWorld",
+        {
+          "separator": "$1"
+        }
+      ],
+      [
+        "XMLReader",
+        {
+          "separator": "$$"
+        }
+      ],
+      [
+        "newTaskRunner",
+        {
+          "separator": "$2"
+        }
+      ],
+      [
+        "httpRequest"
+      ],
+      [
+        "HTMLParser",
+        {
+          "separator": "::"
+        }
+      ],
+      [
+        "myURLPath",
+        {
+          "separator": "$&"
+        }
+      ],
+      [
+        "abc"
+      ]
+    ]
+  },
+  {
+    "id": "replace-string",
+    "repo": "replace-string",
+    "family": "replace-string",
+    "repository": "sindresorhus/replace-string",
+    "fix": "4dd4f0b34ef06574439b33be90d3012ca8114532",
+    "path": "index.js",
+    "entry": "commonjs",
+    "split": "validation",
+    "issue": "Support options.caseInsensitive in the search for matches. Preserve the original case of unmatched text, respect fromIndex and keep case-sensitive replacement as the default.",
+    "visible": [
+      [
+        "One TWO one",
+        "one",
+        "X",
+        {
+          "caseInsensitive": true
+        }
+      ]
+    ],
+    "hidden": [
+      [
+        "ab AB Ab",
+        "AB",
+        "Q",
+        {
+          "caseInsensitive": true,
+          "fromIndex": 2
+        }
+      ],
+      [
+        "MiXeD",
+        "mixed",
+        "ok",
+        {
+          "caseInsensitive": true
+        }
+      ],
+      [
+        "Foo",
+        "f",
+        "x"
+      ],
+      [
+        "AAaa",
+        "aa",
+        "!",
+        {
+          "caseInsensitive": true
+        }
+      ],
+      [
+        "red red",
+        "red",
+        "blue"
+      ],
+      [
+        "aa",
+        "bb",
+        "c"
+      ],
+      [
+        "FOO",
+        "foo",
+        "bar",
+        {
+          "caseInsensitive": false
+        }
+      ]
+    ]
+  },
+  {
+    "id": "indent-string",
+    "repo": "indent-string",
+    "family": "indent-string",
+    "repository": "sindresorhus/indent-string",
+    "fix": "55fb1b1da3a8f5d2cabf5de01f75a3e8f983fcb3",
+    "path": "index.js",
+    "entry": "default",
+    "split": "validation",
+    "issue": "With includeEmptyLines enabled, keep each CRLF pair intact. Indent empty lines including a trailing empty line. Continue to treat a lone CR as a line separator.",
+    "visible": [
+      [
+        "left\r\nright",
+        1,
+        {
+          "includeEmptyLines": true
+        }
+      ]
+    ],
+    "hidden": [
+      [
+        "x\r\n\r\ny\r\n",
+        2,
+        {
+          "includeEmptyLines": true
+        }
+      ],
+      [
+        "\r\n",
+        1,
+        {
+          "includeEmptyLines": true
+        }
+      ],
+      [
+        "x\ry",
+        1,
+        {
+          "includeEmptyLines": true
+        }
+      ],
+      [
+        "x\ny\n",
+        1,
+        {
+          "includeEmptyLines": true
+        }
+      ],
+      [
+        "a\n\nb"
+      ],
+      [
+        "ab",
+        3
+      ],
+      [
+        "q\r\nz",
+        1,
+        {
+          "includeEmptyLines": true,
+          "indent": "-"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "detect-indent",
+    "repo": "detect-indent",
+    "family": "detect-indent",
+    "repository": "sindresorhus/detect-indent",
+    "fix": "9457327ac441e82732039451a894d453b316820d",
+    "path": "index.js",
+    "entry": "default",
+    "split": "validation",
+    "issue": "Blank lines in a CRLF file distort the detected indentation. Return the same indent information as for the equivalent LF file.",
+    "visible": [
+      [
+        "x {\r\n  if (\r\n    a\r\n\r\n    b\r\n\r\n    c\r\n\r\n    d\r\n\r\n    e\r\n  }\r\n}"
+      ]
+    ],
+    "hidden": [
+      [
+        "a\r\n  b\r\n    c\r\n\r\n    d\r\n\r\n    e\r\n\r\n    f\r\n\r\n    g\r\n  h\r\nz"
+      ],
+      [
+        "{\n    foo\n}"
+      ],
+      [
+        "main\r\n\tone\r\n\ttwo\r\n"
+      ],
+      [
+        "foo\n  bar\n    baz"
+      ],
+      [
+        "\n  hello\n    there\n  !"
+      ],
+      [
+        "if()\r\n  next\r\n    f\r\n\r\n    h\r\n\r\n    i\r\n\r\n    j\r\n\r\n    k\r\n  end"
+      ]
+    ]
+  },
+  {
+    "id": "pretty-bytes",
+    "repo": "pretty-bytes",
+    "family": "pretty-bytes",
+    "repository": "sindresorhus/pretty-bytes",
+    "fix": "af55eb9728246bd279719f4c103c4fe320b0430f",
+    "path": "index.js",
+    "entry": "default",
+    "split": "validation",
+    "issue": "Apply the normal three-significant-digit rounding to byte amounts between zero and one, including negative values. Preserve explicit options and larger units.",
+    "visible": [
+      [
+        0.123456
+      ]
+    ],
+    "hidden": [
+      [
+        0.1005
+      ],
+      [
+        0.00123456
+      ],
+      [
+        -0.54321
+      ],
+      [
+        0.5
+      ],
+      [
+        1000
+      ],
+      [
+        0
+      ],
+      [
+        1048576,
+        {
+          "binary": true
+        }
+      ],
+      [
+        1234567
+      ]
+    ]
+  },
+  {
+    "id": "camelcase",
+    "repo": "camelcase",
+    "family": "camelcase",
+    "repository": "sindresorhus/camelcase",
+    "fix": "e7dccc901ce645138a52dd5945e245773b4684c5",
+    "path": "index.js",
+    "entry": "default",
+    "split": "validation",
+    "issue": "In identifiers starting with a letter, digit and letter, capitalize the first word after a separator. Keep the digit before the final letter and preserve the PascalCase option.",
+    "visible": [
+      [
+        "b2b_registration_request"
+      ]
+    ],
+    "hidden": [
+      [
+        "b2b-registration-request"
+      ],
+      [
+        "b2b_registration_b2b_request"
+      ],
+      [
+        "b2b_registration_request",
+        {
+          "pascalCase": true
+        }
+      ],
+      [
+        "foo-bar"
+      ],
+      [
+        "foo_bar_baz"
+      ],
+      [
+        "URL value"
+      ],
+      [
+        "fooBar"
+      ]
+    ]
+  }
+]

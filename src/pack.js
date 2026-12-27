@@ -10,7 +10,7 @@ const transfer = new URL('../examples/transfer.json', import.meta.url)
 export const transferHash = sha(JSON.stringify(JSON.parse(readFileSync(transfer, 'utf8'))))
 const name = /^[a-z][a-z0-9-]{0,47}$/
 const primitive = (x) => typeof x === 'string' || typeof x === 'boolean' || Number.isFinite(x)
-const engine = newQuickJSWASMModuleFromVariant(variant)
+export const engine = newQuickJSWASMModuleFromVariant(variant)
 
 // No Node bindings, imports, expected values or test runner inside the guest.
 // Recreate the runtime for each input so one test cannot influence the next.
