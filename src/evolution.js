@@ -3,7 +3,17 @@ import { join } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 import { arch, platform } from 'node:os'
 import { release, save, readLedger, warmup, schedule } from './experiment.js'
-import { standard, manual, rank, propose, policyId, selectRule, describe, cascades } from './policy.js'
+import {
+  standard,
+  manual,
+  rank,
+  evidence,
+  propose,
+  policyId,
+  selectRule,
+  describe,
+  cascades,
+} from './policy.js'
 import { executeJob } from './engines.js'
 import { version } from './opencode.js'
 import { inventory } from './wire.js'
@@ -22,7 +32,7 @@ const digest = (t) => ({
 export async function environmentId({ agent, binary, host, model }) {
   return {
     agent,
-    client: agent === 'opencode' ? version(binary) : release,
+    client: agent === 'ollama' ? release : version(binary),
     model: await inventory(host, model),
   }
 }
@@ -56,8 +66,22 @@ export function* plan(manifest) {
       generation === 0
         ? [{ policy: standard, why: 'Unmodified setup' }]
         : propose(parent.policy, parent.rows, tried, width)
-    if (manifest.agent === 'ollama' && generation >= 2) {
-      const next = cascades(entries, tried, width)
+    if (manifest.agent === 'auto' && generation === 1) {
+      const formats = ['exact', 'range', 'file'].slice(0, width)
+      candidates.splice(
+        0,
+        candidates.length,
+        ...formats.map((mode) => ({
+          policy: { mode },
+          why: 'Send the source directly to Ollama using a structured ' + mode + ' edit',
+          evidence: evidence(parent.rows),
+        })),
+      )
+    }
+    if (manifest.agent !== 'opencode' && generation >= 2) {
+      const pool =
+        manifest.agent === 'auto' ? entries.filter((c) => c.policy.mode !== 'default') : entries
+      const next = cascades(pool, tried, width)
       candidates.splice(0, candidates.length, ...next, ...candidates.slice(0, width - next.length))
     }
     if (!candidates.length) break
@@ -91,7 +115,7 @@ export function* plan(manifest) {
 function checkManifest(m) {
   if (
     m?.schema !== 'agent-autotune/evolution-1' ||
-    !['opencode', 'ollama'].includes(m.agent) ||
+    !['opencode', 'ollama', 'auto'].includes(m.agent) ||
     !/^[\w.-]+(?:\/[\w.-]+)*(?::[\w.-]+)?$/.test(m.model?.name) ||
     !/^[a-f0-9]{64}$/.test(m.model?.digest) ||
     !/^[a-f0-9]{64}$/.test(m.suite)

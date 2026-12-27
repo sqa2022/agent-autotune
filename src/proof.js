@@ -2,13 +2,13 @@ import { readFileSync, existsSync, lstatSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isDeepStrictEqual } from 'node:util'
-import { readJson, loadSuite } from './history.js'
+import { readJson, loadSuite, builtinSuite } from './history.js'
 import { verifyEvolution } from './evolution.js'
 import { sha } from './pack.js'
 import { assessFile } from './judge.js'
 import { policyFor } from './policy.js'
 
-export const recordings = new Set(['history4', 'history7', 'direct4'])
+export const recordings = new Set(['history4', 'history7', 'direct4', 'runner4'])
 export function evolutionFile(input) {
   if (recordings.has(input))
     return fileURLToPath(new URL('../recordings/' + input + '/report.json', import.meta.url))
@@ -35,9 +35,9 @@ function checkSaved(dir, row) {
   return source
 }
 
-export async function audit(data, dir, suitePath = 'history') {
+export async function audit(data, dir, suitePath) {
   const d = verifyEvolution(data)
-  const suite = await loadSuite(suitePath)
+  const suite = await loadSuite(suitePath ?? builtinSuite(d.manifest.suite))
   if (suite.hash !== d.manifest.suite) throw Error('Suite mismatch. Specify the original --suite.')
   const changes = new Map()
   const tasks = new Map(suite.tasks.map((t) => [t.id, t]))

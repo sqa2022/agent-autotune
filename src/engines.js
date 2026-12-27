@@ -169,8 +169,9 @@ export async function executeJob(job) {
   const start = performance.now()
   const timer = AbortSignal.timeout(timeout)
   const abort = signal ? AbortSignal.any([signal, timer]) : timer
-  if (!['opencode', 'ollama'].includes(agent)) throw Error('Unknown runner')
-  const run = agent === 'opencode' ? opencode : direct
+  if (!['opencode', 'ollama', 'auto'].includes(agent)) throw Error('Unknown runner')
+  const native = agent === 'opencode' || (agent === 'auto' && policyFor(policy, task).mode === 'default')
+  const run = native ? opencode : direct
   let output
   try {
     output = await run({ ...job, task: publicTask(task), signal: abort })

@@ -30,7 +30,12 @@ const reason = (d) =>
     ? 'Use the original command with --resume and the same output directory.'
     : d.summary.reason
 const retest = (d) => d.selected?.mode === 'default'
-const client = (m) => (m.agent === 'opencode' ? 'OpenCode ' + m.client : 'Ollama ' + m.model.server)
+const client = (m) =>
+  m.agent === 'auto'
+    ? 'OpenCode ' + m.client + ' / Ollama ' + m.model.server
+    : m.agent === 'opencode'
+      ? 'OpenCode ' + m.client
+      : 'Ollama ' + m.model.server
 const lead = (d) => {
   const x = d.summary.experiment
   if (retest(d))
@@ -42,7 +47,9 @@ const method = (d) => {
   const desc =
     d.manifest.agent === 'ollama'
       ? 'The default rewrites the file. Manual replaces an exact substring.'
-      : 'The default uses the Build prompt. Manual asks for a minimal edit and a test run.'
+      : d.manifest.agent === 'auto'
+        ? 'The default uses OpenCode Build. Manual sends a literal replacement directly to Ollama.'
+        : 'The default uses the Build prompt. Manual asks for a minimal edit and a test run.'
   return (
     desc +
     ' ' +

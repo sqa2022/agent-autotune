@@ -50,12 +50,12 @@ Options
   --out DIR            Run directory (default .agent-autotune/<timestamp>)
   --timeout 60s        Deadline per trial or direct probe
   --steps N            Model steps per task (2–12, default 6 for evolve, otherwise 5)
-  --agent NAME         opencode (default) or ollama for direct structured editing
-  --suite FILE         Captured JSON task suite (default history)
+  --agent NAME         opencode (default), ollama or auto to search both
+  --suite FILE         history (default), runner or a captured JSON suite
   --generations N      Search rounds after the baseline (1–8, default 2)
   --width N            Proposals per search round (1–4, default 2)
   --keep-edits         Save generated source for local regrading and report diffs
-  --recording NAME     Offline demo (direct4, history4, history7 or instruct)
+  --recording NAME     Offline demo (runner4, direct4, history4, history7 or instruct)
   --from NAME          First arm for compare (baseline, manual or learned)
   --to NAME            Second arm for compare (both default to learned)
   --verify             Regrade both sides of compare or the input to gate
@@ -179,12 +179,13 @@ export function parse(args) {
     throw Error('Choose an installed model with --model. Run doctor to list models.')
   if (['tune', 'evolve'].includes(cmd) && !v.budget)
     throw Error('Set a time limit, for example --budget 20m.')
-  if (v.agent && !['opencode', 'ollama'].includes(v.agent)) throw Error('Use --agent opencode or ollama')
+  if (v.agent && !['opencode', 'ollama', 'auto'].includes(v.agent))
+    throw Error('Use --agent opencode, ollama or auto')
   if (
     v.recording !== undefined &&
     (v.profile || v.model || (!recordings.has(v.recording) && v.recording !== 'instruct'))
   )
-    throw Error('Use --recording direct4, history4, history7 or instruct on its own')
+    throw Error('Use --recording runner4, direct4, history4, history7 or instruct on its own')
   if ((cmd === 'compare' || cmd === 'gate') && v.suite && !v.verify && !v['fail-on-loss'])
     throw Error('Use --verify to regrade a custom suite')
   if (cmd === 'capture' && !v.out) throw Error('Choose a suite file with --out')
@@ -294,7 +295,7 @@ export async function main(args) {
       right = readEvolution(other)
     const diff = diffRuns(left.data, right.data, v.from, v.to)
     if (v.verify || v['fail-on-loss']) {
-      for (const run of [left, right]) await audit(run.data, run.dir, cfg.suite)
+      for (const run of [left, right]) await audit(run.data, run.dir, v.suite)
       diff.verified = true
     }
     print(diff, diffText(diff))
@@ -303,7 +304,7 @@ export async function main(args) {
   if (cmd === 'gate' || cmd === 'audit') {
     const { data, dir } = readEvolution(input)
     if (cmd === 'gate') {
-      if (v.verify) await audit(data, dir, cfg.suite)
+      if (v.verify) await audit(data, dir, v.suite)
       const ok = data.summary.qualified && !data.recording && data.manifest.release === release
       print(
         { ok, verified: !!v.verify, summary: data.summary },
@@ -317,7 +318,7 @@ export async function main(args) {
       )
       return ok ? 0 : 2
     }
-    const proof = await audit(data, dir, cfg.suite)
+    const proof = await audit(data, dir, v.suite)
     const report = v.out ? savePage(data, cfg.dir, proof, true) : null
     const { graded, checks, edits } = proof.totals
     print(
@@ -358,7 +359,7 @@ export async function main(args) {
       const { data, dir } = readEvolution(
         demo ? (v.recording ?? (v.model === 'qwen2.5-coder:7b' ? 'history7' : 'history4')) : input,
       )
-      const proof = demo || cfg.keepEdits ? await audit(data, dir, cfg.suite) : null
+      const proof = demo || cfg.keepEdits ? await audit(data, dir, v.suite) : null
       const out = savePage(data, cfg.dir, proof, true)
       print({ ...data, html: out }, printRun(data) + '\n\nReport   ' + out)
       return 0

@@ -3,9 +3,13 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 import { sha } from './pack.js'
-import { assessFile, invokeExport } from './judge.js'
+import { validEntry, assessFile, invokeExport } from './judge.js'
 
-const builtIn = new URL('../examples/history.json', import.meta.url)
+const builtIn = new Map(
+  ['history', 'runner'].map((id) => [id, new URL('../examples/' + id + '.json', import.meta.url)]),
+)
+export const builtinSuite = (hash) =>
+  hash === 'b912133e03626c7cb25ffa6b0cf40fb13d2ed3d942f7dee0c34f388ece084d14' ? 'runner' : 'history'
 const slug = /^[a-z0-9][a-z0-9-]{0,54}$/
 export const readJson = (path) => JSON.parse(readFileSync(path, 'utf8').replace(/^\uFEFF/, ''))
 export function fileName(path) {
@@ -91,11 +95,7 @@ function shape(t) {
   )
     throw Error('Use a one-line issue')
   fileName(t.path)
-  if (
-    !/\.[cm]?js$/.test(t.path) ||
-    typeof t.entry !== 'string' ||
-    !/^[a-zA-Z_$][\w$]{0,60}$/.test(t.entry)
-  )
+  if (!/\.[cm]?js$/.test(t.path) || !validEntry(t.entry))
     throw Error('Expected a JavaScript path and export name or commonjs')
   const paths = new Set([t.path.toLowerCase()])
   for (const f of Object.keys(t.files ?? {})) {
@@ -187,7 +187,7 @@ export async function capture(spec, repo = '.') {
   return task
 }
 export async function loadSuite(path = 'history') {
-  return verifySuite(readJson(path === 'history' ? builtIn : path))
+  return verifySuite(readJson(builtIn.get(path) ?? path))
 }
 export async function verifySuite(data) {
   if (

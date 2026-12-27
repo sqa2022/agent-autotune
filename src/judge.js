@@ -3,6 +3,8 @@ import { engine } from './pack.js'
 
 // Take a reference to the serializer before evaluating the module. The grader
 // never sends expected values into QuickJS and starts a new heap for every call.
+export const validEntry = (name) =>
+  typeof name === 'string' && /^(?:commonjs\.)?[a-zA-Z_$][\w$]{0,60}$/.test(name)
 export async function invokeExport(source, entry, args, files = {}, path = 'entry.js') {
   if (!source || Buffer.byteLength(source) > 64 * 1024) return { failure: 'missing-source' }
   const vm = (await engine).newContext()
@@ -33,12 +35,12 @@ export async function invokeExport(source, entry, args, files = {}, path = 'entr
     })(JSON.stringify, JSON.parse, Reflect.apply)`),
       ),
     )
-    const common = entry === 'commonjs'
+    const common = entry === 'commonjs' || entry.startsWith('commonjs.')
     const code = common
       ? `(function(){const module={exports:{}}; const exports=module.exports;\n${source}\n;return module.exports})()`
       : source
     const mod = keep(vm.unwrapResult(vm.evalCode(code, path, { type: common ? 'global' : 'module' })))
-    const fn = common ? mod : keep(vm.getProp(mod, entry))
+    const fn = entry === 'commonjs' ? mod : keep(vm.getProp(mod, common ? entry.slice(9) : entry))
     if (vm.typeof(fn) !== 'function') return { failure: 'missing-export' }
     const raw = keep(vm.newString(JSON.stringify(args)))
     stage = 'call-error'

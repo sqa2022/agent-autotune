@@ -5,7 +5,7 @@ import { readEvolution } from './proof.js'
 import { release } from './experiment.js'
 import { environmentId } from './evolution.js'
 import { executeJob } from './engines.js'
-import { assessFile } from './judge.js'
+import { validEntry, assessFile } from './judge.js'
 import { fileName, readJson } from './history.js'
 import { describe } from './policy.js'
 import { sha } from './pack.js'
@@ -68,13 +68,7 @@ export function readProblem(project, path, cases) {
     throw Error('Supply --file MODULE.js and --cases tests.json')
   const source = moduleSource(project, path)
   const { entry = 'default', issue, visible, hidden } = readJson(cases)
-  if (
-    typeof issue !== 'string' ||
-    !issue.trim() ||
-    issue.length > 1400 ||
-    typeof entry !== 'string' ||
-    !/^[a-zA-Z_$][\w$]{0,60}$/.test(entry)
-  )
+  if (typeof issue !== 'string' || !issue.trim() || issue.length > 1400 || !validEntry(entry))
     throw Error('Supply an issue and export name')
   const seen = new Set()
   for (const group of [visible, hidden]) {

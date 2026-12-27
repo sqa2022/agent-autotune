@@ -1,0 +1,668 @@
+[
+  {
+    "id": "has-flag",
+    "repo": "has-flag",
+    "family": "has-flag",
+    "repository": "sindresorhus/has-flag",
+    "fix": "7e8ea8fbf135336ef174e658a9676e8e3ab467be",
+    "path": "index.js",
+    "entry": "commonjs",
+    "split": "search",
+    "issue": "Resolve a bare single-letter flag as a short option only and a bare long name as a double-dash option only. Preserve explicit prefixes and the end-of-options marker.",
+    "visible": [
+      [
+        "v",
+        [
+          "--v"
+        ]
+      ]
+    ],
+    "hidden": [
+      [
+        "color",
+        [
+          "-color"
+        ]
+      ],
+      [
+        "-all",
+        [
+          "-all"
+        ]
+      ],
+      [
+        "x",
+        [
+          "-x"
+        ]
+      ],
+      [
+        "verbose",
+        [
+          "--verbose"
+        ]
+      ],
+      [
+        "help",
+        [
+          "--",
+          "--help"
+        ]
+      ],
+      [
+        "--test",
+        [
+          "--test"
+        ]
+      ],
+      [
+        "u",
+        [
+          "-u",
+          "--",
+          "-k"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "array-move",
+    "repo": "array-move",
+    "family": "array-move",
+    "repository": "sindresorhus/array-move",
+    "fix": "690f7d9e2c1e556fea44cf37c5f24113387e0590",
+    "path": "index.js",
+    "entry": "commonjs",
+    "split": "search",
+    "issue": "Validate the source index before moving an item. Ignore out-of-range sources. A destination past the end appends the item. Preserve negative offsets.",
+    "visible": [
+      [
+        [
+          1,
+          2,
+          3
+        ],
+        5,
+        1
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        0,
+        20
+      ],
+      [
+        [
+          1,
+          2,
+          3
+        ],
+        -5,
+        0
+      ],
+      [
+        [
+          1,
+          2,
+          3
+        ],
+        -1,
+        0
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        0,
+        -2
+      ],
+      [
+        [
+          1,
+          2
+        ],
+        0,
+        1
+      ],
+      [
+        [],
+        1,
+        0
+      ],
+      [
+        [
+          1,
+          2
+        ],
+        -2,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "balanced-match",
+    "repo": "balanced-match",
+    "family": "balanced-match",
+    "repository": "juliangruber/balanced-match",
+    "fix": "a508f2cb510d0848684caba628355852384d85be",
+    "path": "index.js",
+    "entry": "commonjs",
+    "split": "search",
+    "issue": "When the opening and closing delimiters are identical, return the first pair and the text between them. Keep nested parsing for distinct delimiters.",
+    "visible": [
+      [
+        "\"",
+        "\"",
+        "left \"item\" right"
+      ]
+    ],
+    "hidden": [
+      [
+        "*",
+        "*",
+        "*word*"
+      ],
+      [
+        "#",
+        "#",
+        "a#b#c#d#"
+      ],
+      [
+        "[",
+        "]",
+        "x[a[b]c]z"
+      ],
+      [
+        "|",
+        "|",
+        "a||b"
+      ],
+      [
+        "(",
+        ")",
+        "(ok)"
+      ],
+      [
+        "{",
+        "}",
+        "a{b}c"
+      ]
+    ]
+  },
+  {
+    "id": "split-lines",
+    "repo": "split-lines",
+    "family": "split-lines",
+    "repository": "sindresorhus/split-lines",
+    "fix": "23ff0488986b117aed060e6392c7c0bc1d06c325",
+    "path": "index.js",
+    "entry": "commonjs",
+    "split": "search",
+    "issue": "Add an optional preserveNewlines boolean. When true keep LF or CRLF on the preceding line. Preserve empty and trailing lines and leave the default behavior unchanged.",
+    "visible": [
+      [
+        "one\ntwo",
+        {
+          "preserveNewlines": true
+        }
+      ]
+    ],
+    "hidden": [
+      [
+        "A\r\nB\nC",
+        {
+          "preserveNewlines": true
+        }
+      ],
+      [
+        "\r\n",
+        {
+          "preserveNewlines": true
+        }
+      ],
+      [
+        "",
+        {
+          "preserveNewlines": true
+        }
+      ],
+      [
+        "a\n\nb",
+        {
+          "preserveNewlines": true
+        }
+      ],
+      [
+        "hi\r\n"
+      ],
+      [
+        "xy\nz",
+        {
+          "preserveNewlines": false
+        }
+      ],
+      [
+        "a\n",
+        {
+          "preserveNewlines": true
+        }
+      ]
+    ]
+  },
+  {
+    "id": "escape-goat",
+    "repo": "escape-goat",
+    "family": "escape-goat",
+    "repository": "sindresorhus/escape-goat",
+    "fix": "f0d5024baa9049a39c27620ed97b120bf1430ef1",
+    "path": "index.js",
+    "entry": "commonjs.htmlUnescape",
+    "split": "validation",
+    "issue": "Decode HTML apostrophes spelled &#039; as well as &#39;. Decode all occurrences in a single pass.",
+    "visible": [
+      [
+        "a&#039;b"
+      ]
+    ],
+    "hidden": [
+      [
+        "&#039;&#39;"
+      ],
+      [
+        "A&#039; B&#039;"
+      ],
+      [
+        "&amp;#039;"
+      ],
+      [
+        "&#0039;"
+      ],
+      [
+        "ordinary"
+      ],
+      [
+        "&lt;p&gt;"
+      ]
+    ]
+  },
+  {
+    "id": "hex-rgb",
+    "repo": "hex-rgb",
+    "family": "hex-rgb",
+    "repository": "sindresorhus/hex-rgb",
+    "fix": "24fdfecc6329c93558562ecde1953eff86d9ea19",
+    "path": "index.js",
+    "entry": "commonjs",
+    "split": "validation",
+    "issue": "Add a numeric alpha option. It takes precedence over any alpha in the hex string, including when the option is zero. Keep all output formats.",
+    "visible": [
+      [
+        "#fff",
+        {
+          "alpha": 0.5
+        }
+      ]
+    ],
+    "hidden": [
+      [
+        "#11223380",
+        {
+          "alpha": 0
+        }
+      ],
+      [
+        "#efe0",
+        {
+          "alpha": 0.25,
+          "format": "array"
+        }
+      ],
+      [
+        "123",
+        {
+          "format": "css",
+          "alpha": 0.75
+        }
+      ],
+      [
+        "#1234"
+      ],
+      [
+        "123456"
+      ],
+      [
+        "#11223388",
+        {
+          "alpha": "1"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "is-absolute-url",
+    "repo": "is-absolute-url",
+    "family": "is-absolute-url",
+    "repository": "sindresorhus/is-absolute-url",
+    "fix": "5dff338a9aa23360211f07d18d90c4173b004986",
+    "path": "index.js",
+    "entry": "commonjs",
+    "split": "validation",
+    "issue": "A lower-case Windows drive letter followed by a colon and a backslash is mistaken for a URL. Reject such paths while keeping legitimate schemes.",
+    "visible": [
+      [
+        "c:\\tmp\\a.txt"
+      ]
+    ],
+    "hidden": [
+      [
+        "z:\\data"
+      ],
+      [
+        "a:\\bin\\b"
+      ],
+      [
+        "https://example.org"
+      ],
+      [
+        "a:foo"
+      ],
+      [
+        "mailto:a@example.com"
+      ],
+      [
+        "relative.txt"
+      ],
+      [
+        "file:///a"
+      ]
+    ]
+  },
+  {
+    "id": "leven",
+    "repo": "leven",
+    "family": "leven",
+    "repository": "sindresorhus/leven",
+    "fix": "a9c46dff10b5edad8a3bc210edc1e19756d10e9a",
+    "path": "index.js",
+    "entry": "default",
+    "split": "validation",
+    "issue": "Add an optional third argument with maxDistance. Cap the returned edit distance at this value and leave the result unchanged if the option is absent.",
+    "visible": [
+      [
+        "cat",
+        "dog",
+        {
+          "maxDistance": 2
+        }
+      ]
+    ],
+    "hidden": [
+      [
+        "",
+        "abcd",
+        {
+          "maxDistance": 1
+        }
+      ],
+      [
+        "kitten",
+        "sitting",
+        {
+          "maxDistance": 1
+        }
+      ],
+      [
+        "abc",
+        "a",
+        {
+          "maxDistance": 0
+        }
+      ],
+      [
+        "a",
+        "a",
+        {
+          "maxDistance": 1
+        }
+      ],
+      [
+        "cat",
+        "bat",
+        {
+          "maxDistance": 8
+        }
+      ],
+      [
+        "bin",
+        "bind"
+      ],
+      [
+        "cab",
+        "ba",
+        {}
+      ]
+    ]
+  },
+  {
+    "id": "regexparam",
+    "repo": "regexparam",
+    "family": "regexparam",
+    "repository": "lukeed/regexparam",
+    "fix": "3958c19ab82b0280e69fecd707912e09a8951449",
+    "path": "src/index.js",
+    "entry": "inject",
+    "split": "validation",
+    "issue": "Fill a wildcard segment (*) from values.wild when injecting a route. Omit it if no value is given. Keep required and optional named segments.",
+    "visible": [
+      [
+        "/files/*",
+        {
+          "wild": "a/b"
+        }
+      ]
+    ],
+    "hidden": [
+      [
+        "/docs/*",
+        {}
+      ],
+      [
+        "/x/:name/*",
+        {
+          "name": "p",
+          "wild": "a.txt"
+        }
+      ],
+      [
+        "/*",
+        {
+          "wild": "home"
+        }
+      ],
+      [
+        "/files/:id",
+        {
+          "id": "z"
+        }
+      ],
+      [
+        "/u/:slug?",
+        {}
+      ],
+      [
+        "/p/:n",
+        {}
+      ]
+    ]
+  },
+  {
+    "id": "rgb-hex",
+    "repo": "rgb-hex",
+    "family": "rgb-hex",
+    "repository": "sindresorhus/rgb-hex",
+    "fix": "acdb9b4202c8a4e00adc7bd733d582e451366e92",
+    "path": "index.js",
+    "entry": "default",
+    "split": "validation",
+    "issue": "Parsing an rgba string splits a long fractional alpha value into several numbers. Keep the full fraction before converting to hex and preserve numeric arguments.",
+    "visible": [
+      [
+        "rgba(0, 0, 0, 0.6666)"
+      ]
+    ],
+    "hidden": [
+      [
+        "rgba(20, 70, 160, 0.12345)"
+      ],
+      [
+        "rgba(252, 1, 0, 0.33333)"
+      ],
+      [
+        "rgba(1, 2, 3, 0.99888)"
+      ],
+      [
+        "rgb(1, 2, 3)"
+      ],
+      [
+        255,
+        128,
+        0
+      ],
+      [
+        1,
+        2,
+        3,
+        0.5
+      ]
+    ]
+  },
+  {
+    "id": "strip-json-comments",
+    "repo": "strip-json-comments",
+    "family": "strip-json-comments",
+    "repository": "sindresorhus/strip-json-comments",
+    "fix": "532a6bea666dcb6ef4143a83b27265ec15b3e9c4",
+    "path": "index.js",
+    "entry": "default",
+    "split": "validation",
+    "issue": "Preserve an unclosed block comment at the end of input verbatim. Still remove complete comments and line comments at end of file. Keep the whitespace option.",
+    "visible": [
+      [
+        "[] /*"
+      ]
+    ],
+    "hidden": [
+      [
+        "{} /* unclosed"
+      ],
+      [
+        "true/* text",
+        {
+          "whitespace": false
+        }
+      ],
+      [
+        "0 /*ok*/ /*oops"
+      ],
+      [
+        "0 // rest"
+      ],
+      [
+        "/*ok*/ 1",
+        {
+          "whitespace": false
+        }
+      ],
+      [
+        "\"/*\""
+      ],
+      [
+        "[1,2]"
+      ]
+    ]
+  },
+  {
+    "id": "mri",
+    "repo": "mri",
+    "family": "mri",
+    "repository": "lukeed/mri",
+    "fix": "713830b5bb1b159a977a07f7b1b69e73bee6b086",
+    "path": "lib/index.js",
+    "entry": "commonjs",
+    "split": "validation",
+    "issue": "An option with a null default throws during argument parsing. Accept null defaults, let explicit values override them and preserve existing flag types.",
+    "visible": [
+      [
+        [],
+        {
+          "default": {
+            "name": null
+          }
+        }
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          "--name",
+          "abc"
+        ],
+        {
+          "default": {
+            "name": null
+          }
+        }
+      ],
+      [
+        [],
+        {
+          "default": {
+            "a": null,
+            "b": true
+          }
+        }
+      ],
+      [
+        [
+          "--flag"
+        ],
+        {
+          "default": {
+            "level": null
+          }
+        }
+      ],
+      [
+        [
+          "hello"
+        ]
+      ],
+      [
+        [
+          "--verbose"
+        ],
+        {
+          "boolean": [
+            "verbose"
+          ]
+        }
+      ],
+      [
+        [],
+        {
+          "default": {
+            "label": "test"
+          }
+        }
+      ]
+    ]
+  }
+]

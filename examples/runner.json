@@ -1,0 +1,1151 @@
+{
+  "schema": "agent-autotune/suite-1",
+  "tasks": [
+    {
+      "id": "has-flag",
+      "family": "has-flag",
+      "split": "search",
+      "path": "index.js",
+      "entry": "commonjs",
+      "issue": "Resolve a bare single-letter flag as a short option only and a bare long name as a double-dash option only. Preserve explicit prefixes and the end-of-options marker.",
+      "source": "'use strict';\nmodule.exports = (flag, argv) => {\n\targv = argv || process.argv;\n\n\tconst terminatorPos = argv.indexOf('--');\n\tconst prefix = /^-{1,2}/.test(flag) ? '' : '--';\n\tlet pos = argv.indexOf(prefix + flag);\n\tpos = pos === -1 && prefix === '--' ? argv.indexOf('-' + flag) : pos;\n\n\treturn pos !== -1 && (terminatorPos === -1 ? true : pos < terminatorPos);\n};\n",
+      "files": {},
+      "origin": {
+        "parent": "94ca43d961868aedbe8181a65eb4e3b631315b6f",
+        "fix": "7e8ea8fbf135336ef174e658a9676e8e3ab467be",
+        "fixedHash": "dc0f89bdb136779f9ec062e0a2963a3ec89f45731eec9e8028907ae9f9e9034d",
+        "repository": "sindresorhus/has-flag"
+      },
+      "visible": [
+        [
+          [
+            "v",
+            [
+              "--v"
+            ]
+          ],
+          false
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "color",
+            [
+              "-color"
+            ]
+          ],
+          false
+        ],
+        [
+          [
+            "-all",
+            [
+              "-all"
+            ]
+          ],
+          true
+        ],
+        [
+          [
+            "x",
+            [
+              "-x"
+            ]
+          ],
+          true
+        ],
+        [
+          [
+            "verbose",
+            [
+              "--verbose"
+            ]
+          ],
+          true
+        ],
+        [
+          [
+            "help",
+            [
+              "--",
+              "--help"
+            ]
+          ],
+          false
+        ],
+        [
+          [
+            "--test",
+            [
+              "--test"
+            ]
+          ],
+          true
+        ],
+        [
+          [
+            "u",
+            [
+              "-u",
+              "--",
+              "-k"
+            ]
+          ],
+          true
+        ]
+      ]
+    },
+    {
+      "id": "array-move",
+      "family": "array-move",
+      "split": "search",
+      "path": "index.js",
+      "entry": "commonjs",
+      "issue": "Validate the source index before moving an item. Ignore out-of-range sources. A destination past the end appends the item. Preserve negative offsets.",
+      "source": "'use strict';\n\nconst arrayMoveMutate = (array, from, to) => {\n\tconst startIndex = to < 0 ? array.length + to : to;\n\n\tif (startIndex >= 0 && startIndex < array.length) {\n\t\tconst item = array.splice(from, 1)[0];\n\t\tarray.splice(startIndex, 0, item);\n\t}\n};\n\nconst arrayMove = (array, from, to) => {\n\tarray = [...array];\n\tarrayMoveMutate(array, from, to);\n\treturn array;\n};\n\nmodule.exports = arrayMove;\nmodule.exports.mutate = arrayMoveMutate;\n",
+      "files": {},
+      "origin": {
+        "parent": "ad75af1fb6dc1e74958bfbba3a85677050282a59",
+        "fix": "690f7d9e2c1e556fea44cf37c5f24113387e0590",
+        "fixedHash": "445b0059e37bebfcf441a12e5d119ee44338ec47b39638954df04dfc4a9a1147",
+        "repository": "sindresorhus/array-move"
+      },
+      "visible": [
+        [
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            5,
+            1
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            [
+              "a",
+              "b",
+              "c"
+            ],
+            0,
+            20
+          ],
+          [
+            "b",
+            "c",
+            "a"
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            -5,
+            0
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            -1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            0,
+            -2
+          ],
+          [
+            2,
+            3,
+            1,
+            4
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              2
+            ],
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            [],
+            1,
+            0
+          ],
+          []
+        ],
+        [
+          [
+            [
+              1,
+              2
+            ],
+            -2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "balanced-match",
+      "family": "balanced-match",
+      "split": "search",
+      "path": "index.js",
+      "entry": "commonjs",
+      "issue": "When the opening and closing delimiters are identical, return the first pair and the text between them. Keep nested parsing for distinct delimiters.",
+      "source": "'use strict';\nmodule.exports = balanced;\nfunction balanced(a, b, str) {\n  if (a instanceof RegExp) a = maybeMatch(a, str);\n  if (b instanceof RegExp) b = maybeMatch(b, str);\n\n  var r = range(a, b, str);\n\n  return r && {\n    start: r[0],\n    end: r[1],\n    pre: str.slice(0, r[0]),\n    body: str.slice(r[0] + a.length, r[1]),\n    post: str.slice(r[1] + b.length)\n  };\n}\n\nfunction maybeMatch(reg, str) {\n  var m = str.match(reg);\n  return m ? m[0] : null;\n}\n\nbalanced.range = range;\nfunction range(a, b, str) {\n  var begs, beg, left, right, result;\n  var ai = str.indexOf(a);\n  var bi = str.indexOf(b, ai + 1);\n  var i = ai;\n\n  if (ai >= 0 && bi > 0) {\n    begs = [];\n    left = str.length;\n\n    while (i >= 0 && !result) {\n      if (i == ai) {\n        begs.push(i);\n        ai = str.indexOf(a, i + 1);\n      } else if (begs.length == 1) {\n        result = [ begs.pop(), bi ];\n      } else {\n        beg = begs.pop();\n        if (beg < left) {\n          left = beg;\n          right = bi;\n        }\n\n        bi = str.indexOf(b, i + 1);\n      }\n\n      i = ai < bi && ai >= 0 ? ai : bi;\n    }\n\n    if (begs.length) {\n      result = [ left, right ];\n    }\n  }\n\n  return result;\n}\n",
+      "files": {},
+      "origin": {
+        "parent": "6b08b36beba0c7b1225900a282506bde8ac4d52e",
+        "fix": "a508f2cb510d0848684caba628355852384d85be",
+        "fixedHash": "06e4d0037715251cb3be2b2db063662f555b3538d9e30a9c517a54374d941cbc",
+        "repository": "juliangruber/balanced-match"
+      },
+      "visible": [
+        [
+          [
+            "\"",
+            "\"",
+            "left \"item\" right"
+          ],
+          {
+            "start": 5,
+            "end": 10,
+            "pre": "left ",
+            "body": "item",
+            "post": " right"
+          }
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "*",
+            "*",
+            "*word*"
+          ],
+          {
+            "start": 0,
+            "end": 5,
+            "pre": "",
+            "body": "word",
+            "post": ""
+          }
+        ],
+        [
+          [
+            "#",
+            "#",
+            "a#b#c#d#"
+          ],
+          {
+            "start": 1,
+            "end": 3,
+            "pre": "a",
+            "body": "b",
+            "post": "c#d#"
+          }
+        ],
+        [
+          [
+            "[",
+            "]",
+            "x[a[b]c]z"
+          ],
+          {
+            "start": 1,
+            "end": 7,
+            "pre": "x",
+            "body": "a[b]c",
+            "post": "z"
+          }
+        ],
+        [
+          [
+            "|",
+            "|",
+            "a||b"
+          ],
+          {
+            "start": 1,
+            "end": 2,
+            "pre": "a",
+            "body": "",
+            "post": "b"
+          }
+        ],
+        [
+          [
+            "(",
+            ")",
+            "(ok)"
+          ],
+          {
+            "start": 0,
+            "end": 3,
+            "pre": "",
+            "body": "ok",
+            "post": ""
+          }
+        ],
+        [
+          [
+            "{",
+            "}",
+            "a{b}c"
+          ],
+          {
+            "start": 1,
+            "end": 3,
+            "pre": "a",
+            "body": "b",
+            "post": "c"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "split-lines",
+      "family": "split-lines",
+      "split": "search",
+      "path": "index.js",
+      "entry": "commonjs",
+      "issue": "Add an optional preserveNewlines boolean. When true keep LF or CRLF on the preceding line. Preserve empty and trailing lines and leave the default behavior unchanged.",
+      "source": "'use strict';\nmodule.exports = function (str) {\n\tif (typeof str !== 'string') {\n\t\tthrow new TypeError('Expected a string');\n\t}\n\n\treturn str.split(/\\r?\\n/);\n};\n",
+      "files": {},
+      "origin": {
+        "parent": "553c1d2308c83eaa4cd1cf4c331513ffa4479beb",
+        "fix": "23ff0488986b117aed060e6392c7c0bc1d06c325",
+        "fixedHash": "9d2b3601f77645478dcecd929114956758d95012b10efaafef53547b0db5cc81",
+        "repository": "sindresorhus/split-lines"
+      },
+      "visible": [
+        [
+          [
+            "one\ntwo",
+            {
+              "preserveNewlines": true
+            }
+          ],
+          [
+            "one\n",
+            "two"
+          ]
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "A\r\nB\nC",
+            {
+              "preserveNewlines": true
+            }
+          ],
+          [
+            "A\r\n",
+            "B\n",
+            "C"
+          ]
+        ],
+        [
+          [
+            "\r\n",
+            {
+              "preserveNewlines": true
+            }
+          ],
+          [
+            "\r\n",
+            ""
+          ]
+        ],
+        [
+          [
+            "",
+            {
+              "preserveNewlines": true
+            }
+          ],
+          [
+            ""
+          ]
+        ],
+        [
+          [
+            "a\n\nb",
+            {
+              "preserveNewlines": true
+            }
+          ],
+          [
+            "a\n",
+            "\n",
+            "b"
+          ]
+        ],
+        [
+          [
+            "hi\r\n"
+          ],
+          [
+            "hi",
+            ""
+          ]
+        ],
+        [
+          [
+            "xy\nz",
+            {
+              "preserveNewlines": false
+            }
+          ],
+          [
+            "xy",
+            "z"
+          ]
+        ],
+        [
+          [
+            "a\n",
+            {
+              "preserveNewlines": true
+            }
+          ],
+          [
+            "a\n",
+            ""
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "escape-goat",
+      "family": "escape-goat",
+      "split": "validation",
+      "path": "index.js",
+      "entry": "commonjs.htmlUnescape",
+      "issue": "Decode HTML apostrophes spelled &#039; as well as &#39;. Decode all occurrences in a single pass.",
+      "source": "'use strict';\n\nexports.htmlEscape = string => string\n\t.replace(/&/g, '&amp;')\n\t.replace(/\"/g, '&quot;')\n\t.replace(/'/g, '&#39;')\n\t.replace(/</g, '&lt;')\n\t.replace(/>/g, '&gt;');\n\nexports.htmlUnescape = htmlString => htmlString\n\t.replace(/&gt;/g, '>')\n\t.replace(/&lt;/g, '<')\n\t.replace(/&#39;/g, '\\'')\n\t.replace(/&quot;/g, '\"')\n\t.replace(/&amp;/g, '&');\n\nexports.htmlEscapeTag = (strings, ...values) => {\n\tlet output = strings[0];\n\tfor (let i = 0; i < values.length; i++) {\n\t\toutput = output + exports.htmlEscape(String(values[i])) + strings[i + 1];\n\t}\n\n\treturn output;\n};\n\nexports.htmlUnescapeTag = (strings, ...values) => {\n\tlet output = strings[0];\n\tfor (let i = 0; i < values.length; i++) {\n\t\toutput = output + exports.htmlUnescape(String(values[i])) + strings[i + 1];\n\t}\n\n\treturn output;\n};\n",
+      "files": {},
+      "origin": {
+        "parent": "77f2219474d9680d8039c2f8e2649f11900e7e09",
+        "fix": "f0d5024baa9049a39c27620ed97b120bf1430ef1",
+        "fixedHash": "e963c05053adf4f814b93c0baf16eae9cdf5f526891dc015c5c6944365df4613",
+        "repository": "sindresorhus/escape-goat"
+      },
+      "visible": [
+        [
+          [
+            "a&#039;b"
+          ],
+          "a'b"
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "&#039;&#39;"
+          ],
+          "''"
+        ],
+        [
+          [
+            "A&#039; B&#039;"
+          ],
+          "A' B'"
+        ],
+        [
+          [
+            "&amp;#039;"
+          ],
+          "&#039;"
+        ],
+        [
+          [
+            "&#0039;"
+          ],
+          "&#0039;"
+        ],
+        [
+          [
+            "ordinary"
+          ],
+          "ordinary"
+        ],
+        [
+          [
+            "&lt;p&gt;"
+          ],
+          "<p>"
+        ]
+      ]
+    },
+    {
+      "id": "hex-rgb",
+      "family": "hex-rgb",
+      "split": "validation",
+      "path": "index.js",
+      "entry": "commonjs",
+      "issue": "Add a numeric alpha option. It takes precedence over any alpha in the hex string, including when the option is zero. Keep all output formats.",
+      "source": "'use strict';\n\nconst hexCharacters = 'a-f\\\\d';\nconst match3or4Hex = `#?[${hexCharacters}]{3}[${hexCharacters}]?`;\nconst match6or8Hex = `#?[${hexCharacters}]{6}([${hexCharacters}]{2})?`;\nconst nonHexChars = new RegExp(`[^#${hexCharacters}]`, 'gi');\nconst validHexSize = new RegExp(`^${match3or4Hex}$|^${match6or8Hex}$`, 'i');\n\nmodule.exports = (hex, options = {}) => {\n\tif (typeof hex !== 'string' || nonHexChars.test(hex) || !validHexSize.test(hex)) {\n\t\tthrow new TypeError('Expected a valid hex string');\n\t}\n\n\thex = hex.replace(/^#/, '');\n\tlet alpha = 1;\n\n\tif (hex.length === 8) {\n\t\talpha = Number.parseInt(hex.slice(6, 8), 16) / 255;\n\t\thex = hex.slice(0, 6);\n\t}\n\n\tif (hex.length === 4) {\n\t\talpha = Number.parseInt(hex.slice(3, 4).repeat(2), 16) / 255;\n\t\thex = hex.slice(0, 3);\n\t}\n\n\tif (hex.length === 3) {\n\t\thex = hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2];\n\t}\n\n\tconst number = Number.parseInt(hex, 16);\n\tconst red = number >> 16;\n\tconst green = (number >> 8) & 255;\n\tconst blue = number & 255;\n\n\tif (options.format === 'array') {\n\t\treturn [red, green, blue, alpha];\n\t}\n\n\tif (options.format === 'css') {\n\t\tconst alphaString = alpha === 1 ? '' : ` / ${Number((alpha * 100).toFixed(2))}%`;\n\t\treturn `rgb(${red} ${green} ${blue}${alphaString})`;\n\t}\n\n\treturn {red, green, blue, alpha};\n};\n",
+      "files": {},
+      "origin": {
+        "parent": "70f665a7f81604ed5487ba310f2f11052f0024cd",
+        "fix": "24fdfecc6329c93558562ecde1953eff86d9ea19",
+        "fixedHash": "a76283cc2b4715f0780d50f24ee8056958f169f36cfbc6c3c9363fcf7df3fb31",
+        "repository": "sindresorhus/hex-rgb"
+      },
+      "visible": [
+        [
+          [
+            "#fff",
+            {
+              "alpha": 0.5
+            }
+          ],
+          {
+            "red": 255,
+            "green": 255,
+            "blue": 255,
+            "alpha": 0.5
+          }
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "#11223380",
+            {
+              "alpha": 0
+            }
+          ],
+          {
+            "red": 17,
+            "green": 34,
+            "blue": 51,
+            "alpha": 0
+          }
+        ],
+        [
+          [
+            "#efe0",
+            {
+              "alpha": 0.25,
+              "format": "array"
+            }
+          ],
+          [
+            238,
+            255,
+            238,
+            0.25
+          ]
+        ],
+        [
+          [
+            "123",
+            {
+              "format": "css",
+              "alpha": 0.75
+            }
+          ],
+          "rgb(17 34 51 / 75%)"
+        ],
+        [
+          [
+            "#1234"
+          ],
+          {
+            "red": 17,
+            "green": 34,
+            "blue": 51,
+            "alpha": 0.26666666666666666
+          }
+        ],
+        [
+          [
+            "123456"
+          ],
+          {
+            "red": 18,
+            "green": 52,
+            "blue": 86,
+            "alpha": 1
+          }
+        ],
+        [
+          [
+            "#11223388",
+            {
+              "alpha": "1"
+            }
+          ],
+          {
+            "red": 17,
+            "green": 34,
+            "blue": 51,
+            "alpha": 0.5333333333333333
+          }
+        ]
+      ]
+    },
+    {
+      "id": "is-absolute-url",
+      "family": "is-absolute-url",
+      "split": "validation",
+      "path": "index.js",
+      "entry": "commonjs",
+      "issue": "A lower-case Windows drive letter followed by a colon and a backslash is mistaken for a URL. Reject such paths while keeping legitimate schemes.",
+      "source": "'use strict';\n\nmodule.exports = url => {\n\tif (typeof url !== 'string') {\n\t\tthrow new TypeError(`Expected a \\`string\\`, got \\`${typeof url}\\``);\n\t}\n\n\treturn /^[a-z][a-z\\d+.-]*:/.test(url);\n};\n",
+      "files": {},
+      "origin": {
+        "parent": "1db80591170658ace884382d494f26466a6c4f8d",
+        "fix": "5dff338a9aa23360211f07d18d90c4173b004986",
+        "fixedHash": "94b2b5139cb19828fc45022b8b82a6c675671cf90e5d925bbf3c33b142a4cb29",
+        "repository": "sindresorhus/is-absolute-url"
+      },
+      "visible": [
+        [
+          [
+            "c:\\tmp\\a.txt"
+          ],
+          false
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "z:\\data"
+          ],
+          false
+        ],
+        [
+          [
+            "a:\\bin\\b"
+          ],
+          false
+        ],
+        [
+          [
+            "https://example.org"
+          ],
+          true
+        ],
+        [
+          [
+            "a:foo"
+          ],
+          true
+        ],
+        [
+          [
+            "mailto:a@example.com"
+          ],
+          true
+        ],
+        [
+          [
+            "relative.txt"
+          ],
+          false
+        ],
+        [
+          [
+            "file:///a"
+          ],
+          true
+        ]
+      ]
+    },
+    {
+      "id": "leven",
+      "family": "leven",
+      "split": "validation",
+      "path": "index.js",
+      "entry": "default",
+      "issue": "Add an optional third argument with maxDistance. Cap the returned edit distance at this value and leave the result unchanged if the option is absent.",
+      "source": "const array = [];\nconst characterCodeCache = [];\n\nexport default function leven(first, second) {\n\tif (first === second) {\n\t\treturn 0;\n\t}\n\n\tconst swap = first;\n\n\t// Swapping the strings if `a` is longer than `b` so we know which one is the\n\t// shortest & which one is the longest\n\tif (first.length > second.length) {\n\t\tfirst = second;\n\t\tsecond = swap;\n\t}\n\n\tlet firstLength = first.length;\n\tlet secondLength = second.length;\n\n\t// Performing suffix trimming:\n\t// We can linearly drop suffix common to both strings since they\n\t// don't increase distance at all\n\t// Note: `~-` is the bitwise way to perform a `- 1` operation\n\twhile (firstLength > 0 && (first.charCodeAt(~-firstLength) === second.charCodeAt(~-secondLength))) {\n\t\tfirstLength--;\n\t\tsecondLength--;\n\t}\n\n\t// Performing prefix trimming\n\t// We can linearly drop prefix common to both strings since they\n\t// don't increase distance at all\n\tlet start = 0;\n\n\twhile (start < firstLength && (first.charCodeAt(start) === second.charCodeAt(start))) {\n\t\tstart++;\n\t}\n\n\tfirstLength -= start;\n\tsecondLength -= start;\n\n\tif (firstLength === 0) {\n\t\treturn secondLength;\n\t}\n\n\tlet bCharacterCode;\n\tlet result;\n\tlet temporary;\n\tlet temporary2;\n\tlet index = 0;\n\tlet index2 = 0;\n\n\twhile (index < firstLength) {\n\t\tcharacterCodeCache[index] = first.charCodeAt(start + index);\n\t\tarray[index] = ++index;\n\t}\n\n\twhile (index2 < secondLength) {\n\t\tbCharacterCode = second.charCodeAt(start + index2);\n\t\ttemporary = index2++;\n\t\tresult = index2;\n\n\t\tfor (index = 0; index < firstLength; index++) {\n\t\t\ttemporary2 = bCharacterCode === characterCodeCache[index] ? temporary : temporary + 1;\n\t\t\ttemporary = array[index];\n\t\t\t// eslint-disable-next-line no-multi-assign\n\t\t\tresult = array[index] = temporary > result\n\t\t\t\t? (temporary2 > result ? result + 1 : temporary2)\n\t\t\t\t: (temporary2 > temporary ? temporary + 1 : temporary2);\n\t\t}\n\t}\n\n\treturn result;\n}\n",
+      "files": {},
+      "origin": {
+        "parent": "a94ecd152831d62cbf67931d17786d498305056d",
+        "fix": "a9c46dff10b5edad8a3bc210edc1e19756d10e9a",
+        "fixedHash": "413a7f72a2ede60f9a97e986b7cc20d4660cadf7b2641de5fc3ce97561a684a3",
+        "repository": "sindresorhus/leven"
+      },
+      "visible": [
+        [
+          [
+            "cat",
+            "dog",
+            {
+              "maxDistance": 2
+            }
+          ],
+          2
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "",
+            "abcd",
+            {
+              "maxDistance": 1
+            }
+          ],
+          1
+        ],
+        [
+          [
+            "kitten",
+            "sitting",
+            {
+              "maxDistance": 1
+            }
+          ],
+          1
+        ],
+        [
+          [
+            "abc",
+            "a",
+            {
+              "maxDistance": 0
+            }
+          ],
+          0
+        ],
+        [
+          [
+            "a",
+            "a",
+            {
+              "maxDistance": 1
+            }
+          ],
+          0
+        ],
+        [
+          [
+            "cat",
+            "bat",
+            {
+              "maxDistance": 8
+            }
+          ],
+          1
+        ],
+        [
+          [
+            "bin",
+            "bind"
+          ],
+          1
+        ],
+        [
+          [
+            "cab",
+            "ba",
+            {}
+          ],
+          2
+        ]
+      ]
+    },
+    {
+      "id": "regexparam",
+      "family": "regexparam",
+      "split": "validation",
+      "path": "src/index.js",
+      "entry": "inject",
+      "issue": "Fill a wildcard segment (*) from values.wild when injecting a route. Omit it if no value is given. Keep required and optional named segments.",
+      "source": "export function parse(str, loose) {\n\tif (str instanceof RegExp) return { keys:false, pattern:str };\n\tvar c, o, tmp, ext, keys=[], pattern='', arr = str.split('/');\n\tarr[0] || arr.shift();\n\n\twhile (tmp = arr.shift()) {\n\t\tc = tmp[0];\n\t\tif (c === '*') {\n\t\t\tkeys.push('wild');\n\t\t\tpattern += '/(.*)';\n\t\t} else if (c === ':') {\n\t\t\to = tmp.indexOf('?', 1);\n\t\t\text = tmp.indexOf('.', 1);\n\t\t\tkeys.push( tmp.substring(1, !!~o ? o : !!~ext ? ext : tmp.length) );\n\t\t\tpattern += !!~o && !~ext ? '(?:/([^/]+?))?' : '/([^/]+?)';\n\t\t\tif (!!~ext) pattern += (!!~o ? '?' : '') + '\\\\' + tmp.substring(ext);\n\t\t} else {\n\t\t\tpattern += '/' + tmp;\n\t\t}\n\t}\n\n\treturn {\n\t\tkeys: keys,\n\t\tpattern: new RegExp('^' + pattern + (loose ? '(?=$|\\/)' : '\\/?$'), 'i')\n\t};\n}\n\nvar RGX = /*#__PURE__*/ /(\\/|^)([:*][^\\/]*?)(\\?)?(?=[\\/.]|$)/g;\n\n// error if key missing?\nexport function inject(route, values) {\n\treturn route.replace(RGX, (_, start, key, optional) => {\n\t\tif (_ = values[key.substring(1)]) return '/' + _;\n\t\treturn optional ? '' : '/' + key;\n\t});\n}\n",
+      "files": {},
+      "origin": {
+        "parent": "9c1a166eba3432d41c5cc58435ede7a6899da726",
+        "fix": "3958c19ab82b0280e69fecd707912e09a8951449",
+        "fixedHash": "56fd572fdf3dc7289fef3db6c29b97a83941ad51b755e7c8dcc75165df779a7e",
+        "repository": "lukeed/regexparam"
+      },
+      "visible": [
+        [
+          [
+            "/files/*",
+            {
+              "wild": "a/b"
+            }
+          ],
+          "/files/a/b"
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "/docs/*",
+            {}
+          ],
+          "/docs"
+        ],
+        [
+          [
+            "/x/:name/*",
+            {
+              "name": "p",
+              "wild": "a.txt"
+            }
+          ],
+          "/x/p/a.txt"
+        ],
+        [
+          [
+            "/*",
+            {
+              "wild": "home"
+            }
+          ],
+          "/home"
+        ],
+        [
+          [
+            "/files/:id",
+            {
+              "id": "z"
+            }
+          ],
+          "/files/z"
+        ],
+        [
+          [
+            "/u/:slug?",
+            {}
+          ],
+          "/u"
+        ],
+        [
+          [
+            "/p/:n",
+            {}
+          ],
+          "/p/:n"
+        ]
+      ]
+    },
+    {
+      "id": "rgb-hex",
+      "family": "rgb-hex",
+      "split": "validation",
+      "path": "index.js",
+      "entry": "default",
+      "issue": "Parsing an rgba string splits a long fractional alpha value into several numbers. Keep the full fraction before converting to hex and preserve numeric arguments.",
+      "source": "export default function rgbHex(red, green, blue, alpha) {\n\tconst isPercent = (red + (alpha || '')).toString().includes('%');\n\n\tif (typeof red === 'string') {\n\t\t[red, green, blue, alpha] = red.match(/(0?\\.?\\d{1,3})%?\\b/g).map(component => Number(component));\n\t} else if (alpha !== undefined) {\n\t\talpha = Number.parseFloat(alpha);\n\t}\n\n\tif (typeof red !== 'number' ||\n\t\ttypeof green !== 'number' ||\n\t\ttypeof blue !== 'number' ||\n\t\tred > 255 ||\n\t\tgreen > 255 ||\n\t\tblue > 255\n\t) {\n\t\tthrow new TypeError('Expected three numbers below 256');\n\t}\n\n\tif (typeof alpha === 'number') {\n\t\tif (!isPercent && alpha >= 0 && alpha <= 1) {\n\t\t\talpha = Math.round(255 * alpha);\n\t\t} else if (isPercent && alpha >= 0 && alpha <= 100) {\n\t\t\talpha = Math.round(255 * alpha / 100);\n\t\t} else {\n\t\t\tthrow new TypeError(`Expected alpha value (${alpha}) as a fraction or percentage`);\n\t\t}\n\n\t\talpha = (alpha | 1 << 8).toString(16).slice(1); // eslint-disable-line no-mixed-operators\n\t} else {\n\t\talpha = '';\n\t}\n\n\t// TODO: Remove this ignore comment.\n\t// eslint-disable-next-line no-mixed-operators\n\treturn ((blue | green << 8 | red << 16) | 1 << 24).toString(16).slice(1) + alpha;\n}\n",
+      "files": {},
+      "origin": {
+        "parent": "2c4f9da2d3fffc84ac4a69575fdf1b1443a22ad7",
+        "fix": "acdb9b4202c8a4e00adc7bd733d582e451366e92",
+        "fixedHash": "ba86679226c436862562f235c43792f5bceeb42debaf75f8f7c97152717cdf9c",
+        "repository": "sindresorhus/rgb-hex"
+      },
+      "visible": [
+        [
+          [
+            "rgba(0, 0, 0, 0.6666)"
+          ],
+          "000000aa"
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "rgba(20, 70, 160, 0.12345)"
+          ],
+          "1446a01f"
+        ],
+        [
+          [
+            "rgba(252, 1, 0, 0.33333)"
+          ],
+          "fc010055"
+        ],
+        [
+          [
+            "rgba(1, 2, 3, 0.99888)"
+          ],
+          "010203ff"
+        ],
+        [
+          [
+            "rgb(1, 2, 3)"
+          ],
+          "010203"
+        ],
+        [
+          [
+            255,
+            128,
+            0
+          ],
+          "ff8000"
+        ],
+        [
+          [
+            1,
+            2,
+            3,
+            0.5
+          ],
+          "01020380"
+        ]
+      ]
+    },
+    {
+      "id": "strip-json-comments",
+      "family": "strip-json-comments",
+      "split": "validation",
+      "path": "index.js",
+      "entry": "default",
+      "issue": "Preserve an unclosed block comment at the end of input verbatim. Still remove complete comments and line comments at end of file. Keep the whitespace option.",
+      "source": "const singleComment = Symbol('singleComment');\nconst multiComment = Symbol('multiComment');\n\nconst stripWithoutWhitespace = () => '';\n\n// Replace all characters except ASCII spaces, tabs and line endings with regular spaces to ensure valid JSON output.\nconst stripWithWhitespace = (string, start, end) => string.slice(start, end).replace(/[^ \\t\\r\\n]/g, ' ');\n\nconst isEscaped = (jsonString, quotePosition) => {\n\tlet index = quotePosition - 1;\n\tlet backslashCount = 0;\n\n\twhile (jsonString[index] === '\\\\') {\n\t\tindex -= 1;\n\t\tbackslashCount += 1;\n\t}\n\n\treturn Boolean(backslashCount % 2);\n};\n\nexport default function stripJsonComments(jsonString, {whitespace = true, trailingCommas = false} = {}) {\n\tif (typeof jsonString !== 'string') {\n\t\tthrow new TypeError(`Expected argument \\`jsonString\\` to be a \\`string\\`, got \\`${typeof jsonString}\\``);\n\t}\n\n\tconst strip = whitespace ? stripWithWhitespace : stripWithoutWhitespace;\n\n\tlet isInsideString = false;\n\tlet isInsideComment = false;\n\tlet offset = 0;\n\tlet buffer = '';\n\tlet result = '';\n\tlet commaIndex = -1;\n\n\tfor (let index = 0; index < jsonString.length; index++) {\n\t\tconst currentCharacter = jsonString[index];\n\t\tconst nextCharacter = jsonString[index + 1];\n\n\t\tif (!isInsideComment && currentCharacter === '\"') {\n\t\t\t// Enter or exit string\n\t\t\tconst escaped = isEscaped(jsonString, index);\n\t\t\tif (!escaped) {\n\t\t\t\tisInsideString = !isInsideString;\n\t\t\t}\n\t\t}\n\n\t\tif (isInsideString) {\n\t\t\tcontinue;\n\t\t}\n\n\t\tif (!isInsideComment && currentCharacter + nextCharacter === '//') {\n\t\t\t// Enter single-line comment\n\t\t\tbuffer += jsonString.slice(offset, index);\n\t\t\toffset = index;\n\t\t\tisInsideComment = singleComment;\n\t\t\tindex++;\n\t\t} else if (isInsideComment === singleComment && currentCharacter + nextCharacter === '\\r\\n') {\n\t\t\t// Exit single-line comment via \\r\\n\n\t\t\tindex++;\n\t\t\tisInsideComment = false;\n\t\t\tbuffer += strip(jsonString, offset, index);\n\t\t\toffset = index;\n\t\t\tcontinue;\n\t\t} else if (isInsideComment === singleComment && currentCharacter === '\\n') {\n\t\t\t// Exit single-line comment via \\n\n\t\t\tisInsideComment = false;\n\t\t\tbuffer += strip(jsonString, offset, index);\n\t\t\toffset = index;\n\t\t} else if (!isInsideComment && currentCharacter + nextCharacter === '/*') {\n\t\t\t// Enter multiline comment\n\t\t\tbuffer += jsonString.slice(offset, index);\n\t\t\toffset = index;\n\t\t\tisInsideComment = multiComment;\n\t\t\tindex++;\n\t\t\tcontinue;\n\t\t} else if (isInsideComment === multiComment && currentCharacter + nextCharacter === '*/') {\n\t\t\t// Exit multiline comment\n\t\t\tindex++;\n\t\t\tisInsideComment = false;\n\t\t\tbuffer += strip(jsonString, offset, index + 1);\n\t\t\toffset = index + 1;\n\t\t\tcontinue;\n\t\t} else if (trailingCommas && !isInsideComment) {\n\t\t\tif (commaIndex !== -1) {\n\t\t\t\tif (currentCharacter === '}' || currentCharacter === ']') {\n\t\t\t\t\t// Strip trailing comma\n\t\t\t\t\tbuffer += jsonString.slice(offset, index);\n\t\t\t\t\tresult += strip(buffer, 0, 1) + buffer.slice(1);\n\t\t\t\t\tbuffer = '';\n\t\t\t\t\toffset = index;\n\t\t\t\t\tcommaIndex = -1;\n\t\t\t\t} else if (currentCharacter !== ' ' && currentCharacter !== '\\t' && currentCharacter !== '\\r' && currentCharacter !== '\\n') {\n\t\t\t\t\t// Hit non-whitespace following a comma; comma is not trailing\n\t\t\t\t\tbuffer += jsonString.slice(offset, index);\n\t\t\t\t\toffset = index;\n\t\t\t\t\tcommaIndex = -1;\n\t\t\t\t}\n\t\t\t} else if (currentCharacter === ',') {\n\t\t\t\t// Flush buffer prior to this point, and save new comma index\n\t\t\t\tresult += buffer + jsonString.slice(offset, index);\n\t\t\t\tbuffer = '';\n\t\t\t\toffset = index;\n\t\t\t\tcommaIndex = index;\n\t\t\t}\n\t\t}\n\t}\n\n\treturn result + buffer + (isInsideComment ? strip(jsonString.slice(offset)) : jsonString.slice(offset));\n}\n",
+      "files": {},
+      "origin": {
+        "parent": "ba1182cbeae33349b8f8d6094d34772d631ac7d4",
+        "fix": "532a6bea666dcb6ef4143a83b27265ec15b3e9c4",
+        "fixedHash": "ec8742cbe7e3fde45b0765cad94aed4ddfde7c677d895d3c6c67be3ee52a5dae",
+        "repository": "sindresorhus/strip-json-comments"
+      },
+      "visible": [
+        [
+          [
+            "[] /*"
+          ],
+          "[] /*"
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            "{} /* unclosed"
+          ],
+          "{} /* unclosed"
+        ],
+        [
+          [
+            "true/* text",
+            {
+              "whitespace": false
+            }
+          ],
+          "true/* text"
+        ],
+        [
+          [
+            "0 /*ok*/ /*oops"
+          ],
+          "0        /*oops"
+        ],
+        [
+          [
+            "0 // rest"
+          ],
+          "0        "
+        ],
+        [
+          [
+            "/*ok*/ 1",
+            {
+              "whitespace": false
+            }
+          ],
+          " 1"
+        ],
+        [
+          [
+            "\"/*\""
+          ],
+          "\"/*\""
+        ],
+        [
+          [
+            "[1,2]"
+          ],
+          "[1,2]"
+        ]
+      ]
+    },
+    {
+      "id": "mri",
+      "family": "mri",
+      "split": "validation",
+      "path": "lib/index.js",
+      "entry": "commonjs",
+      "issue": "An option with a null default throws during argument parsing. Accept null defaults, let explicit values override them and preserve existing flag types.",
+      "source": "function toArr(any) {\n\treturn any == null ? [] : Array.isArray(any) ? any : [any];\n}\n\nfunction toVal(out, key, val, opts) {\n\tvar x, old=out[key], nxt=(\n\t\t!!~opts.string.indexOf(key) ? (val == null || val === true ? '' : String(val))\n\t\t: !!~opts.boolean.indexOf(key) ? (val === 'false' ? false : val === 'true' || (out._.push((x = +val,x * 0 === 0) ? x : val),!!val))\n\t\t: typeof val === 'boolean' ? val\n\t\t: (x = +val,x * 0 === 0) ? x : val\n\t);\n\tout[key] = old == null ? nxt : (Array.isArray(old) ? old.concat(nxt) : [old, nxt]);\n}\n\nmodule.exports = function (args, opts) {\n\targs = args || [];\n\topts = opts || {};\n\n\tvar k, arr, arg, name, val, out={ _:[] };\n\tvar i=0, j=0, idx=0, len=args.length;\n\n\tconst alibi = opts.alias !== void 0;\n\tconst strict = opts.unknown !== void 0;\n\tconst defaults = opts.default !== void 0;\n\n\topts.alias = opts.alias || {};\n\topts.string = toArr(opts.string);\n\topts.boolean = toArr(opts.boolean);\n\n\tif (alibi) {\n\t\tfor (k in opts.alias) {\n\t\t\tarr = opts.alias[k] = toArr(opts.alias[k]);\n\t\t\tfor (i=0; i < arr.length; i++) {\n\t\t\t\t(opts.alias[arr[i]] = arr.concat(k)).splice(i, 1);\n\t\t\t}\n\t\t}\n\t}\n\n\topts.boolean.forEach(key => {\n\t\topts.boolean = opts.boolean.concat(opts.alias[key] = opts.alias[key] || []);\n\t});\n\n\topts.string.forEach(key => {\n\t\topts.string = opts.string.concat(opts.alias[key] = opts.alias[key] || []);\n\t});\n\n\tif (defaults) {\n\t\tfor (k in opts.default) {\n\t\t\topts.alias[k] = opts.alias[k] || [];\n\t\t\topts[typeof opts.default[k]].push(k);\n\t\t}\n\t}\n\n\tconst keys = strict ? Object.keys(opts.alias) : [];\n\n\tfor (i=0; i < len; i++) {\n\t\targ = args[i];\n\n\t\tif (arg === '--') {\n\t\t\tout._ = out._.concat(args.slice(++i));\n\t\t\tbreak;\n\t\t}\n\n\t\tfor (j=0; j < arg.length; j++) {\n\t\t\tif (arg.charCodeAt(j) !== 45) break; // \"-\"\n\t\t}\n\n\t\tif (j === 0) {\n\t\t\tout._.push(arg);\n\t\t} else if (arg.substring(j, j + 3) === 'no-') {\n\t\t\tname = arg.substring(j + 3);\n\t\t\tif (strict && !~keys.indexOf(name)) {\n\t\t\t\treturn opts.unknown(arg);\n\t\t\t}\n\t\t\tout[name] = false;\n\t\t} else {\n\t\t\tfor (idx=j+1; idx < arg.length; idx++) {\n\t\t\t\tif (arg.charCodeAt(idx) === 61) break; // \"=\"\n\t\t\t}\n\n\t\t\tname = arg.substring(j, idx);\n\t\t\tval = arg.substring(++idx) || (i+1 === len || (''+args[i+1]).charCodeAt(0) === 45 || args[++i]);\n\t\t\tarr = (j === 2 ? [name] : name);\n\n\t\t\tfor (idx=0; idx < arr.length; idx++) {\n\t\t\t\tname = arr[idx];\n\t\t\t\tif (strict && !~keys.indexOf(name)) return opts.unknown('-'.repeat(j) + name);\n\t\t\t\ttoVal(out, name, (idx + 1 < arr.length) || val, opts);\n\t\t\t}\n\t\t}\n\t}\n\n\tif (defaults) {\n\t\tfor (k in opts.default) {\n\t\t\tif (out[k] === void 0) {\n\t\t\t\tout[k] = opts.default[k];\n\t\t\t}\n\t\t}\n\t}\n\n\tif (alibi) {\n\t\tfor (k in out) {\n\t\t\tarr = opts.alias[k] || [];\n\t\t\twhile (arr.length > 0) {\n\t\t\t\tout[arr.shift()] = out[k];\n\t\t\t}\n\t\t}\n\t}\n\n\treturn out;\n}\n",
+      "files": {},
+      "origin": {
+        "parent": "ad57e8b9f7d8599633c6db1e7562b974e4d88143",
+        "fix": "713830b5bb1b159a977a07f7b1b69e73bee6b086",
+        "fixedHash": "0252b8a4f93d9573f03a8b7114f762cba3bbbb3f5660d82324fc4e1ea759c4ef",
+        "repository": "lukeed/mri"
+      },
+      "visible": [
+        [
+          [
+            [],
+            {
+              "default": {
+                "name": null
+              }
+            }
+          ],
+          {
+            "_": [],
+            "name": null
+          }
+        ]
+      ],
+      "hidden": [
+        [
+          [
+            [
+              "--name",
+              "abc"
+            ],
+            {
+              "default": {
+                "name": null
+              }
+            }
+          ],
+          {
+            "_": [],
+            "name": "abc"
+          }
+        ],
+        [
+          [
+            [],
+            {
+              "default": {
+                "a": null,
+                "b": true
+              }
+            }
+          ],
+          {
+            "_": [],
+            "a": null,
+            "b": true
+          }
+        ],
+        [
+          [
+            [
+              "--flag"
+            ],
+            {
+              "default": {
+                "level": null
+              }
+            }
+          ],
+          {
+            "_": [],
+            "flag": true,
+            "level": null
+          }
+        ],
+        [
+          [
+            [
+              "hello"
+            ]
+          ],
+          {
+            "_": [
+              "hello"
+            ]
+          }
+        ],
+        [
+          [
+            [
+              "--verbose"
+            ],
+            {
+              "boolean": [
+                "verbose"
+              ]
+            }
+          ],
+          {
+            "_": [
+              1
+            ],
+            "verbose": true
+          }
+        ],
+        [
+          [
+            [],
+            {
+              "default": {
+                "label": "test"
+              }
+            }
+          ],
+          {
+            "_": [],
+            "label": "test"
+          }
+        ]
+      ]
+    }
+  ]
+}
