@@ -36,8 +36,11 @@ Each candidate changes one OpenCode configuration field. The settings live in [p
 | `concise` | Replaces `prompt` with a short edit and verification instruction | Shorter input and fewer detours |
 | `serial` | Replaces `prompt` with a sequential workflow and the Qwen `/no_think` cue | Waiting for file contents before editing |
 | `direct` | Requests `reasoningEffort: "none"` | A shorter generation on providers that support this setting |
+| `rewrite` | Replaces `prompt` with a file-size-aware instruction | Writing back short files when exact text replacement keeps failing |
 
 `serial` changes the prompt as a whole. Its individual instructions are not separately identified. A model can ignore a cue. `direct` is opt-in. The proxy must see `reasoning_effort: "none"` on the wire. A setting observed on a request does not prove that the model followed it.
+
+To isolate a prompt change under a fixed generation setting, pass `--no-thinking`. All arms must then send `reasoning_effort: "none"`. Do not also include `direct`, which would be identical to the control. The report labels the baseline as `default` for the standard Build prompt and shows the shared reasoning setting.
 
 1. Try the baseline and each candidate once on each search task. The default list is `concise,serial`.
 2. Rank the candidates by fewer missing observations, more passes, fewer timeouts, lower reported tokens when comparable and lower elapsed time. Exact ties use list order. The selection names a challenger even if all search runs fail.
@@ -66,6 +69,8 @@ If all search runs time out, the CLI saves a partial report and skips validation
 | `unobserved` | No tool-enabled request confirmed the requested setting |
 | `client-error` / `provider-error` | Client exit, client error event, HTTP error or incomplete stream |
 | `timeout` | The per-trial deadline expired |
+
+The grader checks the file even when a trial times out. When a test fails, `testFailure` describes the saved file. `missing-source` means the file was absent, empty or over 32 KiB. A `load-error` occurred while evaluating the file. A `call-error` occurred while invoking the function, including when it exceeded a runtime limit. An `unexpected-value` means the return type or value was wrong. Public test failures take precedence. Older recordings omit this field.
 
 Time and tokens per pass divide **all** attempts in that arm by completed passes. Search and warm-up are separate. Usage comes from the stream, falling back to OpenCode when its completed step counts match. A missing total stays unknown. Interrupted generations may report only partial usage.
 

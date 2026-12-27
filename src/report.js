@@ -5,6 +5,7 @@ import { diff } from './profiles.js'
 import { paired, stats } from './scoring.js'
 import { verifyRecord } from './records.js'
 import { diagnosis } from './diagnosis.js'
+import { transferHash } from './pack.js'
 
 export const seconds = (n) => (n == null ? '—' : (n / 1000).toFixed(1) + 's')
 export const number = (n) => (n == null ? '—' : n.toLocaleString('en-US'))
@@ -33,6 +34,7 @@ export function terminal(data) {
   const lines = [
     `${data.recording ? 'Recording · ' : ''}${m.model.name}   ${m.model.quant}   OpenCode ${m.opencode}   Ollama ${m.model.server}`,
   ]
+  if (m.noThinking) lines.push('All profiles requested reasoning_effort=none.')
   if (m.mode === 'check') {
     const r = rows[0]
     if (r)
@@ -40,6 +42,7 @@ export function terminal(data) {
         `${r.id}   ${r.status}   ${seconds(r.ms)}   ${number(r.tokens)} tokens`,
         `Tools   ${r.client.tools.map((t) => t.tool + (t.ok ? '' : '!')).join(' → ') || 'none'}`,
         `Public tests   ${r.visible.join('/')}     Hidden tests   ${r.hidden.join('/')}`,
+        ...(r.testFailure ? [`Test failure   ${r.testFailure}`] : []),
         ...('tokenReturned' in r ? [`Value returned to model   ${r.tokenReturned ? 'yes' : 'no'}`] : []),
       )
   } else if (s.candidate && (s.baseline.n || s.trial.n)) {
@@ -86,6 +89,7 @@ function detail(r, label) {
       : `<p>Provider requests &nbsp; ${seconds(r.providerMs)} &nbsp; · &nbsp; Other work &nbsp; ${seconds(Math.max(0, r.ms - r.providerMs))}</p>`
   return `<article><h4>${e(label)} · ${e(r.status)}</h4>
     <p>${seconds(r.ms)} &nbsp; ${number(r.tokens)} tokens &nbsp; Tests ${e(r.visible.join('/'))} public, ${e(r.hidden.join('/'))} hidden</p>
+    ${r.testFailure ? `<p>Test failure &nbsp; ${e(r.testFailure)}</p>` : ''}
     ${timing}<p>OpenCode &nbsp; ${toolList(tools)}</p>
     <table class="trace"><thead><tr><th>Turn</th><th>Results in</th><th>Calls out</th><th>Finish</th></tr></thead>
     <tbody>${r.turns.map((t, i) => `<tr><td>${i + 1}</td><td>${toolList(t.received)}</td><td>${toolList(t.calls)}</td><td>${e(t.finish ?? '—')}</td></tr>`).join('')}</tbody></table>
@@ -167,7 +171,7 @@ export function html(input) {
 <body><main>
 <header><span class="brand"><svg width="33" height="33" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 7H31M1 16H31M1 25H31" stroke="currentColor" stroke-width="2"/><path d="M9 3V11M22 12V20M13 21V29" stroke="currentColor" stroke-width="5"/></svg>Agent Autotune</span>
 <span>${source} &nbsp; / &nbsp; ${e(m.created.slice(0, 10))}</span></header>
-<div class="intro"><h1>${model}</h1><p>${e(m.model.quant)} &nbsp; · &nbsp; OpenCode&nbsp;${e(m.opencode)} &nbsp; · &nbsp; Ollama&nbsp;${e(m.model.server)}</p></div>
+<div class="intro"><h1>${model}</h1><p>${e(m.model.quant)} &nbsp; · &nbsp; OpenCode&nbsp;${e(m.opencode)} &nbsp; · &nbsp; Ollama&nbsp;${e(m.model.server)}</p>${m.noThinking ? '<p>All profiles requested reasoning_effort=none.</p>' : ''}</div>
 <div class="decision"><h2>${e(verdict(data))}</h2><div>${e(tune ? s.reason : (rows[0]?.status ?? 'Budget expired before the check completed.'))}</div></div>
 ${tune ? validation(data) : rows.map((r) => `<section><h2>Tool round trip</h2>${'tokenReturned' in r ? '<p>Fresh value returned to the model &nbsp; ' + signal(r.tokenReturned) + '</p>' : ''}${detail(r, r.id + ' / ' + r.profile)}</section>`).join('')}
 ${
@@ -185,7 +189,7 @@ ${
 <details><summary>Search trials</summary>${results.map((r) => detail(r, r.id + ' / ' + r.profile)).join('')}</details></section>`
     : ''
 }
-${s.candidate ? `<section><h2>Tested change</h2><p>${s.recommend ? 'Eligible for a separate project agent.' : 'For inspection only. The default stays in place.'}</p><pre>${e(JSON.stringify(diff(s.candidate), null, 2))}</pre></section>` : ''}
+${s.candidate ? `<section><h2>Tested change</h2><p>${s.recommend ? 'Eligible for a separate project agent.' : 'For inspection only. The default stays in place.'}</p><pre>${e(JSON.stringify(diff(s.candidate, m.noThinking), null, 2))}</pre></section>` : ''}
 <section><h2>Run details</h2><dl>
 ${kv('Trials', rows.length + ' / ' + m.planned)}${kv('Timeout', seconds(m.timeout))}${kv('Step limit', m.steps)}
 ${kv('Warm-up', seconds(m.warmups.reduce((n, t) => n + t.ms, 0)))}${kv('Runtime', m.platform + ' · Node ' + m.node)}
@@ -209,8 +213,10 @@ export function reproduction({ rows, manifest: m }) {
     '--steps',
     m.steps,
   ]
+  if (m.noThinking) cmd.push('--no-thinking')
   if (m.pack !== 'build-id-v1') cmd.push('--task', r.id)
-  if (m.customPack) cmd.push('--pack', 'tasks.json')
+  if (m.pack === transferHash) cmd.push('--pack', 'transfer')
+  else if (m.customPack) cmd.push('--pack', 'tasks.json')
   const command = cmd.join(' ')
   const md = [
     `# ${r.id} · ${r.status}`,
@@ -225,6 +231,7 @@ export function reproduction({ rows, manifest: m }) {
     '',
     `The observed run ended after ${seconds(r.ms)} with ${r.visible.join('/')} public and ${r.hidden.join('/')} hidden tests passing.`,
     '',
+    ...(r.testFailure ? [`Grader result · ${r.testFailure}`, ''] : []),
     '| Turn | Results in | Calls out | Finish |',
     '| --- | --- | --- | --- |',
     ...r.turns.map(
@@ -246,6 +253,9 @@ export function emit(data, dir) {
   const repro = reproduction(report)
   if (repro) save(join(dir, 'repro.md'), repro.md)
   if (report.summary.recommend && !report.recording) {
-    save(join(dir, 'candidate.json'), JSON.stringify(diff(report.summary.candidate), null, 2) + '\n')
+    save(
+      join(dir, 'candidate.json'),
+      JSON.stringify(diff(report.summary.candidate, report.manifest.noThinking), null, 2) + '\n',
+    )
   }
 }

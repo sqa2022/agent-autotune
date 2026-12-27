@@ -121,6 +121,17 @@ test('check mode does one task and never exports a tuning profile', async (t) =>
   assert.equal(record.summary.recommend, false)
   assert.match(readFileSync(join(config.dir, 'report.html'), 'utf8'), /Check failed/)
 })
+test('a fixed reasoning setting is recorded for both arms and reproduced', async (t) => {
+  const { config } = await rig(t)
+  const run = await experiment({ ...config, noThinking: true, candidates: ['rewrite'] })
+  emit(run, config.dir)
+  const saved = readRecord(join(config.dir, 'report.json'))
+  assert.equal(saved.manifest.profiles.default.reasoningEffort, 'none')
+  assert.equal(saved.manifest.profiles.rewrite.reasoningEffort, 'none')
+  assert.match(readFileSync(join(config.dir, 'repro.md'), 'utf8'), /--no-thinking/)
+  await assert.rejects(experiment({ ...config, resume: true, candidates: ['rewrite'] }), /changed/)
+})
+
 test('stop after all search attempts time out, unless explicitly resumed in full', async (t) => {
   const { config, calls } = await rig(t)
   const perform = config.execute
@@ -150,6 +161,20 @@ test('single-task reproduction uses exactly the requested profile', async (t) =>
   await assert.rejects(experiment({ ...config, mode: 'check', task: 'missing' }), /No such task/)
 })
 
+test('a denied read counts once per validation trial even after retries', () => {
+  const denied = { tool: 'read', ok: false, cause: 'permission' }
+  const sample = {
+    split: 'validation',
+    status: 'no-edit',
+    applied: true,
+    edited: false,
+    turns: [{ calls: ['read'] }],
+    client: { tools: [denied, denied] },
+  }
+  const result = diagnosis([sample, { ...sample, split: 'search' }])
+  assert.ok(result.items.some(([n, , id]) => n === 1 && id === 'read-denied'))
+  assert.match(result.hint, /source.js/)
+})
 test('late verified edits remain timeouts', () => {
   const sample = {
     split: 'validation',

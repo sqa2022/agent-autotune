@@ -32,14 +32,24 @@ try {
   const run = (...args) =>
     execFileSync(process.execPath, [bin, ...args], { cwd: temp, encoding: 'utf8' })
   assert.equal(JSON.parse(run('validate', '--json')).tasks, 8)
-  for (const [i, model] of ['qwen3:1.7b', 'qwen3:4b'].entries()) {
+  const demo = JSON.parse(run('demo', '--json'))
+  assert.equal(demo.manifest.model.name, 'qwen3:4b-instruct')
+  assert.match(readFileSync(demo.html, 'utf8'), /nested-items/)
+  for (const [i, model] of ['qwen3:1.7b', 'qwen3:4b', 'qwen3:4b-instruct'].entries()) {
     const data = JSON.parse(run('demo', '--model', model, '--json', '--out', 'demo-' + i))
     assert.equal(data.recording, true)
     assert.equal(data.manifest.model.name, model)
     assert.ok(existsSync(data.html))
     assert.match(readFileSync(data.html, 'utf8'), /Recorded run/)
   }
-  console.log(`${pack.filename} · ${pack.size} bytes · offline install and both demos passed`)
+  for (const name of ['direct', 'rewrite']) {
+    const data = JSON.parse(run('demo', '--profile', name, '--json', '--out', name))
+    assert.equal(data.recording, true)
+    assert.equal(data.summary.candidate, name)
+    assert.ok(existsSync(data.html))
+  }
+  assert.equal(JSON.parse(run('validate', '--pack', 'transfer', '--json')).tasks, 8)
+  console.log(`${pack.filename} · ${pack.size} bytes · offline install and five demos passed`)
 } finally {
   rmSync(temp, { recursive: true, force: true, maxRetries: 5 })
 }

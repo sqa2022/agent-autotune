@@ -1,0 +1,3945 @@
+{
+  "manifest": {
+    "schema": 1,
+    "release": "0.1.0",
+    "mode": "tune",
+    "created": "2026-12-27T14:15:48.267Z",
+    "platform": "win32-x64",
+    "node": "v24.19.0",
+    "opencode": "1.19.6",
+    "model": {
+      "server": "0.40.26",
+      "name": "qwen3:1.7b",
+      "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+      "quant": "Q4_K_M"
+    },
+    "pack": "ad08ec8faf60de8a4e1dc1b841f9a775b058ede446404bb276dad596be814b80",
+    "profiles": {
+      "default": {},
+      "direct": {
+        "reasoningEffort": "none"
+      }
+    },
+    "validationCount": 6,
+    "repeats": 2,
+    "steps": 5,
+    "timeout": 30000,
+    "context": 16384,
+    "output": 1536,
+    "planned": 28,
+    "warmups": [
+      {
+        "ms": 2584,
+        "tokens": 12
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "last-page",
+      "family": "pagination",
+      "split": "search",
+      "round": 1,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30140,
+      "providerMs": 16684,
+      "tokens": 15154,
+      "applied": true,
+      "read": true,
+      "edited": true,
+      "checked": true,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        0,
+        4
+      ],
+      "sourceHash": "3eba82e39380ac722cde33869025bc416bcb68f4ad1639d11a4e25fb3604183c",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "text-mismatch"
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": true
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "text-mismatch"
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          }
+        ],
+        "steps": 3,
+        "errors": 0,
+        "tokens": [
+          3395,
+          3576,
+          3820
+        ],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 3395,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 552,
+          "requestMs": 2923,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "calls": [
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 3576,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 81,
+          "requestMs": 2422,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "edit",
+            "checks_run"
+          ],
+          "calls": [
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 3820,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 84,
+          "requestMs": 3726,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "edit",
+            "checks_run"
+          ],
+          "calls": [
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 4363,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 145,
+          "requestMs": 7613,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "last-page",
+      "family": "pagination",
+      "split": "search",
+      "round": 1,
+      "profile": "direct",
+      "status": "no-edit",
+      "ms": 4808,
+      "providerMs": 2203,
+      "tokens": 18109,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        4
+      ],
+      "sourceHash": "d81d6afb6950f586e964539537d1f4a5a865dd9f55570664000bce040acd19bd",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": false,
+            "cause": "permission"
+          },
+          {
+            "tool": "read",
+            "ok": false,
+            "cause": "permission"
+          },
+          {
+            "tool": "read",
+            "ok": false,
+            "cause": "permission"
+          },
+          {
+            "tool": "read",
+            "ok": false,
+            "cause": "permission"
+          }
+        ],
+        "steps": 5,
+        "errors": 0,
+        "tokens": [
+          3081,
+          3327,
+          3574,
+          3821,
+          4306
+        ],
+        "compactions": 0,
+        "code": 0
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3081,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 503,
+          "requestMs": 517,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3327,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 216,
+          "requestMs": 232,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3574,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 240,
+          "requestMs": 256,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3821,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 231,
+          "requestMs": 248,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [],
+          "tokens": 4306,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 123,
+          "requestMs": 950,
+          "text": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "header-lookup",
+      "family": "http",
+      "split": "search",
+      "round": 1,
+      "profile": "direct",
+      "status": "no-edit",
+      "ms": 3192,
+      "providerMs": 829,
+      "tokens": 6292,
+      "applied": true,
+      "read": true,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        1,
+        3
+      ],
+      "sourceHash": "e466cb12c934c0af4236d2659d7bbfec82491f5d9370a6166ace61c490fb93f3",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": true
+          }
+        ],
+        "steps": 2,
+        "errors": 0,
+        "tokens": [
+          3077,
+          3215
+        ],
+        "compactions": 0,
+        "code": 0
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3077,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 323,
+          "requestMs": 339,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [],
+          "tokens": 3215,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 490,
+          "requestMs": 490,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "header-lookup",
+      "family": "http",
+      "split": "search",
+      "round": 1,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30124,
+      "providerMs": 13163,
+      "tokens": 14840,
+      "applied": true,
+      "read": true,
+      "edited": false,
+      "checked": true,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        1,
+        3
+      ],
+      "sourceHash": "e466cb12c934c0af4236d2659d7bbfec82491f5d9370a6166ace61c490fb93f3",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "text-mismatch"
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          },
+          {
+            "tool": "read",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "tool-error"
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "text-mismatch"
+          }
+        ],
+        "steps": 3,
+        "errors": 0,
+        "tokens": [
+          3498,
+          3669,
+          3688
+        ],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 3498,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 201,
+          "requestMs": 3467,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "calls": [
+            "read",
+            "edit"
+          ],
+          "tokens": 3669,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 122,
+          "requestMs": 3277,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read",
+            "edit"
+          ],
+          "calls": [
+            "edit"
+          ],
+          "tokens": 3688,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 118,
+          "requestMs": 2314,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "edit"
+          ],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3985,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 137,
+          "requestMs": 4105,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "zero-retries",
+      "family": "defaults",
+      "split": "validation",
+      "round": 1,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30171,
+      "providerMs": 12121,
+      "tokens": 7724,
+      "applied": true,
+      "read": true,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        3
+      ],
+      "sourceHash": "ece5eb1ec53d24f7c8e0d0da2ab53e97dbca3fc8e6e2f6aebf7b61f022da0ea6",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": true
+          }
+        ],
+        "steps": 1,
+        "errors": 0,
+        "tokens": [
+          3229
+        ],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3229,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 334,
+          "requestMs": 1636,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [
+            "edit"
+          ],
+          "tokens": 4495,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 139,
+          "requestMs": 10485,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "zero-retries",
+      "family": "defaults",
+      "split": "validation",
+      "round": 1,
+      "profile": "direct",
+      "status": "no-edit",
+      "ms": 5391,
+      "providerMs": 1831,
+      "tokens": 6766,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": true,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        3
+      ],
+      "sourceHash": "ece5eb1ec53d24f7c8e0d0da2ab53e97dbca3fc8e6e2f6aebf7b61f022da0ea6",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": false,
+            "cause": "permission"
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "text-mismatch"
+          },
+          {
+            "tool": "write",
+            "ok": false,
+            "cause": "permission"
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          }
+        ],
+        "steps": 2,
+        "errors": 0,
+        "tokens": [
+          3173,
+          3593
+        ],
+        "compactions": 0,
+        "code": 0
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read",
+            "edit",
+            "write",
+            "checks_run"
+          ],
+          "tokens": 3173,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 504,
+          "requestMs": 1280,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read",
+            "edit",
+            "write",
+            "checks_run"
+          ],
+          "calls": [],
+          "tokens": 3593,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 130,
+          "requestMs": 551,
+          "text": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "route-prefix",
+      "family": "router",
+      "split": "validation",
+      "round": 1,
+      "profile": "direct",
+      "status": "no-edit",
+      "ms": 4943,
+      "providerMs": 2123,
+      "tokens": 18127,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        4
+      ],
+      "sourceHash": "aeb89cf44a8880205bd7b5e9576a61fbdfed4ff0851c0bb891229674e662d44b",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": false,
+            "cause": "permission"
+          },
+          {
+            "tool": "read",
+            "ok": false,
+            "cause": "permission"
+          },
+          {
+            "tool": "read",
+            "ok": false,
+            "cause": "permission"
+          },
+          {
+            "tool": "read",
+            "ok": false,
+            "cause": "permission"
+          }
+        ],
+        "steps": 5,
+        "errors": 0,
+        "tokens": [
+          3088,
+          3330,
+          3573,
+          3816,
+          4320
+        ],
+        "compactions": 0,
+        "code": 0
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3088,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 342,
+          "requestMs": 358,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3330,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 210,
+          "requestMs": 230,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3573,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 214,
+          "requestMs": 230,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3816,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 220,
+          "requestMs": 237,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [],
+          "tokens": 4320,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 94,
+          "requestMs": 1068,
+          "text": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "route-prefix",
+      "family": "router",
+      "split": "validation",
+      "round": 1,
+      "profile": "default",
+      "status": "failed-tests",
+      "ms": 21157,
+      "providerMs": 19131,
+      "tokens": 15591,
+      "applied": true,
+      "read": true,
+      "edited": true,
+      "checked": true,
+      "visible": [
+        1,
+        1
+      ],
+      "hidden": [
+        3,
+        4
+      ],
+      "sourceHash": "2586bf40ee7273cde9da3e268be10e4b63f09352f8817369dedea3fdd4d947b2",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "text-mismatch"
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "text-mismatch"
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": true
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          }
+        ],
+        "steps": 4,
+        "errors": 0,
+        "tokens": [
+          3500,
+          4225,
+          4220,
+          3646
+        ],
+        "compactions": 0,
+        "code": 0
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 3500,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 208,
+          "requestMs": 3339,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "calls": [
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 4225,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 90,
+          "requestMs": 7080,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "edit",
+            "checks_run"
+          ],
+          "calls": [
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 4220,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 92,
+          "requestMs": 6924,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "edit",
+            "checks_run"
+          ],
+          "calls": [],
+          "tokens": 3646,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 159,
+          "requestMs": 1788,
+          "text": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "median",
+      "family": "analytics",
+      "split": "validation",
+      "round": 1,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30182,
+      "providerMs": 19053,
+      "tokens": 16317,
+      "applied": true,
+      "read": true,
+      "edited": false,
+      "checked": true,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        4
+      ],
+      "sourceHash": "4549a5c520f53735603565b2a02ddd69f0b4d4513d00dae921d4332ba0d3befc",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "text-mismatch"
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          },
+          {
+            "tool": "read",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "text-mismatch"
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          },
+          {
+            "tool": "read",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "text-mismatch"
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          }
+        ],
+        "steps": 3,
+        "errors": 0,
+        "tokens": [
+          3457,
+          4076,
+          4171
+        ],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 3457,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 414,
+          "requestMs": 3503,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "calls": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 4076,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 127,
+          "requestMs": 5693,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "calls": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 4171,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 212,
+          "requestMs": 4328,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "calls": [
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 4613,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 225,
+          "requestMs": 5529,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "median",
+      "family": "analytics",
+      "split": "validation",
+      "round": 1,
+      "profile": "direct",
+      "status": "no-edit",
+      "ms": 6381,
+      "providerMs": 3239,
+      "tokens": 18238,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        4
+      ],
+      "sourceHash": "4549a5c520f53735603565b2a02ddd69f0b4d4513d00dae921d4332ba0d3befc",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": false,
+            "cause": "permission"
+          },
+          {
+            "tool": "read",
+            "ok": false,
+            "cause": "permission"
+          },
+          {
+            "tool": "read",
+            "ok": false,
+            "cause": "permission"
+          },
+          {
+            "tool": "read",
+            "ok": false,
+            "cause": "permission"
+          }
+        ],
+        "steps": 5,
+        "errors": 0,
+        "tokens": [
+          3217,
+          3326,
+          3573,
+          3820,
+          4302
+        ],
+        "compactions": 0,
+        "code": 0
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3217,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 530,
+          "requestMs": 1566,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3326,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 210,
+          "requestMs": 225,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3573,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 220,
+          "requestMs": 242,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3820,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 253,
+          "requestMs": 267,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [],
+          "tokens": 4302,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 153,
+          "requestMs": 939,
+          "text": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "csv-quotes",
+      "family": "export",
+      "split": "validation",
+      "round": 1,
+      "profile": "direct",
+      "status": "no-edit",
+      "ms": 5662,
+      "providerMs": 1749,
+      "tokens": 10176,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": true,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        5
+      ],
+      "sourceHash": "217c3dbbae731e0897f512e70448c181ab1a2f69bc97e74877c860130d961830",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": false,
+            "cause": "permission"
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "text-mismatch"
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "missing-file"
+          }
+        ],
+        "steps": 3,
+        "errors": 0,
+        "tokens": [
+          3157,
+          3461,
+          3558
+        ],
+        "compactions": 0,
+        "code": 0
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 3157,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 351,
+          "requestMs": 865,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "calls": [
+            "edit"
+          ],
+          "tokens": 3461,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 409,
+          "requestMs": 424,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "edit"
+          ],
+          "calls": [],
+          "tokens": 3558,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 78,
+          "requestMs": 460,
+          "text": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "csv-quotes",
+      "family": "export",
+      "split": "validation",
+      "round": 1,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30189,
+      "providerMs": 11393,
+      "tokens": 11401,
+      "applied": true,
+      "read": true,
+      "edited": false,
+      "checked": true,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        5
+      ],
+      "sourceHash": "217c3dbbae731e0897f512e70448c181ab1a2f69bc97e74877c860130d961830",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "text-mismatch"
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          },
+          {
+            "tool": "read",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "text-mismatch"
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          }
+        ],
+        "steps": 2,
+        "errors": 0,
+        "tokens": [
+          3420,
+          3787
+        ],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 3420,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 200,
+          "requestMs": 2837,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "calls": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 3787,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 104,
+          "requestMs": 3639,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "calls": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 4194,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 153,
+          "requestMs": 4917,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "backoff-cap",
+      "family": "scheduling",
+      "split": "validation",
+      "round": 1,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30148,
+      "providerMs": 14047,
+      "tokens": 14910,
+      "applied": true,
+      "read": true,
+      "edited": true,
+      "checked": true,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        0,
+        4
+      ],
+      "sourceHash": "6a2151330d9880ad669225388561020fddcdb4c71f91b314fe119f7423aa140a",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": true
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          },
+          {
+            "tool": "read",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "text-mismatch"
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          }
+        ],
+        "steps": 3,
+        "errors": 0,
+        "tokens": [
+          3222,
+          3649,
+          3810
+        ],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 3222,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 400,
+          "requestMs": 1647,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "calls": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 3649,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 123,
+          "requestMs": 3220,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "calls": [
+            "checks_run"
+          ],
+          "tokens": 3810,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 112,
+          "requestMs": 3013,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "checks_run"
+          ],
+          "calls": [
+            "checks_run"
+          ],
+          "tokens": 4229,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 158,
+          "requestMs": 6167,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "backoff-cap",
+      "family": "scheduling",
+      "split": "validation",
+      "round": 1,
+      "profile": "direct",
+      "status": "failed-tests",
+      "ms": 4613,
+      "providerMs": 1523,
+      "tokens": 16352,
+      "applied": true,
+      "read": true,
+      "edited": true,
+      "checked": true,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        0,
+        4
+      ],
+      "sourceHash": "44ba0cde81548f1c4ff473ba61df25ba04b1ca6f3a182c5a4fa795a48c49c8b8",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": true
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          },
+          {
+            "tool": "read",
+            "ok": true
+          }
+        ],
+        "steps": 5,
+        "errors": 0,
+        "tokens": [
+          3078,
+          3213,
+          3248,
+          3284,
+          3529
+        ],
+        "compactions": 0,
+        "code": 0
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3078,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 442,
+          "requestMs": 456,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [
+            "edit"
+          ],
+          "tokens": 3213,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 429,
+          "requestMs": 444,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "edit"
+          ],
+          "calls": [
+            "checks_run"
+          ],
+          "tokens": 3248,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 215,
+          "requestMs": 229,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "checks_run"
+          ],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3284,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 240,
+          "requestMs": 255,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [],
+          "tokens": 3529,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 139,
+          "requestMs": 139,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "nested-items",
+      "family": "billing",
+      "split": "validation",
+      "round": 1,
+      "profile": "direct",
+      "status": "no-edit",
+      "ms": 5476,
+      "providerMs": 2511,
+      "tokens": 17525,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        1,
+        4
+      ],
+      "sourceHash": "5b753763bdac08a68f639c81f8dba1a576f9c8b162532da67be4fa0c026c39da",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": false,
+            "cause": "permission"
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "missing-file"
+          },
+          {
+            "tool": "read",
+            "ok": false,
+            "cause": "permission"
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "missing-file"
+          }
+        ],
+        "steps": 5,
+        "errors": 0,
+        "tokens": [
+          3085,
+          3354,
+          3413,
+          3677,
+          3996
+        ],
+        "compactions": 0,
+        "code": 0
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3085,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 350,
+          "requestMs": 366,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [
+            "edit"
+          ],
+          "tokens": 3354,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 455,
+          "requestMs": 473,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "edit"
+          ],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3413,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 258,
+          "requestMs": 276,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [
+            "edit"
+          ],
+          "tokens": 3677,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 378,
+          "requestMs": 394,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "edit"
+          ],
+          "calls": [],
+          "tokens": 3996,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 107,
+          "requestMs": 1002,
+          "text": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "nested-items",
+      "family": "billing",
+      "split": "validation",
+      "round": 1,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30155,
+      "providerMs": 10837,
+      "tokens": 11106,
+      "applied": true,
+      "read": true,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        1,
+        4
+      ],
+      "sourceHash": "5b753763bdac08a68f639c81f8dba1a576f9c8b162532da67be4fa0c026c39da",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "text-mismatch"
+          },
+          {
+            "tool": "read",
+            "ok": true
+          }
+        ],
+        "steps": 2,
+        "errors": 0,
+        "tokens": [
+          3501,
+          4010
+        ],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read",
+            "edit"
+          ],
+          "tokens": 3501,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 212,
+          "requestMs": 3410,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read",
+            "edit"
+          ],
+          "calls": [
+            "read"
+          ],
+          "tokens": 4010,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 98,
+          "requestMs": 5675,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3595,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 114,
+          "requestMs": 1752,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "zero-retries",
+      "family": "defaults",
+      "split": "validation",
+      "round": 2,
+      "profile": "direct",
+      "status": "no-edit",
+      "ms": 6339,
+      "providerMs": 2179,
+      "tokens": 10194,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": true,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        3
+      ],
+      "sourceHash": "ece5eb1ec53d24f7c8e0d0da2ab53e97dbca3fc8e6e2f6aebf7b61f022da0ea6",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": false,
+            "cause": "permission"
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "text-mismatch"
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "missing-file"
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          }
+        ],
+        "steps": 3,
+        "errors": 0,
+        "tokens": [
+          3146,
+          3500,
+          3548
+        ],
+        "compactions": 0,
+        "code": 0
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 3146,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 571,
+          "requestMs": 1058,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "calls": [
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 3500,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 125,
+          "requestMs": 763,
+          "text": true
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "edit",
+            "checks_run"
+          ],
+          "calls": [],
+          "tokens": 3548,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 103,
+          "requestMs": 358,
+          "text": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "zero-retries",
+      "family": "defaults",
+      "split": "validation",
+      "round": 2,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30134,
+      "providerMs": 13215,
+      "tokens": 14848,
+      "applied": true,
+      "read": true,
+      "edited": true,
+      "checked": true,
+      "visible": [
+        1,
+        1
+      ],
+      "hidden": [
+        3,
+        3
+      ],
+      "sourceHash": "e76a8fe7af0bd4d6b7f75d3061136b952e6c79bfba816ffdfeb124e2a9333882",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "text-mismatch"
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "text-mismatch"
+          },
+          {
+            "tool": "read",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": true
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          }
+        ],
+        "steps": 3,
+        "errors": 0,
+        "tokens": [
+          3296,
+          4016,
+          3755
+        ],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 3296,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 261,
+          "requestMs": 2046,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "calls": [
+            "edit"
+          ],
+          "tokens": 4016,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 116,
+          "requestMs": 5971,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "edit"
+          ],
+          "calls": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 3755,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 157,
+          "requestMs": 3304,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "calls": [],
+          "tokens": 3781,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 119,
+          "requestMs": 1894,
+          "text": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "route-prefix",
+      "family": "router",
+      "split": "validation",
+      "round": 2,
+      "profile": "default",
+      "status": "failed-tests",
+      "ms": 10820,
+      "providerMs": 8393,
+      "tokens": 10707,
+      "applied": true,
+      "read": true,
+      "edited": true,
+      "checked": true,
+      "visible": [
+        1,
+        1
+      ],
+      "hidden": [
+        3,
+        4
+      ],
+      "sourceHash": "95a8cc9e5e35d747728c61f1dd951d06cf227f18d4cc462d98b5ed8b86d85ff0",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "text-mismatch"
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": true
+          }
+        ],
+        "steps": 3,
+        "errors": 0,
+        "tokens": [
+          3488,
+          3599,
+          3620
+        ],
+        "compactions": 0,
+        "code": 0
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 3488,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 302,
+          "requestMs": 3378,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "calls": [
+            "edit"
+          ],
+          "tokens": 3599,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 125,
+          "requestMs": 2640,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "edit"
+          ],
+          "calls": [],
+          "tokens": 3620,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 82,
+          "requestMs": 2375,
+          "text": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "route-prefix",
+      "family": "router",
+      "split": "validation",
+      "round": 2,
+      "profile": "direct",
+      "status": "no-edit",
+      "ms": 3990,
+      "providerMs": 1048,
+      "tokens": 9853,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        3,
+        4
+      ],
+      "sourceHash": "aeb89cf44a8880205bd7b5e9576a61fbdfed4ff0851c0bb891229674e662d44b",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": false,
+            "cause": "permission"
+          },
+          {
+            "tool": "read",
+            "ok": false,
+            "cause": "missing-file"
+          }
+        ],
+        "steps": 3,
+        "errors": 0,
+        "tokens": [
+          3089,
+          3345,
+          3419
+        ],
+        "compactions": 0,
+        "code": 0
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3089,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 409,
+          "requestMs": 427,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3345,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 332,
+          "requestMs": 349,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [],
+          "tokens": 3419,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 98,
+          "requestMs": 272,
+          "text": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "median",
+      "family": "analytics",
+      "split": "validation",
+      "round": 2,
+      "profile": "direct",
+      "status": "no-edit",
+      "ms": 9397,
+      "providerMs": 5514,
+      "tokens": 18305,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": true,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        4
+      ],
+      "sourceHash": "4549a5c520f53735603565b2a02ddd69f0b4d4513d00dae921d4332ba0d3befc",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": false,
+            "cause": "permission"
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "text-mismatch"
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "missing-file"
+          },
+          {
+            "tool": "write",
+            "ok": false,
+            "cause": "permission"
+          },
+          {
+            "tool": "write",
+            "ok": false,
+            "cause": "permission"
+          }
+        ],
+        "steps": 5,
+        "errors": 0,
+        "tokens": [
+          3143,
+          3574,
+          3691,
+          3807,
+          4090
+        ],
+        "compactions": 0,
+        "code": 0
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 3143,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 338,
+          "requestMs": 824,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "calls": [
+            "edit"
+          ],
+          "tokens": 3574,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 99,
+          "requestMs": 1463,
+          "text": true
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "edit"
+          ],
+          "calls": [
+            "write"
+          ],
+          "tokens": 3691,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 89,
+          "requestMs": 1623,
+          "text": true
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "write"
+          ],
+          "calls": [
+            "write"
+          ],
+          "tokens": 3807,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 1333,
+          "requestMs": 1356,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "write"
+          ],
+          "calls": [],
+          "tokens": 4090,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 244,
+          "requestMs": 248,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "median",
+      "family": "analytics",
+      "split": "validation",
+      "round": 2,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30140,
+      "providerMs": 16724,
+      "tokens": 8361,
+      "applied": true,
+      "read": true,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        4
+      ],
+      "sourceHash": "4549a5c520f53735603565b2a02ddd69f0b4d4513d00dae921d4332ba0d3befc",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "text-mismatch"
+          }
+        ],
+        "steps": 1,
+        "errors": 0,
+        "tokens": [
+          3551
+        ],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read",
+            "edit"
+          ],
+          "tokens": 3551,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 675,
+          "requestMs": 4546,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read",
+            "edit"
+          ],
+          "calls": [],
+          "tokens": 4810,
+          "finish": "length",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 114,
+          "requestMs": 12178,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "csv-quotes",
+      "family": "export",
+      "split": "validation",
+      "round": 2,
+      "profile": "default",
+      "status": "timeout",
+      "ms": 30185,
+      "providerMs": 10563,
+      "tokens": 7670,
+      "applied": true,
+      "read": true,
+      "edited": false,
+      "checked": true,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        5
+      ],
+      "sourceHash": "217c3dbbae731e0897f512e70448c181ab1a2f69bc97e74877c860130d961830",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "text-mismatch"
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          }
+        ],
+        "steps": 1,
+        "errors": 0,
+        "tokens": [
+          3542
+        ],
+        "compactions": 0,
+        "code": null
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 3542,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 399,
+          "requestMs": 3797,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "calls": [
+            "edit"
+          ],
+          "tokens": 4128,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 95,
+          "requestMs": 6766,
+          "text": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "csv-quotes",
+      "family": "export",
+      "split": "validation",
+      "round": 2,
+      "profile": "direct",
+      "status": "no-edit",
+      "ms": 10744,
+      "providerMs": 4674,
+      "tokens": 14310,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": true,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        5
+      ],
+      "sourceHash": "217c3dbbae731e0897f512e70448c181ab1a2f69bc97e74877c860130d961830",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": false,
+            "cause": "permission"
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "text-mismatch"
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "tool-error"
+          },
+          {
+            "tool": "read",
+            "ok": false,
+            "cause": "permission"
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "text-mismatch"
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          }
+        ],
+        "steps": 4,
+        "errors": 0,
+        "tokens": [
+          3158,
+          3627,
+          3597,
+          3928
+        ],
+        "compactions": 0,
+        "code": 0
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 3158,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 691,
+          "requestMs": 1245,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "calls": [
+            "edit"
+          ],
+          "tokens": 3627,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 170,
+          "requestMs": 1877,
+          "text": true
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "edit"
+          ],
+          "calls": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 3597,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 249,
+          "requestMs": 884,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "calls": [],
+          "tokens": 3928,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 234,
+          "requestMs": 668,
+          "text": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "backoff-cap",
+      "family": "scheduling",
+      "split": "validation",
+      "round": 2,
+      "profile": "direct",
+      "status": "no-edit",
+      "ms": 8469,
+      "providerMs": 2261,
+      "tokens": 18089,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        4
+      ],
+      "sourceHash": "1cca25729e2041cb7ba78adcf4179baa0be121d5fe57de49442a41ae7c4d442e",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": false,
+            "cause": "permission"
+          },
+          {
+            "tool": "read",
+            "ok": false,
+            "cause": "permission"
+          },
+          {
+            "tool": "read",
+            "ok": false,
+            "cause": "permission"
+          },
+          {
+            "tool": "read",
+            "ok": false,
+            "cause": "permission"
+          }
+        ],
+        "steps": 5,
+        "errors": 0,
+        "tokens": [
+          3080,
+          3325,
+          3571,
+          3817,
+          4296
+        ],
+        "compactions": 0,
+        "code": 0
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3080,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 376,
+          "requestMs": 396,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3325,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 271,
+          "requestMs": 286,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3571,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 258,
+          "requestMs": 278,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3817,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 267,
+          "requestMs": 288,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [],
+          "tokens": 4296,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 175,
+          "requestMs": 1013,
+          "text": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "backoff-cap",
+      "family": "scheduling",
+      "split": "validation",
+      "round": 2,
+      "profile": "default",
+      "status": "failed-tests",
+      "ms": 13691,
+      "providerMs": 8980,
+      "tokens": 10665,
+      "applied": true,
+      "read": true,
+      "edited": true,
+      "checked": true,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        0,
+        4
+      ],
+      "sourceHash": "e1d9574233820a500c8afcb7332efc04bcdf47f1312809508371f1c00b843823",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": true
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": true
+          }
+        ],
+        "steps": 3,
+        "errors": 0,
+        "tokens": [
+          3307,
+          3830,
+          3528
+        ],
+        "compactions": 0,
+        "code": 0
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 3307,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 254,
+          "requestMs": 2198,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "calls": [
+            "edit"
+          ],
+          "tokens": 3830,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 115,
+          "requestMs": 4810,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "edit"
+          ],
+          "calls": [],
+          "tokens": 3528,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 126,
+          "requestMs": 1972,
+          "text": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "nested-items",
+      "family": "billing",
+      "split": "validation",
+      "round": 2,
+      "profile": "default",
+      "status": "failed-tests",
+      "ms": 16123,
+      "providerMs": 12655,
+      "tokens": 11514,
+      "applied": true,
+      "read": true,
+      "edited": true,
+      "checked": true,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        0,
+        4
+      ],
+      "sourceHash": "07c698bcc70984a4267055f247e0e06351cfb97606ae4d442e89d65009a6c1ba",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "text-mismatch"
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          },
+          {
+            "tool": "edit",
+            "ok": true
+          },
+          {
+            "tool": "checks_run",
+            "ok": true
+          }
+        ],
+        "steps": 3,
+        "errors": 0,
+        "tokens": [
+          3459,
+          3848,
+          4207
+        ],
+        "compactions": 0,
+        "code": 0
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 3459,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 245,
+          "requestMs": 3344,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read",
+            "edit",
+            "checks_run"
+          ],
+          "calls": [
+            "edit",
+            "checks_run"
+          ],
+          "tokens": 3848,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 123,
+          "requestMs": 3692,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "edit",
+            "checks_run"
+          ],
+          "calls": [],
+          "tokens": 4207,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "headersMs": 126,
+          "requestMs": 5619,
+          "text": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "nested-items",
+      "family": "billing",
+      "split": "validation",
+      "round": 2,
+      "profile": "direct",
+      "status": "no-edit",
+      "ms": 4111,
+      "providerMs": 1238,
+      "tokens": 9844,
+      "applied": true,
+      "read": false,
+      "edited": false,
+      "checked": false,
+      "visible": [
+        0,
+        1
+      ],
+      "hidden": [
+        1,
+        4
+      ],
+      "sourceHash": "5b753763bdac08a68f639c81f8dba1a576f9c8b162532da67be4fa0c026c39da",
+      "client": {
+        "tools": [
+          {
+            "tool": "read",
+            "ok": false,
+            "cause": "permission"
+          },
+          {
+            "tool": "edit",
+            "ok": false,
+            "cause": "missing-file"
+          }
+        ],
+        "steps": 3,
+        "errors": 0,
+        "tokens": [
+          3084,
+          3349,
+          3411
+        ],
+        "compactions": 0,
+        "code": 0
+      },
+      "turns": [
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [],
+          "calls": [
+            "read"
+          ],
+          "tokens": 3084,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 413,
+          "requestMs": 431,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "read"
+          ],
+          "calls": [
+            "edit"
+          ],
+          "tokens": 3349,
+          "finish": "tool_calls",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 484,
+          "requestMs": 504,
+          "text": false
+        },
+        {
+          "tools": [
+            "checks_run",
+            "edit",
+            "read",
+            "write"
+          ],
+          "received": [
+            "edit"
+          ],
+          "calls": [],
+          "tokens": 3411,
+          "finish": "stop",
+          "temperature": null,
+          "promptApplied": null,
+          "effort": "none",
+          "headersMs": 95,
+          "requestMs": 303,
+          "text": true
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "summary": {
+    "candidate": "direct",
+    "recommend": false,
+    "reason": "No repeatable advantage under the selection rule.",
+    "baseline": {
+      "n": 12,
+      "ok": 0,
+      "ms": 303095,
+      "tokens": 140814,
+      "msPerPass": null,
+      "tokensPerPass": null,
+      "timeouts": 8,
+      "missing": 0
+    },
+    "trial": {
+      "n": 12,
+      "ok": 0,
+      "ms": 75516,
+      "tokens": 167779,
+      "msPerPass": null,
+      "tokensPerPass": null,
+      "timeouts": 0,
+      "missing": 0
+    },
+    "search": {
+      "n": 4,
+      "ok": 0,
+      "ms": 68264,
+      "tokens": 54395,
+      "msPerPass": null,
+      "tokensPerPass": null,
+      "timeouts": 2,
+      "missing": 0
+    },
+    "saving": -0.19149374351982051,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 0,
+    "expected": 12,
+    "complete": true
+  },
+  "recording": true
+}

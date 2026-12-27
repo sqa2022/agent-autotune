@@ -20,7 +20,7 @@ export function renderAgent(record) {
   const { manifest, summary, recording } = verifyRecord(record)
   if (!summary.recommend || recording || manifest.mode !== 'tune')
     throw Error('Only a qualifying local tune can be applied.')
-  const settings = profile(summary.candidate)
+  const settings = profile(summary.candidate, manifest.noThinking)
   const model = manifest.model.name
   return [
     '---',

@@ -6,6 +6,8 @@ import { newQuickJSWASMModuleFromVariant } from 'quickjs-emscripten-core'
 
 export const sha = (data) => createHash('sha256').update(data).digest('hex')
 export const builtin = new URL('../examples/maintenance.json', import.meta.url)
+const transfer = new URL('../examples/transfer.json', import.meta.url)
+export const transferHash = sha(JSON.stringify(JSON.parse(readFileSync(transfer, 'utf8'))))
 const name = /^[a-z][a-z0-9-]{0,47}$/
 const primitive = (x) => typeof x === 'string' || typeof x === 'boolean' || Number.isFinite(x)
 const engine = newQuickJSWASMModuleFromVariant(variant)
@@ -23,20 +25,22 @@ async function invoke(source, fn, args) {
     const load = vm.evalCode('"use strict";\n' + source, 'source.js', { type: 'global' })
     if (load.error) {
       load.error.dispose()
-      return { error: 'Could not load source.js' }
+      return { error: 'Could not load source.js', failure: 'load-error' }
     }
     load.value.dispose()
     const result = vm.evalCode(`${fn}(...${JSON.stringify(args)})`)
     if (result.error) {
       result.error.dispose()
-      return { error: 'Function threw or exceeded its limit' }
+      return { error: 'Function threw or exceeded its limit', failure: 'call-error' }
     }
     try {
       if (!['number', 'boolean', 'string'].includes(vm.typeof(result.value))) {
-        return { error: 'Expected a primitive return value' }
+        return { error: 'Expected a primitive return value', failure: 'unexpected-value' }
       }
       const value = vm.dump(result.value)
-      return primitive(value) ? { value } : { error: 'Invalid return value' }
+      return primitive(value)
+        ? { value }
+        : { error: 'Invalid return value', failure: 'unexpected-value' }
     } finally {
       result.value.dispose()
     }
@@ -48,20 +52,27 @@ async function invoke(source, fn, args) {
 export async function grade(source, fn, cases) {
   if (!/^[a-zA-Z_]\w{0,63}$/.test(fn)) throw Error('Invalid function name')
   if (!source || Buffer.byteLength(source) > 32_768)
-    return { passed: 0, total: cases.length, error: 'Missing or oversized source.js' }
+    return {
+      passed: 0,
+      total: cases.length,
+      error: 'Missing or oversized source.js',
+      failure: 'missing-source',
+    }
   let passed = 0
   let error
   for (const [args, expected] of cases) {
     const result = await invoke(source, fn, args)
-    if (result.error) return { passed, total: cases.length, error: result.error }
+    if (result.error)
+      return { passed, total: cases.length, error: result.error, failure: result.failure }
     if (isDeepStrictEqual(result.value, expected)) passed++
     else
       error ??= `${fn}(${JSON.stringify(args).slice(1, -1)}) expected ${JSON.stringify(expected)}, got ${JSON.stringify(result.value).slice(0, 180)}`
   }
-  return { passed, total: cases.length, ...(error && { error }) }
+  return { passed, total: cases.length, ...(error && { error, failure: 'unexpected-value' }) }
 }
 
 export async function loadPack(file = builtin) {
+  if (file === 'transfer') file = transfer
   const tasks = JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, ''))
   if (!Array.isArray(tasks) || tasks.length < 2 || tasks.length > 100)
     throw Error('A pack needs 2–100 tasks')

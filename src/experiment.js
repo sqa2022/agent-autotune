@@ -10,7 +10,7 @@ import {
 import { join } from 'node:path'
 import { arch, platform } from 'node:os'
 import { randomUUID } from 'node:crypto'
-import { loadPack, sha, smokeTask } from './pack.js'
+import { loadPack, sha, smokeTask, transferHash } from './pack.js'
 import { profile } from './profiles.js'
 import { assess, select } from './scoring.js'
 import { inventory } from './wire.js'
@@ -123,8 +123,9 @@ export async function experiment(options) {
     opencode: client,
     model: installation,
     pack: pack.hash,
-    profiles: Object.fromEntries(names.map((n) => [n, profile(n)])),
-    ...(options.pack && { customPack: true }),
+    profiles: Object.fromEntries(names.map((n) => [n, profile(n, options.noThinking)])),
+    ...(options.noThinking && { noThinking: true }),
+    ...(options.pack && pack.hash !== transferHash && { customPack: true }),
     validationCount: validation.length,
     repeats,
     steps,
@@ -190,6 +191,7 @@ export async function experiment(options) {
           model: installation.name,
           timeout,
           steps,
+          noThinking: options.noThinking,
           signal: stop,
         })
         await verifyModel()

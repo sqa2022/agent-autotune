@@ -12,16 +12,31 @@ for (const dir of ['bin', 'src', 'scripts', 'test']) {
   }
 }
 const pack = await loadPack()
-const examples = ['qwen3-1.7b', 'qwen3-4b']
+const transfer = await loadPack('transfer')
+const examples = [
+  'qwen3-1.7b',
+  'qwen3-4b',
+  'qwen3-1.7b-direct',
+  'qwen3-1.7b-rewrite',
+  'qwen3-4b-instruct',
+]
 for (const name of examples) {
   const path = `recordings/${name}.json`
   const recording = readRecord(path)
   const { rows, manifest, summary } = recording
   assert.equal(recording.recording, true)
   assert.equal(summary.complete, true)
-  assert.equal(manifest.pack, pack.hash)
-  assert.equal(manifest.model.name.replace(':', '-'), name)
-  assert.equal(rows.length, 42)
+  const extra = name.endsWith('-rewrite') || name.endsWith('-direct')
+  assert.equal(manifest.pack, name.endsWith('-rewrite') ? transfer.hash : pack.hash)
+  assert.equal(manifest.model.name.replace(':', '-'), name.replace(/-(?:rewrite|direct)$/, ''))
+  if (name === 'qwen3-4b-instruct') {
+    assert.equal(rows.length, 30)
+    assert.ok(['concise', 'rewrite'].includes(summary.candidate))
+    assert.ok(rows.some((r) => r.testFailure))
+  } else {
+    assert.equal(rows.length, extra ? 28 : 42)
+    assert.equal(summary.candidate, extra ? name.split('-').at(-1) : 'concise')
+  }
   assert.deepEqual(JSON.parse(readFileSync(path)).summary, summary)
   const page = html(recording)
   assert.match(page, /Recorded run/)

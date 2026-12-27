@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { verifyRecord } from '../src/records.js'
 import { apply, undo } from '../src/apply.js'
-import { html, terminal } from '../src/report.js'
+import { html, reproduction, terminal } from '../src/report.js'
 import { assess, select, stats } from '../src/scoring.js'
 import { fingerprint, readLedger, schedule } from '../src/experiment.js'
 import { profile, observed } from '../src/profiles.js'
@@ -157,6 +157,17 @@ test('reports reject stale decisions, changed profiles and repeated rows', () =>
   assert.throws(() => verifyRecord(injected), /profile/)
   data.rows[5] = data.rows[3]
   assert.throws(() => verifyRecord(data), /duplicate/)
+})
+test('a grader failure travels with the task and cannot mark a passing file', () => {
+  const data = run()
+  data.rows[3].testFailure = 'load-error'
+  assert.match(html(data), /load-error/)
+  assert.match(reproduction(data).md, /load-error/)
+  data.rows[3].testFailure = 'private test text'
+  assert.throws(() => verifyRecord(data), /trial data/)
+  delete data.rows[3].testFailure
+  data.rows[4].testFailure = 'unexpected-value'
+  assert.throws(() => verifyRecord(data), /trial data/)
 })
 test('preview, exclusive install and undo never alter an existing config', (t) => {
   const dir = scratch(t)

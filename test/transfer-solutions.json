@@ -1,0 +1,10 @@
+{
+  "queue-limit": "function canEnqueue(size, capacity) {\n  return size < capacity;\n}\n",
+  "last-extension": "function extension(name) {\n  return name.lastIndexOf(\".\") > 0 ? name.slice(name.lastIndexOf(\".\") + 1) : \"\";\n}\n",
+  "cache-age": "function expired(nowMs, savedMs, ttlSeconds) {\n  return nowMs - savedMs >= ttlSeconds * 1000;\n}\n",
+  "unique-tags": "function tagCount(tags) {\n  return new Set(tags.map(s=>s.toLowerCase())).size;\n}\n",
+  "leap-year": "function leap(year) {\n  return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);\n}\n",
+  "reader-limit": "function countChars(text) {\n  return Array.from(text).length;\n}\n",
+  "safe-port": "function validPort(port) {\n  return Number.isInteger(port) && port >= 1 && port <= 65535;\n}\n",
+  "signed-angle": "function compass(degrees) {\n  return ((degrees % 360) + 360) % 360;\n}\n"
+}

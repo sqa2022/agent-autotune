@@ -1,0 +1,399 @@
+[
+  {
+    "id": "queue-limit",
+    "family": "queue",
+    "split": "search",
+    "fn": "canEnqueue",
+    "issue": "Reject new jobs when the queue is full or over capacity. Accept them only below capacity.",
+    "source": "function canEnqueue(size, capacity) {\n  return size <= capacity;\n}\n",
+    "visible": [
+      [
+        [
+          12,
+          12
+        ],
+        false
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          0,
+          0
+        ],
+        false
+      ],
+      [
+        [
+          5,
+          3
+        ],
+        false
+      ],
+      [
+        [
+          2,
+          3
+        ],
+        true
+      ],
+      [
+        [
+          0,
+          1
+        ],
+        true
+      ]
+    ]
+  },
+  {
+    "id": "last-extension",
+    "family": "paths",
+    "split": "search",
+    "fn": "extension",
+    "issue": "Return the text after the last dot in a filename. A name with no dot, a leading dot only or a trailing dot has an empty extension.",
+    "source": "function extension(name) {\n  return name.split(\".\")[1] || \"\";\n}\n",
+    "visible": [
+      [
+        [
+          "data.tar.gz"
+        ],
+        "gz"
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          ".gitignore"
+        ],
+        ""
+      ],
+      [
+        [
+          ".env.local"
+        ],
+        "local"
+      ],
+      [
+        [
+          "notes"
+        ],
+        ""
+      ],
+      [
+        [
+          "a."
+        ],
+        ""
+      ],
+      [
+        [
+          "test.js"
+        ],
+        "js"
+      ]
+    ]
+  },
+  {
+    "id": "cache-age",
+    "family": "freshness",
+    "split": "validation",
+    "fn": "expired",
+    "issue": "The cache lifetime is in seconds. Both timestamps are in milliseconds. An entry expires as soon as the lifetime is reached.",
+    "source": "function expired(nowMs, savedMs, ttlSeconds) {\n  return nowMs - savedMs > ttlSeconds;\n}\n",
+    "visible": [
+      [
+        [
+          2000,
+          1000,
+          5
+        ],
+        false
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          6000,
+          1000,
+          5
+        ],
+        true
+      ],
+      [
+        [
+          5999,
+          1000,
+          5
+        ],
+        false
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        true
+      ],
+      [
+        [
+          7000,
+          1000,
+          5
+        ],
+        true
+      ]
+    ]
+  },
+  {
+    "id": "unique-tags",
+    "family": "labels",
+    "split": "validation",
+    "fn": "tagCount",
+    "issue": "Count distinct tags ignoring case. Repeated tags should count once. Tags are nonempty strings.",
+    "source": "function tagCount(tags) {\n  return tags.length;\n}\n",
+    "visible": [
+      [
+        [
+          [
+            "News",
+            "news",
+            "tech"
+          ]
+        ],
+        2
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          []
+        ],
+        0
+      ],
+      [
+        [
+          [
+            "X",
+            "Y",
+            "Z"
+          ]
+        ],
+        3
+      ],
+      [
+        [
+          [
+            "APP",
+            "app",
+            "App"
+          ]
+        ],
+        1
+      ],
+      [
+        [
+          [
+            "a",
+            "ab",
+            "a"
+          ]
+        ],
+        2
+      ]
+    ]
+  },
+  {
+    "id": "leap-year",
+    "family": "calendar",
+    "split": "validation",
+    "fn": "leap",
+    "issue": "Apply the Gregorian leap year rule. Century years must be divisible by 400. Other years must be divisible by 4.",
+    "source": "function leap(year) {\n  return year % 4 === 0;\n}\n",
+    "visible": [
+      [
+        [
+          1900
+        ],
+        false
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          2000
+        ],
+        true
+      ],
+      [
+        [
+          2024
+        ],
+        true
+      ],
+      [
+        [
+          2023
+        ],
+        false
+      ],
+      [
+        [
+          2100
+        ],
+        false
+      ],
+      [
+        [
+          2400
+        ],
+        true
+      ]
+    ]
+  },
+  {
+    "id": "reader-limit",
+    "family": "unicode",
+    "split": "validation",
+    "fn": "countChars",
+    "issue": "The character counter must count Unicode code points, including emoji outside the BMP. Count combining marks as separate code points.",
+    "source": "function countChars(text) {\n  return text.length;\n}\n",
+    "visible": [
+      [
+        [
+          "ab😀"
+        ],
+        3
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          ""
+        ],
+        0
+      ],
+      [
+        [
+          "abc"
+        ],
+        3
+      ],
+      [
+        [
+          "á"
+        ],
+        2
+      ],
+      [
+        [
+          "🚀🌖"
+        ],
+        2
+      ]
+    ]
+  },
+  {
+    "id": "safe-port",
+    "family": "network",
+    "split": "validation",
+    "fn": "validPort",
+    "issue": "A valid TCP port for this setting is an integer from 1 to 65535 inclusive. Reject strings and fractions.",
+    "source": "function validPort(port) {\n  return port >= 0 && port < 65535;\n}\n",
+    "visible": [
+      [
+        [
+          65535
+        ],
+        true
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          1
+        ],
+        true
+      ],
+      [
+        [
+          0
+        ],
+        false
+      ],
+      [
+        [
+          65536
+        ],
+        false
+      ],
+      [
+        [
+          "443"
+        ],
+        false
+      ],
+      [
+        [
+          80.5
+        ],
+        false
+      ],
+      [
+        [
+          8080
+        ],
+        true
+      ]
+    ]
+  },
+  {
+    "id": "signed-angle",
+    "family": "rotation",
+    "split": "validation",
+    "fn": "compass",
+    "issue": "Normalize an integer angle to the range 0 through 359. Negative input must wrap forward into the same range.",
+    "source": "function compass(degrees) {\n  return degrees % 360;\n}\n",
+    "visible": [
+      [
+        [
+          -1
+        ],
+        359
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          0
+        ],
+        0
+      ],
+      [
+        [
+          -721
+        ],
+        359
+      ],
+      [
+        [
+          720
+        ],
+        0
+      ],
+      [
+        [
+          451
+        ],
+        91
+      ],
+      [
+        [
+          -360
+        ],
+        0
+      ]
+    ]
+  }
+]

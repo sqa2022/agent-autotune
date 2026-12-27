@@ -16,7 +16,7 @@ import { html, emit, terminal, seconds } from './report.js'
 const help = `Agent Autotune ${release}
 
 Usage
-  agent-autotune demo [--model qwen3:4b]          Replay a recorded run offline
+  agent-autotune demo [--model NAME]             Replay a recorded run offline
   agent-autotune canary                          Test the real client without a model
   agent-autotune doctor                          Check OpenCode and list local models
   agent-autotune check --model NAME              Verify a fresh file edit
@@ -36,18 +36,21 @@ Options
   --timeout 60s        Deadline per trial or direct probe
   --steps 5            Maximum model steps per coding task (2–12)
   --repeats 2          Validation rounds per task (1–10)
-  --profiles LIST      Select among concise,serial,direct (default concise,serial)
-  --pack FILE          Use a JSON pack instead of the built-in maintenance tasks
-  --profile NAME       Check one profile (default, concise, serial or direct)
+  --profiles LIST      Choose concise, serial, rewrite or direct (default concise,serial)
+  --no-thinking        Request reasoning_effort=none for all arms
+  --pack FILE          Set a JSON path, or use transfer for eight fresh tasks
+  --profile NAME       Check one profile (default, concise, serial, rewrite or direct)
   --resume             Continue an interrupted tune with the original --out
   --full               Validate even if every search trial timed out
   --project DIR        Project for apply and undo (default current directory)
   --json               Print machine-readable output
   --help, --version
 
+For demo, pick qwen3:1.7b, qwen3:4b or qwen3:4b-instruct (default).
+Use demo --profile direct or rewrite for the other qwen3:1.7b runs.
 RUN is a run directory or its report.json. No settings change during a trial.`
 
-const switches = ['json', 'write', 'resume', 'full', 'help', 'version']
+const switches = ['json', 'write', 'resume', 'full', 'no-thinking', 'help', 'version']
 const options = Object.fromEntries(
   [
     'host',
@@ -71,10 +74,10 @@ options.version.short = 'v'
 const valid = {
   doctor: 'host opencode',
   probe: 'model host timeout',
-  demo: 'out model',
+  demo: 'out model profile',
   canary: 'opencode timeout',
-  check: 'model host opencode out timeout steps task pack profile',
-  tune: 'model host opencode out timeout steps profiles repeats budget pack resume full',
+  check: 'model host opencode out timeout steps task pack profile no-thinking',
+  tune: 'model host opencode out timeout steps profiles repeats budget pack resume full no-thinking',
   apply: 'project write host opencode',
   undo: 'project write',
   report: 'out',
@@ -116,6 +119,9 @@ export function parse(args) {
   const candidates = cmd === 'tune' ? (v.profiles ?? 'concise,serial').split(',') : []
   if (candidates.includes('default') || new Set(candidates).size !== candidates.length)
     throw Error('Choose distinct candidates. The default is always included.')
+  if (v['no-thinking'] && (candidates.includes('direct') || v.profile === 'direct')) {
+    throw Error('The direct profile already requests --no-thinking. Choose just one.')
+  }
   for (const name of candidates) profile(name)
   if (cmd === 'check' && v.pack && !v.task) throw Error('Choose one task from the pack with --task.')
   if (v.profile != null) profile(v.profile)
@@ -135,6 +141,7 @@ export function parse(args) {
       steps: integer(v.steps ?? '5', 2, 12, 'steps'),
       repeats: integer(v.repeats ?? '2', 1, 10, 'repeats'),
       candidates,
+      noThinking: v['no-thinking'],
       timeout,
       task: v.task,
       checkProfile: v.profile,
@@ -165,13 +172,21 @@ export async function main(args) {
   }
   if (cmd === 'report' || cmd === 'demo') {
     const demo = cmd === 'demo'
-    if (demo && v.model && !['qwen3:1.7b', 'qwen3:4b'].includes(v.model))
-      throw Error('Recordings available for qwen3:1.7b and qwen3:4b.')
+    const model = v.model ?? (v.profile ? 'qwen3:1.7b' : 'qwen3:4b-instruct')
+    if (demo && !['qwen3:1.7b', 'qwen3:4b', 'qwen3:4b-instruct'].includes(model))
+      throw Error('Recordings available for qwen3:1.7b, qwen3:4b and qwen3:4b-instruct.')
+    if (
+      demo &&
+      v.profile &&
+      (model === 'qwen3:4b-instruct' ||
+        !['direct', 'rewrite', 'concise'].includes(v.profile) ||
+        (model === 'qwen3:4b' && v.profile !== 'concise'))
+    )
+      throw Error('Omit --profile for the main recording. Use direct or rewrite on qwen3:1.7b.')
+    const example = model.replace(':', '-')
+    const suffix = demo && ['direct', 'rewrite'].includes(v.profile) ? '-' + v.profile : ''
     const path = demo
-      ? new URL(
-          `../recordings/${v.model === 'qwen3:4b' ? 'qwen3-4b' : 'qwen3-1.7b'}.json`,
-          import.meta.url,
-        )
+      ? new URL(`../recordings/${example}${suffix}.json`, import.meta.url)
       : input.endsWith('.json')
         ? input
         : join(input, 'report.json')

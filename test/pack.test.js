@@ -3,11 +3,14 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import answers from './solutions.json' with { type: 'json' }
+import maintenance from './solutions.json' with { type: 'json' }
+import transfer from './transfer-solutions.json' with { type: 'json' }
 import { grade, loadPack, smokeTask, promptFor } from '../src/pack.js'
 
+const answers = { ...maintenance, ...transfer }
 const { tasks } = await loadPack()
-for (const task of tasks) {
+const more = await loadPack(new URL('../examples/transfer.json', import.meta.url))
+for (const task of [...tasks, ...more.tasks]) {
   test(`${task.id} starts red and has a working repair`, async () => {
     const cases = [...task.visible, ...task.hidden]
     const before = await grade(task.source, task.fn, task.visible)
@@ -16,6 +19,17 @@ for (const task of tasks) {
     assert.deepEqual(after, { passed: cases.length, total: cases.length })
   })
 }
+test('the grader distinguishes malformed files, exceptions and wrong answers', async () => {
+  for (const [source, failure] of [
+    ['', 'missing-source'],
+    ['function f(){', 'load-error'],
+    ['function f(){throw 1}', 'call-error'],
+    ['function f(){return null}', 'unexpected-value'],
+    ['function f(){return 2}', 'unexpected-value'],
+  ]) {
+    assert.equal((await grade(source, 'f', [[[], 42]])).failure, failure)
+  }
+})
 test('hidden inputs never appear in the smoke instruction', () => {
   const t = smokeTask()
   assert.notEqual(t.token, smokeTask().token)

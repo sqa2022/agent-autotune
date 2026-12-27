@@ -50,7 +50,11 @@ export function verifyRecord(data) {
   )
     invalid('limits')
   const names = Object.keys(m.profiles)
-  if (names[0] !== 'default' || names.some((n) => !isDeepStrictEqual(profile(n), m.profiles[n])))
+  if (m.noThinking !== undefined && m.noThinking !== true) invalid('reasoning flag')
+  if (
+    names[0] !== 'default' ||
+    names.some((n) => !isDeepStrictEqual(profile(n, m.noThinking), m.profiles[n]))
+  )
     invalid('unrecognized profile')
   const ids = new Set()
   const families = new Map()
@@ -94,6 +98,11 @@ export function verifyRecord(data) {
       !Number.isSafeInteger(row.ms) ||
       row.ms < 0 ||
       !statuses.includes(status) ||
+      (row.testFailure !== undefined &&
+        (status === 'pass' ||
+          !['missing-source', 'load-error', 'call-error', 'unexpected-value'].includes(
+            row.testFailure,
+          ))) ||
       !Array.isArray(row.turns) ||
       !Array.isArray(row.client?.tools) ||
       [row.hidden, row.visible].some(

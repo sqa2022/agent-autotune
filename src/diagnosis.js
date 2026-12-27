@@ -11,6 +11,9 @@ export function diagnosis(rows) {
     const calls = r.turns.find((t) => t.calls.length)?.calls ?? []
     return calls.includes('read') && calls.some((c) => c === 'edit' || c === 'write')
   })
+  const deniedReads = count((r) =>
+    r.client.tools.some((t) => t.tool === 'read' && !t.ok && t.cause === 'permission'),
+  )
   const editErrors = count((r) =>
     r.client.tools.some((t) => ['write', 'edit'].includes(t.tool) && !t.ok),
   )
@@ -20,10 +23,11 @@ export function diagnosis(rows) {
   const noCheck = count((r) => r.status === 'pass' && !r.checked)
   const items = [
     [timed, 'Reached the time limit', 'timeout'],
-    [late, 'File passed after the deadline', 'timeout-pass'],
+    [late, 'File passed in a timed-out trial', 'timeout-pass'],
     [unseen, 'Could not verify the setting', 'unobserved'],
     [notRun, 'Tool call received without a client event', 'no-dispatch'],
     [parallel, 'Read and edit requested in the same first batch', 'batched-edit'],
+    [deniedReads, 'OpenCode denied a read', 'read-denied'],
     [editErrors, 'At least one edit failed', 'edit-error'],
     [publicOnly, 'Public tests passed, hidden tests failed', 'hidden'],
     [noCheck, 'Passed without calling the test tool', 'unchecked'],
@@ -36,10 +40,12 @@ export function diagnosis(rows) {
         ? 'More than half of the runs timed out. Try a longer deadline before comparing quality.'
         : unseen || notRun
           ? 'Run canary to check the client, then probe the same model directly.'
-          : publicOnly
-            ? 'Inspect the edge cases that the public tests missed.'
-            : parallel && editErrors
-              ? 'Check whether an edit was requested before the model saw the file.'
-              : '',
+          : deniedReads
+            ? 'Check the read events. Only source.js and tests.json in the trial directory are readable.'
+            : publicOnly
+              ? 'Inspect the edge cases that the public tests missed.'
+              : parallel && editErrors
+                ? 'Check whether an edit was requested before the model saw the file.'
+                : '',
   }
 }

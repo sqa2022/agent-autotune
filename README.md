@@ -9,7 +9,20 @@
 npx --yes https://github.com/sqa2022/agent-autotune/releases/download/v0.1.0/agent-autotune-0.1.0.tgz demo
 ```
 
-The demo opens no server. It turns a recorded run into a single HTML file. You need Node.js 22.14+ and no model or API key.
+Open `report.html` at the path printed by the CLI. Expand **nested-items** and compare the first round. With the standard prompt, Qwen3 4B Instruct read the file, edited it and passed all five tests. With a shorter prompt, OpenCode denied the read and the model stopped.
+
+![Two runs of nested-items. The shorter prompt ended on a read permission error.](docs/nested-items.png)
+
+The demo needs Node.js 22.14+ and works without a model or API key. You can also [download the same HTML report](https://github.com/sqa2022/agent-autotune/releases/download/v0.1.0/qwen3-4b-instruct.html).
+
+**Two changes that looked promising on Qwen3 1.7B**
+
+| Change | What improved | What the tests caught |
+| --- | --- | --- |
+| [Turn off reasoning](docs/runs.md#does-less-thinking-help) | Twelve attempts took 75.5 s, down from 303.1 s | Eleven left the file untouched |
+| [Ask for a full rewrite](docs/runs.md#does-writing-the-whole-file-help) | The agent changed the file in 10 of 12 attempts, up from zero | No edit passed every test |
+
+These were separate comparisons with a 30-second deadline per attempt. Both kept the default settings.
 
 ## Check your setup
 
@@ -91,7 +104,7 @@ Run those commands in the project where you want the agent. You need a working `
 
 ## Bring a bug
 
-Copy [the task pack](examples/maintenance.json), then edit one function, its issue and the expected answers. Keep at least one task in each split. Use distinct task families so a tuned prompt has to transfer to a different bug.
+Try `--pack transfer` for [eight more tasks](examples/transfer.json), or copy [the default pack](examples/maintenance.json) and edit one function, its issue and the expected answers. Keep at least one task in each split. Use distinct task families so a tuned prompt has to transfer to a different bug.
 
 ```sh
 agent-autotune validate --pack tasks.json
@@ -105,6 +118,7 @@ The first release handles short repairs to synchronous JavaScript functions with
 | Symptom | First check |
 | --- | --- |
 | The model prints a tool call as text | Compare `canary` with `probe --model MODEL`. Check for `plain-text` and `partial-batch`. |
+| A read returns a permission error | The trial permits `source.js` and `tests.json`. Check the requested filename and try a profile that asks for relative paths. |
 | A tool edit fails before the model reads the file | Open a task and look for reads and edits in the same batch. Include `serial` in your search. |
 | A reasoning model runs out of time | Try `check --model MODEL --profile direct`. Verify the setting reached the provider before comparing. |
 | A fast GPU still takes seconds between requests | Run `agent-autotune cache server.log` on an existing Ollama log to inspect prompt-cache restore times. |

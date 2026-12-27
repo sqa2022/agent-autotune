@@ -189,13 +189,14 @@ export async function trial({
   debug,
   onRequest,
   compact = false,
+  noThinking = false,
 }) {
   const start = performance.now()
   const timer = AbortSignal.timeout(timeout)
   const abort = AbortSignal.any([timer, signal ?? new AbortController().signal])
   const root = mkdtempSync(join(tmpdir(), 'agent-autotune-'))
   const cwd = join(root, 'work')
-  const settings = profile(name)
+  const settings = profile(name, noThinking)
   let proxy
   try {
     mkdirSync(cwd)
@@ -212,7 +213,7 @@ export async function trial({
     const source = stat?.isFile() && stat.size <= 32768 ? readFileSync(file, 'utf8') : ''
     const visible = await grade(source, task.fn, task.visible)
     const hidden = await grade(source, task.fn, task.hidden)
-    const applied = observed(name, turns)
+    const applied = observed(name, turns, noThinking)
     const edited = !!source && task.source !== source
     const did = (tool) => client.tools.some((t) => t.ok && t.tool === tool)
     const verified = hidden.passed === hidden.total && visible.passed === visible.total
@@ -259,6 +260,7 @@ export async function trial({
       checked: did('checks_run'),
       visible: [visible.passed, visible.total],
       hidden: [hidden.passed, hidden.total],
+      ...(!verified && { testFailure: visible.failure ?? hidden.failure }),
       ...(task.token && { tokenReturned }),
       sourceHash: sha(source),
       client,
