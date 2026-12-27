@@ -17,6 +17,7 @@ import {
 import { edits, editSchema, numbered, patch, evaluatePublic } from './patch.js'
 import { assessFile } from './judge.js'
 import { sha } from './pack.js'
+import {isText,readTextEdit,textRequest}from './text-edit.js'
 import { fileName } from './history.js'
 
 const server = fileURLToPath(new URL('./workspace-server.js', import.meta.url))
@@ -88,15 +89,16 @@ async function direct({ task, host, steps, model, policy, signal, round }) {
   for (let step = 0; step < steps; step++) {
     const p = attempt(rule, step)
     const mode = editFormat(p)
-    const format = editSchema(mode)
-    const problem =
+    const text=isText(mode)?textRequest(task,p):null
+    const format = text?undefined:editSchema(mode)
+    const problem = text?.problem??(
       brief(task) +
       '\n' +
       edits[mode].description +
       '\n' +
       instruction(p) +
       '\nOriginal source:\n' +
-      (mode === 'range' ? numbered(task.source) : task.source)
+      (mode === 'range' ? numbered(task.source) : task.source))
     const start = performance.now()
     let reply
     try {
@@ -112,7 +114,7 @@ async function direct({ task, host, steps, model, policy, signal, round }) {
           messages: [
             {
               role: 'system',
-              content:
+              content:text?.system??
                 'Repair the module. Return JSON matching the requested schema. Preserve unrelated behavior.',
             },
             { role: 'user', content: problem + feedback },
@@ -141,7 +143,7 @@ async function direct({ task, host, steps, model, policy, signal, round }) {
     })
     let msg
     try {
-      source = patch(task.source, mode, JSON.parse(reply.message.content))
+      source = text?readTextEdit(task.source,mode,reply.message.content):patch(task.source, mode, JSON.parse(reply.message.content))
       tools.push({ tool: 'checks_change', ok: true })
       msg = await evaluatePublic(task, source)
       if (!task.visible.length || msg.startsWith('All ')) {

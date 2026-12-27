@@ -54,8 +54,9 @@ Options
   --suite FILE         history (default), runner or a captured JSON suite
   --generations N      Search rounds after the baseline (1–8, default 2)
   --width N            Proposals per search round (1–4, default 2)
+  --text               Try plain code on failed structured edits (--agent auto)
   --keep-edits         Save generated source for local regrading and report diffs
-  --recording NAME     Offline demo (runner4, direct4, history4, history7 or instruct)
+  --recording NAME     Offline demo (runner4, direct4, direct7, history4, history7 or instruct)
   --from NAME          First arm for compare (baseline, manual or learned)
   --to NAME            Second arm for compare (both default to learned)
   --verify             Regrade both sides of compare or the input to gate
@@ -86,7 +87,7 @@ const switches = [
   'no-thinking',
   'help',
   'version',
-  'keep-edits',
+  'keep-edits','text',
   'verify',
   'fail-on-loss',
 ]
@@ -121,7 +122,7 @@ options.help.short = 'h'
 options.version.short = 'v'
 const valid = {
   evolve:
-    'agent model host opencode suite out timeout budget steps repeats generations width resume keep-edits',
+    'agent model host opencode suite out timeout budget steps repeats generations width resume keep-edits text',
   mine: 'project',
   capture: 'project out',
   audit: 'suite out',
@@ -179,13 +180,14 @@ export function parse(args) {
     throw Error('Choose an installed model with --model. Run doctor to list models.')
   if (['tune', 'evolve'].includes(cmd) && !v.budget)
     throw Error('Set a time limit, for example --budget 20m.')
+  if(v.text&&(v.agent!=='auto'||Number(v.generations??2)<2))throw Error('Use --text with --agent auto and at least two generations')
   if (v.agent && !['opencode', 'ollama', 'auto'].includes(v.agent))
     throw Error('Use --agent opencode, ollama or auto')
   if (
     v.recording !== undefined &&
     (v.profile || v.model || (!recordings.has(v.recording) && v.recording !== 'instruct'))
   )
-    throw Error('Use --recording runner4, direct4, history4, history7 or instruct on its own')
+    throw Error('Use --recording runner4, direct4, direct7, history4, history7 or instruct on its own')
   if ((cmd === 'compare' || cmd === 'gate') && v.suite && !v.verify && !v['fail-on-loss'])
     throw Error('Use --verify to regrade a custom suite')
   if (cmd === 'capture' && !v.out) throw Error('Choose a suite file with --out')
@@ -213,6 +215,7 @@ export function parse(args) {
     settings: {
       mode: cmd,
       keepEdits: v['keep-edits'],
+      text:v.text,
       agent: v.agent ?? 'opencode',
       suite: v.suite ?? 'history',
       generations: integer(v.generations ?? '2', 1, 8, 'generations'),
